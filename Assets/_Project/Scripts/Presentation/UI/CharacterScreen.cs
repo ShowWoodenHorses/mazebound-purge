@@ -11,6 +11,9 @@ namespace Purge.Presentation.UI
     public sealed class CharacterScreen : UIScreen
     {
         private static readonly Color PurchasedOutline = new Color(1f, 0.53f, 0.19f);
+        private const float LockedSkillAlpha = 0.35f;
+        private const float LockedPermitAlpha = 0.3f;
+        private const float AvailablePermitAlpha = 0.7f;
 
         [SerializeField] private Button[] _nodes;
         [SerializeField] private UiShape[] _incoming;
@@ -50,18 +53,24 @@ namespace Purge.Presentation.UI
         public void SetNode(int index, string label, bool selected, bool owned, bool available, Rarity? permit)
         {
             _labels[index].text = label;
-            var locked = !owned && !available;
-            _nodeGroups[index].alpha = locked ? 0.7f : 1f;
+            var alpha = available ? 1f : LockedSkillAlpha;
+            if (permit.HasValue) alpha = available ? AvailablePermitAlpha : LockedPermitAlpha;
+            if (owned) alpha = 1f;
+            _nodeGroups[index].alpha = alpha;
             if (_nodes[index] is UiButton button)
             {
                 if (permit.HasValue) button.SetRarity(permit.Value);
                 button.Accent = selected;
-                button.SetOutlineOverride(owned ? PurchasedOutline : available && _style != null ? _style.Text : (Color?)null);
+                Color? outline = null;
+                if (!permit.HasValue)
+                    outline = owned ? PurchasedOutline : available && _style != null ? _style.Text : (Color?)null;
+                button.SetOutlineOverride(outline);
             }
             if (_style == null || _incoming[index] == null) return;
 
-            var color = owned ? PurchasedOutline : _style.Line;
-            if (locked) color.a *= 0.7f;
+            var color = _style.Line;
+            if (owned) color = permit.HasValue ? _style.RarityColor(permit.Value) : PurchasedOutline;
+            color.a *= alpha;
             _incoming[index].Fill = color;
         }
 

@@ -1,4 +1,5 @@
 using System;
+using Purge.Presentation.UI.Style;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,6 +15,7 @@ namespace Purge.Presentation.UI
         [SerializeField] private Button[] _claims;
         [SerializeField] private TMP_Text[] _claimLabels;
         [SerializeField] private TMP_Text[] _rewardDays;
+        [SerializeField] private UiStyle _style;
         [SerializeField] private TMP_Text[] _rewardAmounts;
         [SerializeField] private Button _rewardClaim;
         [SerializeField] private TMP_Text _rewardClaimLabel;
@@ -47,8 +49,9 @@ namespace Purge.Presentation.UI
 
         public void SetRewardDay(int slot, string day, int coins, bool current)
         {
-            _rewardDays[slot].text = day;
-            _rewardDays[slot].fontStyle = current ? FontStyles.Bold | FontStyles.Underline : FontStyles.Normal;
+            var label = _rewardDays[slot];
+            label.text = current ? $"<u color=#{ColorUtility.ToHtmlStringRGB(_style.Accent)}>{day}</u>" : day;
+            label.fontStyle = current ? FontStyles.Bold : FontStyles.Normal;
             _rewardAmounts[slot].text = coins.ToString();
         }
 

@@ -143,6 +143,12 @@ Shader "Purge/UIShape"
                 return max(box, edge);
             }
 
+            float ChamferedRect(float2 p, float2 halfSize, float cut)
+            {
+                float diagonal = (abs(p.x - p.y) - halfSize.x - halfSize.y + cut) * 0.70710678;
+                return max(RoundedRect(p, halfSize, 0.0), diagonal);
+            }
+
             float Sector(float2 q, float inner, float outer, float2 halfSweep, float corner)
             {
                 float len = length(q);
@@ -168,7 +174,9 @@ Shader "Purge/UIShape"
                     ? Sector(p, i.shape.x, i.shape.y, i.shape.zw, max(0.0, -kind))
                     : kind < 0.5
                         ? RoundedRect(p, i.shape.xy, i.shape.z)
-                        : Arrow(p, i.shape.xy, i.shape.z);
+                        : kind < 2.5
+                            ? Arrow(p, i.shape.xy, i.shape.z)
+                            : ChamferedRect(p, i.shape.xy, i.shape.z);
 
                 // One screen pixel in shape units (from the point, not d: d has kinks at corners and the wedge axis).
                 float aa = max(length(fwidth(p)) * 0.7071, 1e-4);

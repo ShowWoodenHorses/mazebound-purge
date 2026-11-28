@@ -255,7 +255,8 @@ namespace Purge.Presentation.UI.Touch
             {
                 var placement = layout[element];
                 var rect = _mirrored[(int)element];
-                rect.localScale = new Vector3(placement.Scale, placement.Scale, 1f);
+                var horizontalScale = element == TouchElement.Use && LeftHanded ? -placement.Scale : placement.Scale;
+                rect.localScale = new Vector3(horizontalScale, placement.Scale, 1f);
                 if (!placement.Moved) continue;
                 var point = ClampDisplayed(element, ToLayout(placement.Position), placement.Scale);
                 rect.anchorMin = rect.anchorMax = point;
@@ -273,6 +274,8 @@ namespace Purge.Presentation.UI.Touch
                     var rect = _slotRoots[i];
                     rect.localScale = new Vector3(placement.Scale, placement.Scale, 1f);
                     rect.anchoredPosition = _slotPositions[i];
+                    if (!placement.Moved && _cluster != null)
+                        rect.anchoredPosition += _cluster.DefaultSlotOffset(element, _settings.AimStickSize, layout.Attack.Scale);
                     var displayed = placement.Moved ? ToLayout(placement.Position) : DisplayedCenter(element);
                     var clamped = ClampDisplayed(element, displayed, placement.Scale);
                     if (placement.Moved || clamped != displayed)

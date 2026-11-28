@@ -18,8 +18,8 @@ MonoBehaviour:
     _displayName: Forest 1
     _location: 0
     _hasRefuge: 1
-  - _levelId: Level_Castle_01
-    _address: Levels/Level_Castle_01
+  - _levelId: Level_Castle_02
+    _address: Levels/Level_Castle_02
     _displayName: Castle
     _location: 1
     _hasRefuge: 0

@@ -33,7 +33,7 @@ MonoBehaviour:
     _height: 36
     _floorCount: 1
     _cells: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101010101010101010101010101010101010101010101010101010101010101010101010101010100000101010101010101010101010101010101010101010101010101010101010101010101010101010100000101010101010101010101010101010101010101010101010101010101010101010101010101010100000101010101010101010101010101010101010101010101010101010101010101010101010101010100000101010101010101010101010101010101010101010101010101010101010101010101010101010100000101010101010101010101010101010101010101010101010101010101010101010101010101010100000101010101010101010101010101010101010000000000000000000000010101000000000000010100000101010101010101010101010101010101010000000000000000000000010101000000000000010100000101010101010101010101010101010101010000010101010101010101010101010101010000010100000101010101010101010101010101010101010000010101010101010101010101010101010000010100000101010101010101010101010101010101010000010101010101010101010101010101010000010100000101010101010101010101010101010101010000010101010101010101010101010101010000010100000101010101010101010101010101010101010000010101010101010101010101010101010000010100000101010101010101010101010101010101010000010101010101010101010101010101010000010100000101010101010101010101010101010101010000010101010101010101010101010101010000010100000101010101010101010101010101010101010000010101010101010101010101010101010101010100000101010101010101010101010101010101010101010101010101010101010101010101010101010100000101010101010101010101010101010101010101010101010101010101010101010101010101010100000101010101010101010101010101010101010101010101010101010101010101010101010000010100000101010101010101010101010101010101010000010101010101010101010101010101010000010100000101010101010101010101010101010101010000010101010101010101010101010101010000010100000101010101010101010101010101010101010000010101010101010101010101010101010000010100000101010101010101010101010101010101010000010101010101010101010101010101010000010100000101010101010101010101010101010101010000010101010101010101010101010101010000010100000101010101010101010101010101010101010000000000000101010000000000000000000000010100000101010101010101010101010101010101010000000000000101010000000000000000000000010100000101010101010101010101010101010101010101010101010101010101010101010101010101010100000101010101010101010101010101010101010101010101010101010101010101010101010101010100000101010101010101010101010101010101010101010101010101010101010101010101010101010100000101010101010101010101010101010101010101010101010101010101010101010101010101010100000101010101010101010101010101010101010101010101010101010101010101010101010101010100000101010101010101010101010101010101010101010101010101010101010101010101010101010100000101010101010101010101010101010101010101010101010101010101010101010101010101010100000101010101010101010101010101010101010101010101010101010101010101010101010101010100000000000000000000000000000000000000000000000000000000000000000000000000000000000000
-    _surfaces: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001010101000000000000000000000000000000000000000000000000000000000000000000000001010104040400010000000000000000000000000000000000000000000000000000000000000000000001010404000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000040404000000000000000000000000000000000000000000000000000000000000000000000000000000010404040400040000000000000000000000000000000000000000000000000000000000000000000000010104040404040000000000000000000000000000000000000000000000000000000000000000000000000101010101010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101010100000000000000000000000000000000000000000000000000000000000000000000000101010404040101010000000000000000000000000000000000000000000000000000000000000000000100040404040404040000000000000000000000000000000000000000000000000000000000000000000000000000040404040000000000000000000000000000000000000000000000000000000000000000000000000000000404040000000000000000000000000000000000000000000000000000000000000000000000000000000404040000000000000000000000000000000000000000000000000000000000000000000000000000000404040000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101010100000000000000000000000000000000000000000000000000000000000000000000000000010101010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    _surfaces: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010101010000000000000000000000000000000000000000000000000000000000000000000000000001010101000000000000000000000000000000000000000000000000000000000000000000010101010101010100000000000000000000000000000000000000000000000000000000000000000001010104040404010101000000000000000000000000000000000000000000000000000000000000000101010404040404040101000000000000000000000000000000000000000000000000000000000000000101010404040404040401000000000000000000000000000000000000000000000000000000000000000101040404040404040401000000000000000000000000000000000000000000000000000000000000000101040404040404040401000000000001010000000000000000000000000000000000000000000000000001040404040404040401000000000101010000000000000000000000000000000000000000000000000000010404040404040101000000010101000000000000000000000000000000000000000000000000000000010104040404040101000000010100000000000000000000000000000000000000000000000000000000000101010101010101000000000000000000000000000000000000000000000000000000000000000000000000000101010100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001010100000000000000000000000000000000000000000000000000000000000000000000000000000101010100000000000000000000000000000000010101010000000000000000000000000000000000000101010101010000000000000000000000000000010101010101010100000000000000000000000000000001010101010000000000000000000000000000010101010404040101010000000000000000000000000000000000010000000000000000000000000000000101040404040404040000000000000000000000000000000000000000000000000000000000000000000001010101040404040000000000000000000000000000000000000000000000000000000000000000000000010101010404040000000000000000000000000000000000000000000000000000000000000000000000000001010404040000000000000000000000000000000000000000000000000000000000000000000000000001010404040101000000000000000000000000000000000000000000000000000000000000000000000000010101010100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000101010100000000000000000000000000000000000000000000000000000000000000000000000000010101010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
     _obstacleTypes:
     - {fileID: 11400000, guid: 72b7690f1bc6b194981389b952c5b3c3, type: 2}
     - {fileID: 11400000, guid: e74038749402533478c64197ac9db16b, type: 2}
@@ -469,7 +469,7 @@ MonoBehaviour:
         _height: 2
       _side: 0
   _marks:
-    _manual: 
+    _manual: 000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000010101010000000000000000000000000000000000000000000000000000000000000000000000000001010101000000000000000000000000000000000000000000000000000000000000000000010100000000010100000000000000000000000000000000000000000000000000000000000000000000000000000001000101000000000000000000000000000000000000000000000000000000000000000100000000010101010101000000000000000000000000000000000000000000000000000000000000000101010101010101010101000000000000000000000000000000000000000000000000000000000000000101010101010101010101000000000000000000000000000000000000000000000000000000000000000101010101010101010101000000000001010000000000000000000000000000000000000000000000000001000000010101010101000000000101010000000000000000000000000000000000000000000000000000000000000001000101000000010101000000000000000000000000000000000000000000000000000000000000000000000101000000010100000000000000000000000000000000000000000000000000000000000000000000000101000000000000000000000000000000000000000000000000000000000000000000000000000101010100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001010100000000000000000000000000000000000000000000000000000000000000000000000000000101010100000000000000000000000000000000010101010000000000000000000000000000000000000101010101010000000000000000000000000000010101010000000000000000000000000000000000000001010101010000000000000000000000000000010000000000000000000000000000000000000000000000000000010000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000001010101000000000000000000000000000000000000000000000000000000000000000000000000000000010101010000000000000000000000000000000000000000000000000000000000000000000000000000000001010000000000000000000000000000000000000000000000000000000000000000000000000000000001010000000101000000000000000000000000000000000000000000000000000000000000000000000000010101010100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
     _lockedAreas: []
   _visualTheme: {fileID: 11400000, guid: 4b90642f0bfa7994f82cdad1aba0ba27, type: 2}
   _visualData:
@@ -672,6 +672,1098 @@ MonoBehaviour:
       _rotation: 0
     - _variantId: floor_snow
       _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
     - _variantId: floor_snow
       _rotation: 0
     - _variantId: floor_snow
@@ -755,6 +1847,214 @@ MonoBehaviour:
     - _variantId: floor_snow
       _rotation: 0
     - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
       _rotation: 0
     - _variantId: floor_snow
       _rotation: 0
@@ -836,11 +2136,9 @@ MonoBehaviour:
       _rotation: 0
     - _variantId: floor_snowdrift_02
       _rotation: 0
-    - _variantId: floor_snowdrift_03
+    - _variantId: floor_snowdrift_02
       _rotation: 0
-    - _variantId: floor_snowdrift_03
-      _rotation: 0
-    - _variantId: floor_snow
+    - _variantId: floor_snowdrift_01
       _rotation: 0
     - _variantId: floor_snow
       _rotation: 0
@@ -874,55 +2172,11 @@ MonoBehaviour:
       _rotation: 0
     - _variantId: floor_snow
       _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
+    - _variantId: floor_snowdrift_01
       _rotation: 0
     - _variantId: floor_snowdrift_03
       _rotation: 0
-    - _variantId: floor_snowdrift_03
-      _rotation: 0
-    - _variantId: floor_snowdrift_03
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_snow
+    - _variantId: floor_snowdrift_02
       _rotation: 0
     - _variantId: floor_snowdrift_01
       _rotation: 0
@@ -962,6 +2216,356 @@ MonoBehaviour:
       _rotation: 0
     - _variantId: floor_snow
       _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_01
+      _rotation: 0
+    - _variantId: floor_snowdrift_03
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
+    - _variantId: floor_snow
+      _rotation: 0
     - _variantId: floor_snow
       _rotation: 0
     - _variantId: floor_snow
@@ -998,349 +2602,15 @@ MonoBehaviour:
       _rotation: 0
     - _variantId: floor_snowdrift_01
       _rotation: 0
-    - _variantId: floor_ice
+    - _variantId: floor_snowdrift_01
       _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
+    - _variantId: floor_snowdrift_01
       _rotation: 0
     - _variantId: floor_ice
       _rotation: 0
     - _variantId: floor_ice
       _rotation: 0
     - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
       _rotation: 0
     - _variantId: floor_snow
       _rotation: 0
@@ -1418,90 +2688,6 @@ MonoBehaviour:
       _rotation: 0
     - _variantId: floor_snowdrift_02
       _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snowdrift_01
-      _rotation: 0
     - _variantId: floor_snowdrift_03
       _rotation: 0
     - _variantId: floor_ice
@@ -1510,10 +2696,6 @@ MonoBehaviour:
       _rotation: 0
     - _variantId: floor_ice
       _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
     - _variantId: floor_snow
       _rotation: 0
     - _variantId: floor_snow
@@ -1586,611 +2768,21 @@ MonoBehaviour:
       _rotation: 0
     - _variantId: floor_snow
       _rotation: 0
-    - _variantId: floor_snowdrift_03
-      _rotation: 0
-    - _variantId: floor_snowdrift_01
+    - _variantId: floor_snow
       _rotation: 0
     - _variantId: floor_snowdrift_02
       _rotation: 0
     - _variantId: floor_snowdrift_01
       _rotation: 0
-    - _variantId: floor_snowdrift_01
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_ice
+      _rotation: 0
+    - _variantId: floor_snowdrift_02
       _rotation: 0
     - _variantId: floor_snowdrift_03
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
       _rotation: 0
     - _variantId: floor_snow
       _rotation: 0
@@ -2269,602 +2861,10 @@ MonoBehaviour:
     - _variantId: floor_snowdrift_03
       _rotation: 0
     - _variantId: floor_snowdrift_01
-      _rotation: 0
-    - _variantId: floor_snowdrift_03
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
       _rotation: 0
     - _variantId: floor_snowdrift_03
       _rotation: 0
     - _variantId: floor_snowdrift_02
-      _rotation: 0
-    - _variantId: floor_snowdrift_02
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_snowdrift_01
-      _rotation: 0
-    - _variantId: floor_snowdrift_02
-      _rotation: 0
-    - _variantId: floor_snowdrift_01
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snowdrift_01
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_ice
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
-      _rotation: 0
-    - _variantId: floor_snow
       _rotation: 0
     - _variantId: floor_snow
       _rotation: 0
@@ -9548,7 +9548,15 @@ MonoBehaviour:
       _rotation: 0
     - _variantId: 
       _rotation: 0
-    _cellOverrides: []
+    _cellOverrides:
+    - _position:
+        _x: 11
+        _y: 24
+        _floor: 0
+      _layer: 0
+      _choice:
+        _variantId: floor_snowdrift_03
+        _rotation: 0
     _decorPlacements: []
     _objectPlacements: []
     _objectAssignments: []

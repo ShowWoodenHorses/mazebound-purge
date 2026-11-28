@@ -49,6 +49,19 @@ namespace Purge.Tests.EditMode.UI
         }
 
         [Test]
+        public void ChamferedRect_OnlyOppositeCornersAreCut()
+        {
+            float Distance(float x, float y) => UiShapeMath.ChamferedRect(new Vector2(x, y), new Vector2(50f, 30f), 12f);
+
+            Assert.Less(Distance(0f, 0f), 0f);
+            Assert.Greater(Distance(-50f, 30f), 0f);
+            Assert.Greater(Distance(50f, -30f), 0f);
+            Assert.AreEqual(0f, Distance(44f, -24f), Eps);
+            Assert.AreEqual(0f, Distance(50f, 30f), Eps);
+            Assert.AreEqual(0f, Distance(-50f, -30f), Eps);
+        }
+
+        [Test]
         public void QuarterPie_AttackButton_CornerAtTheCentre()
         {
             // Right angle at the bottom-right: the pie spreads up (+y) and left (-x).

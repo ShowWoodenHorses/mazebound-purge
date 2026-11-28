@@ -62,6 +62,7 @@ namespace Purge.Editor.Dev
                     new Vector2(x, y - 53), new Vector2(168, 54), TextAlignmentOptions.Center));
             }
             SetReferences(screen, "_rewardDays", days);
+            SetReference(screen, "_style", _style);
             SetReferences(screen, "_rewardAmounts", amounts);
             var rewardClaim = TextButton(area, "ClaimReward", "", true, icons.Coin, 86, 31);
             Place(rewardClaim, Center, new Vector2(435, -225), new Vector2(565, 86));

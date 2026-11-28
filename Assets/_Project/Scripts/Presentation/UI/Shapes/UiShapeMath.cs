@@ -16,6 +16,9 @@ namespace Purge.Presentation.UI.Shapes
 
         /// <summary>The rect with its right end pointed (an arrow tip as long as the corner radius field says).</summary>
         Arrow = 3,
+
+        /// <summary>A rectangle with its upper-left and lower-right corners cut at 45 degrees.</summary>
+        ChamferedRect = 4,
     }
 
     /// <summary>
@@ -53,6 +56,14 @@ namespace Purge.Presentation.UI.Shapes
             var normal = new Vector2(halfSize.y, tip).normalized; // Outward normal of the upper edge.
             var edge = Vector2.Dot(new Vector2(p.x - (halfSize.x - tip), Mathf.Abs(p.y) - halfSize.y), normal);
             return Mathf.Max(box, edge);
+        }
+
+        /// <summary>The rectangle and the two diagonal edges share the same inside and outline tests.</summary>
+        public static float ChamferedRect(Vector2 p, Vector2 halfSize, float cut)
+        {
+            cut = Mathf.Clamp(cut, 0f, Mathf.Min(halfSize.x, halfSize.y));
+            var diagonal = (Mathf.Abs(p.x - p.y) - halfSize.x - halfSize.y + cut) * 0.70710678f;
+            return Mathf.Max(RoundedRect(p, halfSize, 0f), diagonal);
         }
 
         /// <summary>

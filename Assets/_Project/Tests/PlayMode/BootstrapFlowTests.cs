@@ -332,7 +332,7 @@ namespace Purge.Tests.PlayMode
                 var availableNode = ButtonNamed(ui.Character, "SecondWind");
                 var lockedNode = ButtonNamed(ui.Character, "LastStand");
                 Assert.That(availableNode.GetComponent<CanvasGroup>().alpha, Is.EqualTo(1f));
-                Assert.That(lockedNode.GetComponent<CanvasGroup>().alpha, Is.EqualTo(0.7f));
+                Assert.That(lockedNode.GetComponent<CanvasGroup>().alpha, Is.EqualTo(0.35f));
                 lockedNode.onClick.Invoke();
                 var details = ui.Character.GetComponentsInChildren<TMPro.TMP_Text>().Single(label => label.name == "Details");
                 Assert.That(details.text, Does.Contain("<color=#FF9B93>"));

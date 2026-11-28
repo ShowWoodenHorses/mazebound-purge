@@ -15,8 +15,8 @@ MonoBehaviour:
   m_GroupName: Purge Location Castle_block
   m_GUID: f6108bb6f06480a49a6b42e5399625fc
   m_SerializeEntries:
-  - m_GUID: b9bae2354c930d94ea6cea17e99f067a
-    m_Address: Levels/Level_Castle_01
+  - m_GUID: 950ec59617a17f341be7d0baaf09d667
+    m_Address: Levels/Level_Castle_02
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

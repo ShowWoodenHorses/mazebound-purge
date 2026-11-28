@@ -406,7 +406,7 @@ namespace Purge.Editor.Dev
             var tasks = MenuTab(area, "TasksButton", Loc(TextKeys.MenuTasks), icons.Star, new Vector2(330f, 110f));
             var records = MenuTab(area, "RecordsButton", Loc(TextKeys.SurvivalRecords), icons.Star, new Vector2(570f, 110f));
             var shop = MenuTab(area, "ShopButton", Loc(TextKeys.MenuShop), icons.Coin, new Vector2(810f, 110f));
-            var resume = TextButton(area, "ContinueButton", Loc(TextKeys.MenuContinue), true, icons.Resume, 84f);
+            var resume = TextButton(area, "ContinueButton", Loc(TextKeys.MenuContinue), true, icons.Resume, 84f, centerLabel: true);
             Place(resume, bottom, new Vector2(0f, 110f + 64f + 24f + 42f), new Vector2(400f, 84f));
             resume.gameObject.SetActive(false); // shown by the router while a run is saved
 
@@ -509,10 +509,9 @@ namespace Purge.Editor.Dev
             var topRight = new Vector2(1f, 1f);
 
             var back = RoundButton(area, "BackButton", icons.ChevronLeft, TopLeft, new Vector2(100f, -90f), 84f, 36f);
-            var coin = Icon(area, "Coin", icons.Coin, topRight, new Vector2(-250f, -90f), 44f);
-            coin.color = _style.Accent;
             var money = Text(area, "Money", "0", 44f, true, topRight, new Vector2(0f, 0.5f), new Vector2(-216f, -90f),
                 new Vector2(170f, 56f), TextAlignmentOptions.MidlineLeft);
+            AddBalanceCoin(money);
 
             // The level: tiles, difficulties, the arena.
             var left = PanelArea(area, "Level", new Vector2(0f, 0f), new Vector2(0f, 1f), new Vector2(48f, 40f),
@@ -605,7 +604,7 @@ namespace Purge.Editor.Dev
             totalCoin.color = _style.Accent;
             var total = Text(area, "Total", "0", 34f, true, new Vector2(1f, 0f), new Vector2(0f, 0.5f),
                 new Vector2(-506f, 100f), new Vector2(110f, 44f), TextAlignmentOptions.MidlineLeft);
-            var fight = TextButton(area, "FightButton", Loc(TextKeys.SetupFight), true, icons.ChevronRight, 110f, 42f);
+            var fight = TextButton(area, "FightButton", Loc(TextKeys.SetupFight), true, icons.ChevronRight, 110f, 42f, centerLabel: true);
             Place(fight, new Vector2(1f, 0f), new Vector2(-238f, 100f), new Vector2(380f, 110f));
 
             SetReference(screen, "_style", _style);
@@ -681,9 +680,10 @@ namespace Purge.Editor.Dev
         {
             var rect = money.rectTransform;
             var position = rect.anchoredPosition;
-            Icon(rect.parent, "Coin", UiIcons().Coin, rect.anchorMin, new Vector2(-260f, position.y), 34f);
+            var coin = Icon(rect.parent, "Coin", UiIcons().Coin, rect.anchorMin, new Vector2(-250f, position.y), 44f);
+            coin.color = _style.Accent;
             rect.pivot = new Vector2(0f, 0.5f);
-            rect.anchoredPosition = new Vector2(-232f, position.y);
+            rect.anchoredPosition = new Vector2(-216f, position.y);
             rect.sizeDelta = new Vector2(180f, rect.sizeDelta.y);
             money.alignment = TextAlignmentOptions.MidlineLeft;
             money.textWrappingMode = TextWrappingModes.NoWrap;
@@ -1423,13 +1423,11 @@ namespace Purge.Editor.Dev
         private static readonly Vector2 Center = new Vector2(0.5f, 0.5f);
         private static readonly Vector2 BottomRight = new Vector2(1f, 0f);
 
-        /// <summary>Builds the aim stick and three independently placeable slots in the Maze HUD style.</summary>
+        /// <summary>Builds the aim stick and three independently placeable chamfered slots.</summary>
         private static (TouchAttackCluster Cluster, RectTransform Root, RectTransform Use,
             RectTransform First, RectTransform Second, RectTransform Throwable) BuildAttackCluster(RectTransform area)
         {
-            const float radius = 175f, inner = 190f, outer = 270f, sweep = 40f;
-            const float firstStart = 75f, secondStart = 119f, throwStart = 163f;
-            const float tickRadius = 284f, size = 300f, aimRest = 93.6f;
+            const float radius = 175f, size = 300f, aimRest = 93.6f;
             var icons = UiIcons();
 
             var root = Rect(area, "AttackCluster", BottomRight, new Vector2(-40f - size * 0.5f, 40f + size * 0.5f),
@@ -1452,17 +1450,18 @@ namespace Purge.Editor.Dev
             var cluster = root.gameObject.AddComponent<TouchAttackCluster>();
             var slots = Rect(combat, "WeaponSlots", BottomRight, new Vector2(-aimRest, aimRest), Vector2.zero);
             var first = ClusterSlot(cluster, "_melee", slots, "MeleeButton", "<Gamepad>/leftShoulder",
-                firstStart, sweep, inner, outer, icons.Melee, 80f);
+                new Vector2(0f, 126f), 142f, icons.Melee);
             var second = ClusterSlot(cluster, "_ranged", slots, "RangedButton", "<Gamepad>/rightShoulder",
-                secondStart, sweep, inner, outer, icons.Ranged, 86f);
+                new Vector2(-151f, 89f), 126f, icons.Ranged);
 
-            var throwable = SlotRoot(slots, "Throwable", throwStart, sweep, inner, outer, out var throwCenter);
-            var throwShape = SectorShape(throwable, "ThrowButton", Center, throwCenter, inner, outer, throwStart, sweep, true);
+            var throwSize = new Vector2(78f, 78f);
+            var throwable = Rect(slots, "Throwable", Center, new Vector2(-127f, -24f), throwSize);
+            var throwShape = ChamferedTouchButton(throwable, "ThrowButton", Center, Vector2.zero, throwSize);
             AddTouchButton(throwShape.gameObject, "<Gamepad>/leftTrigger");
-            var throwIcon = Icon(throwable, "ThrowIcon", icons.Grenade, Center,
-                throwCenter + Polar(throwStart + sweep * 0.5f, 230f), 62f);
-            var throwCount = Text(throwable, "ThrowCount", "", 20f, true, Center, Center,
-                throwIcon.rectTransform.anchoredPosition - Vector2.up * 34f, new Vector2(55f, 22f), TextAlignmentOptions.Center);
+            var throwIcon = Icon(throwable, "ThrowIcon", icons.Grenade, Center, new Vector2(0f, 12f), 36f);
+            var throwCount = Text(throwable, "ThrowCount", "", 19f, true, Center, Center,
+                new Vector2(0f, -16f), new Vector2(58f, 22f), TextAlignmentOptions.Center);
+            throwCount.textWrappingMode = TextWrappingModes.NoWrap;
 
             var drive = Rect(content, "Drive", Center, Vector2.zero, Vector2.zero);
             Stretch(drive);
@@ -1475,11 +1474,10 @@ namespace Purge.Editor.Dev
             Icon(drive, "BrakeIcon", icons.Brake, BottomRight, Polar(125f, 230f), 58f);
             drive.gameObject.SetActive(false);
 
-            // Use: a circle on the left of the cluster, its own layout element, clear of the throwable sector.
-            var useShape = Shape(area, "UseButton", BottomRight, new Vector2(-430f, 140f), new Vector2(110f, 110f), true);
-            useShape.Kind = UiShapeKind.Capsule;
+            // Use is a separate layout element, to the left of the slots.
+            var useShape = ChamferedTouchButton(area, "UseButton", BottomRight, new Vector2(-430f, 140f), new Vector2(94f, 82f));
             AddTouchButton(useShape.gameObject, "<Gamepad>/buttonWest");
-            var useIcon = Icon(useShape.transform, "Icon", icons.Door, Center, Vector2.zero, 54f);
+            var useIcon = Icon(useShape.transform, "Icon", icons.Door, Center, Vector2.zero, 49f);
 
             SetReference(cluster, "_style", _style);
             SetReference(cluster, "_content", content);
@@ -1501,9 +1499,6 @@ namespace Purge.Editor.Dev
             SetReference(cluster, "_brake", brake);
             SetReferences(cluster, "_combatOnly", new List<Object> { combat.gameObject });
             SetReferences(cluster, "_driveOnly", new List<Object> { drive.gameObject });
-            var serialized = new SerializedObject(cluster);
-            serialized.FindProperty("_tickRadius").floatValue = tickRadius;
-            serialized.ApplyModifiedPropertiesWithoutUndo();
             return (cluster, root, useShape.rectTransform, first, second, throwable);
         }
 
@@ -1548,41 +1543,47 @@ namespace Purge.Editor.Dev
             return zone;
         }
 
-        private static RectTransform SlotRoot(RectTransform slots, string name, float start, float sweep,
-            float inner, float outer, out Vector2 sectorCenter)
+        private static UiShape ChamferedTouchButton(Transform parent, string name, Vector2 anchor, Vector2 position,
+            Vector2 size)
         {
-            var bounds = UiShapeMath.SectorBounds(inner, outer, start, sweep);
-            sectorCenter = -bounds.center;
-            return Rect(slots, name, Center, bounds.center, bounds.size);
+            var shape = Shape(parent, name, anchor, position, size, true);
+            shape.Kind = UiShapeKind.ChamferedRect;
+            shape.CornerRadius = 15f;
+            return shape;
         }
 
-        /// <summary>A weapon slot sector with its icon, reload arc, magazine ticks and reserve.</summary>
+        /// <summary>A weapon slot with its icon, reserve, magazine ticks and reload bar.</summary>
         private static RectTransform ClusterSlot(TouchAttackCluster cluster, string field, RectTransform slots, string name,
-            string control, float start, float sweep, float inner, float outer, Sprite fallback, float iconSize)
+            string control, Vector2 position, float width, Sprite fallback)
         {
-            var slot = SlotRoot(slots, name + "Slot", start, sweep, inner, outer, out var center);
-            var shape = SectorShape(slot, name, Center, center, inner, outer, start, sweep, true);
+            var size = new Vector2(width, 76f);
+            var slot = Rect(slots, name + "Slot", Center, position, size);
+            var shape = ChamferedTouchButton(slot, name, Center, Vector2.zero, size);
             AddTouchButton(shape.gameObject, control);
-            var midpoint = start + sweep * 0.5f;
-            var iconPosition = center + Polar(midpoint, 230f);
-            var icon = Icon(slot, name + "Icon", fallback, Center, iconPosition, iconSize);
-
-            var reload = SectorShape(slot, name + "Reload", Center, center, inner - 10f, inner - 5.5f, start, sweep);
-            reload.StrokeWidth = 0f;
-            reload.Fill = _style.Accent;
-            reload.enabled = false;
+            var icon = Icon(slot, name + "Icon", fallback, Center, new Vector2(0f, 13f), 48f);
+            icon.rectTransform.sizeDelta = new Vector2(width - 24f, 42f);
 
             var ticks = new List<Object>();
             for (var i = 0; i < 12; i++)
             {
-                var tick = Shape(slot, name + "Tick" + i, Center, Vector2.zero, new Vector2(3.5f, 13f));
+                var tick = Shape(slot, name + "Tick" + i, Center, new Vector2(0f, size.y * 0.5f + 8f),
+                    new Vector2(3.5f, 10f));
                 tick.StrokeWidth = 0f;
                 tick.gameObject.SetActive(false);
                 ticks.Add(tick);
             }
 
+            const float reloadHeight = 5f, edgeInset = 2f;
+            var reload = Shape(slot, name + "Reload", Center, Vector2.zero,
+                new Vector2(width - shape.CornerRadius - edgeInset * 2f, reloadHeight));
+            reload.rectTransform.pivot = Vector2.zero;
+            reload.rectTransform.anchoredPosition = new Vector2(-width * 0.5f + edgeInset, -size.y * 0.5f);
+            reload.StrokeWidth = 0f;
+            reload.Fill = _style.Accent;
+            reload.enabled = false;
+
             var reserve = Text(slot, name + "Reserve", "", 18f, true, Center, Center,
-                iconPosition - Vector2.up * 33f, new Vector2(58f, 22f), TextAlignmentOptions.Center);
+                new Vector2(0f, -12f), new Vector2(92f, 22f), TextAlignmentOptions.Center);
             reserve.textWrappingMode = TextWrappingModes.NoWrap;
 
             SetReference(cluster, field + ".Shape", shape);
@@ -1591,11 +1592,6 @@ namespace Purge.Editor.Dev
             SetReference(cluster, field + ".Reload", reload);
             SetReferences(cluster, field + ".Ticks", ticks);
             SetReference(cluster, field + ".Reserve", reserve);
-            var serialized = new SerializedObject(cluster);
-            serialized.FindProperty(field + ".Center").vector2Value = center;
-            serialized.FindProperty(field + ".Start").floatValue = start;
-            serialized.FindProperty(field + ".Sweep").floatValue = sweep;
-            serialized.ApplyModifiedPropertiesWithoutUndo();
             return slot;
         }
 

@@ -12,27 +12,26 @@ namespace Purge.Presentation.UI.Touch
     public sealed class TouchAttackCluster : MonoBehaviour
     {
         private const int MaxTicks = 12;
-        private const float TickMargin = 2.5f;
+        private const float TickEdgeInset = 8f;
+        private static readonly Color ButtonLine = new Color(0.64f, 0.71f, 0.65f);
+        private static readonly Color ButtonFill = new Color(0.08f, 0.12f, 0.09f);
+        private static readonly Color ActiveFill = new Color(0.16f, 0.15f, 0.08f);
 
         [Serializable]
         private sealed class SlotView
         {
             public UiShape Shape;
-            public Vector2 Center;
             public Image Icon;
             public Sprite Fallback;
 
-            [Tooltip("Thin sector on the inner edge: its sweep shows the reload.")]
+            [Tooltip("Progress bar on the bottom edge of the slot.")]
             public UiShape Reload;
 
-            [Tooltip("Magazine ticks along the outer arc (placed at runtime by the magazine size).")]
+            [Tooltip("Magazine ticks along the outside of the slot's top edge.")]
             public UiShape[] Ticks;
 
             [Tooltip("Rounds left in reserve.")]
             public TMP_Text Reserve;
-
-            public float Start;
-            public float Sweep;
 
             [NonSerialized] public WeaponSlotState State;
             [NonSerialized] public TouchPress Press;
@@ -61,9 +60,6 @@ namespace Purge.Presentation.UI.Touch
         [Tooltip("Weapon slot 2 (RB).")]
         [SerializeField] private SlotView _ranged = new SlotView();
 
-        [Header("Geometry (content space)")]
-        [SerializeField] private float _tickRadius = 284f;
-
         [Header("Use")]
         [SerializeField] private UiShape _use;
         [SerializeField] private Image _useIcon;
@@ -80,7 +76,7 @@ namespace Purge.Presentation.UI.Touch
         [SerializeField] private UiShape _gas;
         [SerializeField] private UiShape _brake;
 
-        [Header("Throwable sector (LT)")]
+        [Header("Throwable slot (LT)")]
         [SerializeField] private UiShape _throw;
         [SerializeField] private Image _throwIcon;
         [SerializeField] private TMP_Text _throwCount;
@@ -170,6 +166,21 @@ namespace Purge.Presentation.UI.Touch
             _slots.localScale = new Vector3(inverseAttackScale, inverseAttackScale, 1f);
         }
 
+        public Vector2 DefaultSlotOffset(TouchElement element, float aim, float attackScale)
+        {
+            if (_scheme != TouchScheme.TwoSticks || _slots == null || AimStick == null) return Vector2.zero;
+            // The aim area scales about the cluster corner, moving the ring's rest centre too.
+            var centreOffset = _slots.anchoredPosition * ((aim - 1f) * attackScale);
+            var radiusGrowth = AimStick.Ring.rect.width * 0.5f * Mathf.Max(0f, aim * attackScale - 1f);
+            var outward = element switch
+            {
+                TouchElement.Melee => Vector2.up,
+                TouchElement.Ranged => new Vector2(-1f, 1f),
+                _ => Vector2.left,
+            };
+            return centreOffset + outward * radiusGrowth;
+        }
+
         public void SetMirrored(bool mirrored)
         {
             _mirrored = mirrored;
@@ -180,6 +191,7 @@ namespace Purge.Presentation.UI.Touch
             Unmirror(_ranged.Reserve);
             Unmirror(_throwIcon);
             Unmirror(_throwCount);
+            Unmirror(_useIcon);
         }
 
         private void Unmirror(Graphic graphic)
@@ -245,7 +257,7 @@ namespace Purge.Presentation.UI.Touch
                 if (_throwState.Equipped && _shownThrowCount != _throwState.Ammo)
                 {
                     _shownThrowCount = _throwState.Ammo;
-                    _throwCount.SetText("{0}", _throwState.Ammo);
+                    _throwCount.SetText("×{0}", _throwState.Ammo);
                 }
             }
         }
@@ -253,8 +265,16 @@ namespace Purge.Presentation.UI.Touch
         private void PaintButton(UiShape shape, bool enabled, bool accent, TouchPress press, bool danger = false)
         {
             if (shape == null) return;
-            var line = danger ? _style.Danger : accent ? _style.Accent : _style.Line;
-            var fill = press != null && press.IsPressed ? _style.PressedFill : _style.Fill;
+            var chamfered = shape.Kind == UiShapeKind.ChamferedRect;
+            var line = danger ? _style.Danger : accent ? _style.Accent : chamfered ? ButtonLine : _style.Line;
+            var fill = _style.Fill;
+            if (chamfered)
+            {
+                fill = accent ? ActiveFill : ButtonFill;
+                fill.a = Mathf.Max(_style.Fill.a, 0.65f);
+                shape.StrokeWidth = accent || danger ? 3.5f : 2.5f;
+            }
+            if (press != null && press.IsPressed) fill = _style.PressedFill;
             if (!enabled)
             {
                 line.a *= _style.DisabledAlpha;
@@ -289,11 +309,12 @@ namespace Purge.Presentation.UI.Touch
         {
             var state = slot.State;
             var shown = state.Equipped && state.Magazine > 0;
+            var reloading = state.Equipped && state.Reloading;
             var count = shown ? Mathf.Min(state.Magazine, MaxTicks) : 0;
             PlaceTicks(slot, count);
 
             // More rounds than ticks: each tick stands for a share of the magazine.
-            var lit = shown && !state.Reloading ? Mathf.CeilToInt(state.Ammo * count / (float)state.Magazine) : 0;
+            var lit = shown && !reloading ? Mathf.CeilToInt(state.Ammo * count / (float)state.Magazine) : 0;
             var dim = state.OutOfAmmo ? _style.Danger : _style.Line;
             dim.a *= 0.3f;
             if (slot.Ticks != null)
@@ -302,13 +323,10 @@ namespace Purge.Presentation.UI.Touch
                         slot.Ticks[i].Fill = i < lit ? _style.Text : dim;
 
             if (slot.Reload == null) return;
-            var reloading = state.Equipped && state.Reloading;
-            slot.Reload.enabled = reloading;
-            if (!reloading) return;
-            // Grows from the start of the slot (its upper end).
-            var sweep = slot.Sweep * Mathf.Clamp01(state.Reload);
-            slot.Reload.SetSector(slot.Reload.Center, slot.Reload.InnerRadius, slot.Reload.OuterRadius, slot.Start, sweep);
-            slot.Reload.Fill = _style.Accent;
+            var progress = Mathf.Clamp01(state.Reload);
+            slot.Reload.enabled = reloading && progress > 0f;
+            if (slot.Reload.enabled)
+                slot.Reload.rectTransform.localScale = new Vector3(progress, 1f, 1f);
         }
 
         /// <summary>The reserve under the icon; hidden for melee and an endless reserve (the base pistol).</summary>
@@ -328,13 +346,14 @@ namespace Purge.Presentation.UI.Touch
             slot.Reserve.color = state.Reserve == 0 ? _style.Danger : _style.MutedText;
         }
 
-        /// <summary>Spreads <paramref name="count"/> ticks evenly over the slot's outer arc (only when the count changes).</summary>
+        /// <summary>Spreads the magazine ticks along the straight part of the outer top edge.</summary>
         private void PlaceTicks(SlotView slot, int count)
         {
             if (count == slot.PlacedTicks || slot.Ticks == null) return;
             slot.PlacedTicks = count;
-            var from = slot.Start + TickMargin;
-            var to = slot.Start + slot.Sweep - TickMargin;
+            var halfWidth = slot.Shape.rectTransform.rect.width * 0.5f;
+            var start = -halfWidth + slot.Shape.CornerRadius + TickEdgeInset;
+            var end = halfWidth - TickEdgeInset;
             for (var i = 0; i < slot.Ticks.Length; i++)
             {
                 var tick = slot.Ticks[i];
@@ -342,11 +361,9 @@ namespace Purge.Presentation.UI.Touch
                 var visible = i < count;
                 tick.gameObject.SetActive(visible);
                 if (!visible) continue;
-                var angle = count > 1 ? Mathf.Lerp(from, to, i / (float)(count - 1)) : (from + to) * 0.5f;
-                var rad = angle * Mathf.Deg2Rad;
                 var rect = tick.rectTransform;
-                rect.anchoredPosition = slot.Center + new Vector2(Mathf.Cos(rad), Mathf.Sin(rad)) * _tickRadius;
-                rect.localRotation = Quaternion.Euler(0f, 0f, angle - 90f);
+                var fraction = count > 1 ? i / (float)(count - 1) : 0.5f;
+                rect.anchoredPosition = new Vector2(Mathf.Lerp(start, end, fraction), rect.anchoredPosition.y);
             }
         }
 
@@ -357,7 +374,7 @@ namespace Purge.Presentation.UI.Touch
             if (_use != null && !available)
             {
                 // Still a button (nothing happens): faint, not disabled-looking grey.
-                var line = _style.Line;
+                var line = ButtonLine;
                 line.a *= 0.55f;
                 _use.Stroke = line;
             }

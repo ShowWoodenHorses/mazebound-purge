@@ -34,7 +34,7 @@ namespace Purge.Presentation.UI.Shapes
         [Tooltip("Outline width, canvas units. 0 = no outline.")]
         [SerializeField, Min(0f)] private float _strokeWidth = 1.5f;
 
-        [Tooltip("Rect and sector: corner radius; Arrow: length of the tip; canvas units.")]
+        [Tooltip("Rect and sector: corner radius; Arrow: tip length; ChamferedRect: corner cut; canvas units.")]
         [SerializeField, Min(0f)] private float _cornerRadius;
 
         [Tooltip("Sector: centre in the rect, 0..1 (1, 0 = bottom-right corner).")]
@@ -160,6 +160,8 @@ namespace Purge.Presentation.UI.Shapes
                     return UiShapeMath.RoundedRect(local - rect.center, rect.size * 0.5f, float.MaxValue);
                 case UiShapeKind.Arrow:
                     return UiShapeMath.Arrow(local - rect.center, rect.size * 0.5f, _cornerRadius);
+                case UiShapeKind.ChamferedRect:
+                    return UiShapeMath.ChamferedRect(local - rect.center, rect.size * 0.5f, _cornerRadius);
                 default:
                     return UiShapeMath.RoundedRect(local - rect.center, rect.size * 0.5f, _cornerRadius);
             }
@@ -219,8 +221,13 @@ namespace Purge.Presentation.UI.Shapes
             }
 
             // A negative kind carries the sector corner radius without using another vertex channel.
-            var kind = _kind == UiShapeKind.Sector ? (_cornerRadius > 0f ? -_cornerRadius : 1f) :
-                _kind == UiShapeKind.Arrow ? 2f : 0f;
+            var kind = _kind switch
+            {
+                UiShapeKind.Sector => _cornerRadius > 0f ? -_cornerRadius : 1f,
+                UiShapeKind.Arrow => 2f,
+                UiShapeKind.ChamferedRect => 3f,
+                _ => 0f,
+            };
             Color32 tint = color;
             AddCorner(vh, new Vector2(drawn.xMin, drawn.yMin));
             AddCorner(vh, new Vector2(drawn.xMin, drawn.yMax));

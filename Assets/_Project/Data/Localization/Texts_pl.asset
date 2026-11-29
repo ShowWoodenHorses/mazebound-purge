@@ -288,6 +288,12 @@ MonoBehaviour:
   - booster.booster_scouting.text
   - arsenal.locked
   - arsenal.level
+  - arsenal.drop.title
+  - arsenal.drop.context
+  - arsenal.drop.hint
+  - arsenal.drop.loading
+  - arsenal.drop.empty
+  - arsenal.drop.error
   - arsenal.damage
   - arsenal.dps
   - arsenal.range
@@ -878,6 +884,12 @@ MonoBehaviour:
   - "Ca\u0142a mapa jest odkryta od pocz\u0105tku."
   - Zablokowane
   - Poziom
+  - "\u0141up z broni\u0105"
+  - "Nowa rozgrywka bez wzmocnie\u0144"
+  - "Szansa, gdy zwyk\u0142y wr\xF3g upu\u015Bci bro\u0144"
+  - "Wczytywanie \u0142up\xF3w..."
+  - "Brak dost\u0119pnej broni"
+  - "Nie uda\u0142o si\u0119 wczyta\u0107 \u0142up\xF3w"
   - "Obra\u017Cenia / atak"
   - "Obra\u017Cenia / sekund\u0119"
   - "Zasi\u0119g"

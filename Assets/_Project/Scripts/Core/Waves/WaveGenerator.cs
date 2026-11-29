@@ -38,7 +38,7 @@ namespace Purge.Core.Waves
         public const int MaxSpawns = 2000;
 
         public static List<WaveSpawn> Generate(WaveDefinition wave, DifficultyDefinition difficulty, int seed,
-            int maxSpawns = MaxSpawns)
+            int maxSpawns = MaxSpawns, int extraSpawnPercent = 0, int bossAndEscortCount = 0)
         {
             var result = new List<WaveSpawn>();
             if (wave == null) return result;
@@ -75,6 +75,22 @@ namespace Purge.Core.Waves
                 left -= pool[picked].Cost;
             }
 
+            if (extraSpawnPercent > 0 && picks.Count > 0)
+            {
+                var originalPickCount = picks.Count;
+                var originalSpawnCount = originalPickCount;
+                foreach (var group in wave.Groups)
+                    if (group != null && group.Monster != null)
+                        originalSpawnCount += ScaledGroupCount(group, countFactor);
+
+                var extra = (int)Math.Round((originalSpawnCount + bossAndEscortCount) * extraSpawnPercent / 100d,
+                    MidpointRounding.AwayFromZero);
+                extra = Math.Min(extra, maxSpawns - originalSpawnCount);
+                // Sample the original picks evenly. Scripted groups and bosses keep their original composition.
+                for (var i = 0; i < extra; i++)
+                    picks.Add(picks[i * originalPickCount / extra]);
+            }
+
             var packSize = wave.PackSize;
             var packs = (picks.Count + packSize - 1) / packSize;
             var interval = packs > 1 ? wave.SpawnTime / packs : 0f;
@@ -90,7 +106,7 @@ namespace Purge.Core.Waves
             foreach (var group in wave.Groups)
             {
                 if (group == null || group.Monster == null) continue;
-                var count = Math.Max(1, (int)Math.Round(group.Count * countFactor));
+                var count = ScaledGroupCount(group, countFactor);
                 for (var i = 0; i < count && result.Count < maxSpawns; i++)
                     result.Add(new WaveSpawn(group.Time, group.Monster, groupPack, group.Point));
                 groupPack++;
@@ -113,7 +129,7 @@ namespace Purge.Core.Waves
             foreach (var group in boss.Escort)
             {
                 if (group == null || group.Monster == null) continue;
-                var count = Math.Max(1, (int)Math.Round(group.Count * countFactor));
+                var count = ScaledGroupCount(group, countFactor);
                 for (var i = 0; i < count && result.Count < maxSpawns; i++)
                     result.Add(new WaveSpawn(group.Time, group.Monster, pack, group.Point));
                 pack++;
@@ -125,6 +141,9 @@ namespace Purge.Core.Waves
 
         /// <summary>The seed of wave <paramref name="index"/> of a run.</summary>
         public static int SeedOf(int runSeed, int index) => (int)StableHash.Of($"wave/{runSeed}/{index}");
+
+        private static int ScaledGroupCount(WaveGroup group, float countFactor) =>
+            Math.Max(1, (int)Math.Round(group.Count * countFactor));
 
         private static void SortByTime(List<WaveSpawn> list)
         {

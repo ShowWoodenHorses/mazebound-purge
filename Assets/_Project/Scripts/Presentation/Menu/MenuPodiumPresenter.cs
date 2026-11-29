@@ -10,6 +10,7 @@ using Purge.Core.Definitions;
 using Purge.Core.Visual;
 using Purge.Presentation.Visual;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using P = Purge.Presentation.Visual.PlayerAnimatorParameters;
 
 namespace Purge.Presentation.Menu
@@ -87,7 +88,7 @@ namespace Purge.Presentation.Menu
                 await LoadCharacterAsync(lifetime.Token);
                 if (_character == null) return;
                 demo = new MenuPodiumDemo(_view, _animator, _rig, ShowLoadedWeapon);
-                await demo.LoadAsync(_definitions, _assets, GetOrCreateAsync, lifetime.Token);
+                await demo.LoadAsync(_definitions, _assets, GetWeaponPrefab, CreateWeapon, lifetime.Token);
                 lifetime.Token.ThrowIfCancellationRequested();
                 if (!demo.IsReady) return;
                 _view.SetDemo(demo);
@@ -162,20 +163,23 @@ namespace Purge.Presentation.Menu
                     _animator.SetInteger(P.WeaponHash, weapon == null ? P.WeaponNone : P.SetOf(weapon.Hold));
         }
 
-        private async UniTask<GameObject> GetOrCreateAsync(WeaponDefinition weapon, CancellationToken cancellation)
+        private AssetReferenceGameObject GetWeaponPrefab(WeaponDefinition weapon)
         {
-            if (_weapons.TryGetValue(weapon, out var existing)) return existing;
-            if (_rig == null || !_rig.IsValid) return _weapons[weapon] = null;
+            if (_rig == null || !_rig.IsValid) return null;
 
             var visual = _definitions.WeaponVisuals != null ? _definitions.WeaponVisuals.Find(weapon) : null;
             if (visual?.HeldPrefab == null || !visual.HeldPrefab.RuntimeKeyIsValid())
             {
                 GameLog.Warning(LogChannel.Visual, $"Menu podium: weapon '{weapon.Id}' has no held look.");
-                return _weapons[weapon] = null;
+                return null;
             }
 
-            var prefab = await _assets.LoadAsync<GameObject>(visual.HeldPrefab, cancellation);
-            cancellation.ThrowIfCancellationRequested();
+            return visual.HeldPrefab;
+        }
+
+        private void CreateWeapon(WeaponDefinition weapon, GameObject prefab)
+        {
+            if (_weapons.ContainsKey(weapon)) return;
             var parent = weapon.IsMelee ? _rig.MeleeSocket : _rig.PalmRight;
             var instance = UnityEngine.Object.Instantiate(prefab, parent, false);
             instance.name = "Weapon " + weapon.Id;
@@ -184,7 +188,7 @@ namespace Purge.Presentation.Menu
             instance.transform.localRotation = model != null ? model.GripRotation : Quaternion.identity;
             if (model != null) instance.transform.localScale *= model.HeldScale;
             instance.SetActive(false);
-            return _weapons[weapon] = instance;
+            _weapons.Add(weapon, instance);
         }
     }
 }

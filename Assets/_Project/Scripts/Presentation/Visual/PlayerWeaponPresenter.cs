@@ -87,21 +87,27 @@ namespace Purge.Presentation.Visual
             if (Debug.isDebugBuild && _shared?.Content != null)
                 foreach (var item in _shared.Content.Items)
                     if (item is WeaponDefinition weapon) _wanted.Add(weapon);
+            var batch = new PrefabLoadBatch();
+            var views = new List<(WeaponDefinition Definition, int Prefab)>();
             foreach (var definition in _wanted)
             {
                 if (definition == null || _prefabs.ContainsKey(definition)) continue;
+                _prefabs.Add(definition, null);
 
                 var visual = _catalog != null ? _catalog.Find(definition) : null;
                 if (visual?.HeldPrefab == null || !visual.HeldPrefab.RuntimeKeyIsValid())
                 {
                     GameLog.Warning(LogChannel.Visual, $"Weapon '{definition.Id}' has no held look.");
-                    _prefabs[definition] = null;
                     continue;
                 }
 
-                _prefabs[definition] = await _assets.LoadAsync<GameObject>(visual.HeldPrefab, cancellation);
-                cancellation.ThrowIfCancellationRequested();
+                views.Add((definition, batch.Add(visual.HeldPrefab)));
             }
+
+            var prefabs = await batch.LoadAsync(_assets, cancellation);
+            cancellation.ThrowIfCancellationRequested();
+            foreach (var (definition, prefab) in views)
+                _prefabs[definition] = prefabs[prefab];
 
             foreach (var definition in _prefabs.Keys)
             {

@@ -92,12 +92,17 @@ namespace Purge.Presentation.Visual
 
             _parent = new GameObject("Pack Effects").transform;
             _parent.SetParent(_root != null ? _root.transform : null, false);
+            var batch = new PrefabLoadBatch();
+            var views = new Dictionary<string, int>();
             foreach (var reference in wanted)
+                if (!views.ContainsKey(reference.AssetGUID))
+                    views.Add(reference.AssetGUID, batch.Add(reference));
+
+            var prefabs = await batch.LoadAsync(_assets, cancellation);
+            cancellation.ThrowIfCancellationRequested();
+            foreach (var view in views)
             {
-                var key = reference.AssetGUID;
-                if (_kinds.ContainsKey(key)) continue;
-                var prefab = await _assets.LoadAsync<GameObject>(reference, cancellation);
-                cancellation.ThrowIfCancellationRequested();
+                var prefab = prefabs[view.Value];
                 // A looping effect is held by its one user (the player's stream).
                 var effect = prefab.GetComponent<CombatEffect>();
                 var count = effect != null && effect.Looping ? 1 : PoolSize;
@@ -108,7 +113,7 @@ namespace Purge.Presentation.Visual
                     kind.Instances[i].Id = _all.Count;
                     _all.Add(kind.Instances[i]);
                 }
-                _kinds[key] = kind;
+                _kinds[view.Key] = kind;
                 _warmup.Add(kind.Instances[0].View);
             }
         }

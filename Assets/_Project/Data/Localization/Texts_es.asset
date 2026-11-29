@@ -288,6 +288,12 @@ MonoBehaviour:
   - booster.booster_scouting.text
   - arsenal.locked
   - arsenal.level
+  - arsenal.drop.title
+  - arsenal.drop.context
+  - arsenal.drop.hint
+  - arsenal.drop.loading
+  - arsenal.drop.empty
+  - arsenal.drop.error
   - arsenal.damage
   - arsenal.dps
   - arsenal.range
@@ -869,6 +875,12 @@ MonoBehaviour:
   - "Todo el mapa est\xE1 abierto desde el inicio."
   - Bloqueado
   - Nivel
+  - "Bot\xEDn de armas"
+  - "Nueva partida sin potenciadores"
+  - "Probabilidad si un enemigo com\xFAn suelta un arma"
+  - "Cargando bot\xEDn de armas..."
+  - No hay armas disponibles
+  - "No se pudo cargar el bot\xEDn"
   - "Da\xF1o / ataque"
   - "Da\xF1o / segundo"
   - Alcance

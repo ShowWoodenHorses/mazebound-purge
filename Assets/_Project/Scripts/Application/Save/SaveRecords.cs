@@ -195,6 +195,7 @@ namespace Purge.Application.Save
         public bool SupplyPlaced;
         public int Barrier;
         public List<Purge.Gameplay.Run.SupplyAmmo> AmmoReserve = new List<Purge.Gameplay.Run.SupplyAmmo>();
+        public List<string> DroppedWeaponIds = new List<string>();
         public List<Purge.Gameplay.Run.SupplyAmmo> Supply = new List<Purge.Gameplay.Run.SupplyAmmo>();
         public Purge.Core.Definitions.CharacterSkills Skills;
 
@@ -254,6 +255,7 @@ namespace Purge.Application.Save
             SupplyPlaced = false;
             Supply.Clear();
             AmmoReserve.Clear();
+            DroppedWeaponIds?.Clear();
             Barrier = 0;
             Skills = Purge.Core.Definitions.CharacterSkills.None;
             StartMedkitTaken = false;
@@ -280,6 +282,7 @@ namespace Purge.Application.Save
             if (!Enum.IsDefined(typeof(RunMode), Mode)) Mode = RunMode.Level;
             if (Wave < 0) Wave = 0;
             AmmoReserve ??= new List<Purge.Gameplay.Run.SupplyAmmo>();
+            DroppedWeaponIds ??= new List<string>();
             Supply ??= new List<Purge.Gameplay.Run.SupplyAmmo>();
             Supply.RemoveAll(item => item == null || string.IsNullOrEmpty(item.AmmoId) || item.Rounds <= 0);
             if (FreeRerolls < 0) FreeRerolls = 0;

@@ -472,11 +472,12 @@ namespace Purge.Presentation.UI
         {
             if (_ammoTemplate == null || _ammoRow == null) return;
             PrepareAmmo(entries.Count);
+            var separator = _style != null ? $" <color=#{ColorUtility.ToHtmlStringRGB(_style.Accent)}>|</color>" : " |";
             for (var i = 0; i < _ammoTexts.Count; i++)
             {
                 var shown = i < entries.Count;
                 _ammoTexts[i].gameObject.SetActive(shown);
-                if (shown) _ammoTexts[i].text = entries[i];
+                if (shown) _ammoTexts[i].text = entries[i] + separator;
             }
 
             _ammoRow.gameObject.SetActive(entries.Count > 0);

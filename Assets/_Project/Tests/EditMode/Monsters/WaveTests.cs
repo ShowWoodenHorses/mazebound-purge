@@ -117,6 +117,22 @@ namespace Purge.Tests.EditMode.Monsters
         }
 
         [Test]
+        public void Generator_ExtraSpawnsUseTotalIncludingFixedGroupsAndBoss()
+        {
+            var wave = new WaveDefinition(10f, new[] { new WaveMonster(_mass, 1f) },
+                new[] { new WaveGroup(_officer, 2, 10f, 3) });
+
+            var spawns = WaveGenerator.Generate(wave, null, 7, extraSpawnPercent: 30, bossAndEscortCount: 3);
+            Assert.That(spawns.Count, Is.EqualTo(17), "12 regular spawns plus 30% of the full wave (15)");
+            Assert.That(spawns.FindAll(spawn => spawn.Monster == _officer && spawn.Point == 3).Count, Is.EqualTo(2));
+
+            var capped = WaveGenerator.Generate(wave, null, 7, maxSpawns: 14, extraSpawnPercent: 30,
+                bossAndEscortCount: 3);
+            Assert.That(capped.Count, Is.EqualTo(14));
+            Assert.That(capped.FindAll(spawn => spawn.Monster == _officer && spawn.Point == 3).Count, Is.EqualTo(2));
+        }
+
+        [Test]
         public void Generator_SameSeed_SameWave()
         {
             var wave = new WaveDefinition(60f, new[] { new WaveMonster(_mass, 3f), new WaveMonster(_officer, 1f) });

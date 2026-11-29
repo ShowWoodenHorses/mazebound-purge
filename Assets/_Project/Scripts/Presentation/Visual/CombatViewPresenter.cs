@@ -87,7 +87,8 @@ namespace Purge.Presentation.Visual
         private readonly List<Tracer> _newTracers = new List<Tracer>();
         private readonly List<ActiveEffect> _effects = new List<ActiveEffect>();
         private readonly List<GameObject> _warmup = new List<GameObject>();
-        private readonly List<IDamageable> _meleeTargets = new List<IDamageable>();
+        private readonly List<(IDamageable Object, Vector2 HitPoint)> _meleeHits =
+            new List<(IDamageable Object, Vector2 HitPoint)>();
 
         private ObjectPool<Tracer> _tracerPool;
         private ObjectPool<Tracer> _rocketPool;
@@ -107,6 +108,8 @@ namespace Purge.Presentation.Visual
         private float _swingLeft;
         private float _meleeHitsLeft;
         private Vector2 _meleeDirection;
+        private int _meleeFloor;
+        private float _meleeHitHeight;
         private float _meleeSweep;
         private WeaponDefinition _meleeWeapon;
         private AssetReferenceGameObject _streamLook;
@@ -226,7 +229,7 @@ namespace Purge.Presentation.Visual
             _warmup.Clear();
             _shotPending = false;
             _meleePending = false;
-            _meleeTargets.Clear();
+            _meleeHits.Clear();
             _streamLook = null;
             _burstWeapon = null;
 
@@ -453,8 +456,17 @@ namespace Purge.Presentation.Visual
             _swingShown = false;
             _meleeDirection = direction;
             _meleeWeapon = weapon.Definition;
-            _meleeTargets.Clear();
-            _meleeTargets.AddRange(_combat.LastMeleeHits);
+            _meleeFloor = _player.Floor;
+            _meleeHitHeight = _player.ViewHeight + ShotHeight;
+            _meleeHits.Clear();
+            // Horde slots can be reused before the animation reaches contact.
+            foreach (var target in _combat.LastMeleeTargets)
+            {
+                if (target.Object != null)
+                    _meleeHits.Add((target.Object, default));
+                else if (_targets != null)
+                    _meleeHits.Add((null, _targets.PositionOf(target) - direction * (_targets.RadiusOf(target) * 0.8f)));
+            }
         }
 
         // ---- Streams and bursts (stage Э2) ----
@@ -585,9 +597,14 @@ namespace Purge.Presentation.Visual
         {
             if (!_swingShown)
                 ShowSwing();
-            foreach (var target in _meleeTargets)
-                Show(_hitPool, target.Position - _meleeDirection * (target.Radius * 0.8f), _player.ViewHeight + ShotHeight, -_meleeDirection, _player.Floor);
-            _meleeTargets.Clear();
+            foreach (var hit in _meleeHits)
+            {
+                var point = hit.Object != null
+                    ? hit.Object.Position - _meleeDirection * (hit.Object.Radius * 0.8f)
+                    : hit.HitPoint;
+                Show(_hitPool, point, _meleeHitHeight, -_meleeDirection, _meleeFloor);
+            }
+            _meleeHits.Clear();
             _meleePending = false;
         }
 

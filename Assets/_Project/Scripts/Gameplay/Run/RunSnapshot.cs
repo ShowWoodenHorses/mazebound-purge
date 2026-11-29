@@ -86,6 +86,7 @@ namespace Purge.Gameplay.Run
         public bool SupplyPlaced;
         public int Barrier;
         public List<SupplyAmmo> AmmoReserve = new List<SupplyAmmo>();
+        public List<string> DroppedWeaponIds = new List<string>();
         public List<Purge.Gameplay.Run.SupplyAmmo> Supply = new List<Purge.Gameplay.Run.SupplyAmmo>();
         public Purge.Core.Definitions.CharacterSkills Skills;
 

@@ -220,6 +220,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 11031c8e8aad95b4190b09b12f3b447f
+    m_Address: Assets/_Project/Data/Waves/Castle_01.asset
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 113e25a934336cf4b9b21fda3170199d
     m_Address: Assets/_Project/Art/ThirdParty/PolygonMilitary/Materials/WeaponTextures/PolygonMilitary_Weapon_Mat_01.mat
     m_ReadOnly: 0
@@ -2137,6 +2142,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ad2462185548fec429a89a13ef0b2fca
     m_Address: Assets/_Project/Art/ThirdParty/PolygonHorrorMansion/Textures/Alts/PolygonHorror_Texture_01_A.png
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ad4cd176d5cb2024d82e4c4f6c1ed361
+    m_Address: Assets/_Project/Data/Horde/Castle01Horde.asset
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

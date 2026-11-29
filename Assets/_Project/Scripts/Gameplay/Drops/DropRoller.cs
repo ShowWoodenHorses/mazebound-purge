@@ -52,6 +52,9 @@ namespace Purge.Gameplay.Drops
 
         /// <summary>× the weights of weapons and throwables above Common (the difficulty's <c>DropRarity</c>); 0 = 1.</summary>
         public float RarityFactor;
+
+        /// <summary>Weapons already dropped by monsters this run, when rolling a monster's drop.</summary>
+        public HashSet<string> DroppedWeaponIds;
     }
 
     /// <summary>
@@ -217,8 +220,24 @@ namespace Purge.Gameplay.Drops
         {
             var total = 0f;
             foreach (var weapon in pool.Weapons)
-                if (!InSlots(weapon, context)) total += Weight(table, weapon.Rarity, context) * pool.WeightOf(weapon);
+                total += WeaponWeight(table, pool, weapon, context);
             return total;
+        }
+
+        /// <summary>Relative distribution for an ordinary weapon drop with the given starting conditions.</summary>
+        public static void GetWeaponChances(DropPool pool, in DropContext context,
+            List<(WeaponDefinition Weapon, float Chance)> result)
+        {
+            result.Clear();
+            var table = pool?.Table;
+            if (table == null || table.WeaponWeight <= 0f) return;
+            var total = WeaponTotal(table, pool, context);
+            if (total <= 0f) return;
+            foreach (var weapon in pool.Weapons)
+            {
+                var weight = WeaponWeight(table, pool, weapon, context);
+                if (weight > 0f) result.Add((weapon, weight / total));
+            }
         }
 
         /// <summary>
@@ -236,14 +255,20 @@ namespace Purge.Gameplay.Drops
             return WeaponTotal(table, pool, any) > 0f ? RollWeapon(table, pool, any, random) : DropRoll.Nothing;
         }
 
+        private static float WeaponWeight(DropTable table, DropPool pool, WeaponDefinition weapon, in DropContext context)
+        {
+            if (InSlots(weapon, context)) return 0f;
+            var weight = Weight(table, weapon.Rarity, context) * pool.WeightOf(weapon);
+            return context.DroppedWeaponIds?.Contains(weapon.Id) == true ? weight * 0.25f : weight;
+        }
+
         private static DropRoll RollWeapon(DropTable table, DropPool pool, in DropContext context, DeterministicRandom random)
         {
             var pick = (float)random.NextDouble() * WeaponTotal(table, pool, context);
             WeaponDefinition last = null;
             foreach (var weapon in pool.Weapons)
             {
-                if (InSlots(weapon, context)) continue;
-                var weight = Weight(table, weapon.Rarity, context) * pool.WeightOf(weapon);
+                var weight = WeaponWeight(table, pool, weapon, context);
                 if (weight <= 0f) continue;
                 last = weapon;
                 if ((pick -= weight) < 0f) break;

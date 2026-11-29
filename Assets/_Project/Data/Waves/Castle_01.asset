@@ -491,3 +491,4 @@ MonoBehaviour:
       _minimumDifficulty: 0
   _pauseTime: 20
   _firstDelay: 3
+  _extraSpawnPercent: 30

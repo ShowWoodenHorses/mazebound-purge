@@ -613,6 +613,7 @@ namespace Purge.Tests.EditMode.Progress
             run.Explored = "AQID";
             run.DestroyedVehicles.Add("vehicle_1");
             run.VehicleHealth["vehicle_2"] = 140.5f;
+            run.DroppedWeaponIds.Add("shotgun");
             _progress.SaveRun("first", 0, run);
 
             _save.Load();
@@ -621,6 +622,7 @@ namespace Purge.Tests.EditMode.Progress
             Assert.AreEqual(3, _save.Data.Run.Wave, "the save counts waves from 1");
             var loaded = _progress.LoadRun();
             Assert.AreEqual(77, loaded.Seed);
+            CollectionAssert.AreEqual(new[] { "shotgun" }, loaded.DroppedWeaponIds);
             Assert.AreEqual(2, loaded.Wave);
             Assert.IsTrue(loaded.WaveInProgress);
             Assert.AreEqual(2, loaded.NextWave);

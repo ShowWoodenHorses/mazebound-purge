@@ -149,7 +149,7 @@ namespace Purge.Editor.Dev
                 waves[i] = wave;
             }
 
-            castle.Configure(waves, forest.PauseTime, forest.FirstDelay);
+            castle.Configure(waves, forest.PauseTime, forest.FirstDelay, extraSpawnPercent: 30);
         }
 
         private static T Require<T>(string path) where T : UnityEngine.Object =>

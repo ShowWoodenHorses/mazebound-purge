@@ -8,6 +8,7 @@ using Purge.Core.Common;
 using Purge.Core.Content;
 using Purge.Core.Definitions;
 using Purge.Core.Level;
+using Purge.Gameplay.Drops;
 using Purge.Gameplay.Level;
 using Purge.Gameplay.Objects;
 using Purge.Gameplay.Vehicles;
@@ -160,6 +161,7 @@ namespace Purge.Gameplay.Run
         private readonly SmokeScreen _smoke;
         private readonly PlayerThrowing _throwing;
         private readonly Deployables _deployables;
+        private readonly DropSystem _drops;
         private readonly ContentCatalog _content;
 
         public RunCheckpoints(WaveSystem waves, RunWallet wallet, RunScore score, RunExperience experience, CardSystem cards,
@@ -168,7 +170,7 @@ namespace Purge.Gameplay.Run
             ChestSystem chests = null, MapExploration exploration = null, VehicleSystem vehicles = null,
             RunBoosters boosters = null, Horde.HordeSystem horde = null, RefugeSystem refuge = null,
             SpecialRunBoosters special = null, AmmoStock ammoStock = null, SmokeScreen smoke = null,
-            PlayerThrowing throwing = null, ContentCatalog content = null, Deployables deployables = null)
+            PlayerThrowing throwing = null, ContentCatalog content = null, Deployables deployables = null, DropSystem drops = null)
         {
             _horde = horde;
             _refuge = refuge;
@@ -177,6 +179,7 @@ namespace Purge.Gameplay.Run
             _smoke = smoke;
             _throwing = throwing;
             _deployables = deployables;
+            _drops = drops;
             _content = content;
             _boosters = boosters;
             _vehicles = vehicles;
@@ -319,6 +322,7 @@ namespace Purge.Gameplay.Run
             run.SecondDomeUsed = _refuge?.ExtraTimeUsed == true;
             _special?.Capture(run);
             _ammoStock?.Capture(run.AmmoReserve);
+            _drops?.CaptureDroppedWeapons(run.DroppedWeaponIds);
             run.Barrier = _health.Barrier;
             run.Skills = _options?.Skills ?? CharacterSkills.None;
             run.StartMedkitTaken = _boosters != null && _boosters.MedkitTaken;

@@ -5,13 +5,14 @@
 ## Runtime-каркас
 - Сцены: **Bootstrap** (всегда загружена; `ProjectLifetimeScope` + UI-экраны) и **Game** (грузится аддитивно на каждый уровень; `LevelLifetimeScope` с `autoRun = false`, камера, свет). Пересоздаются меню **Purge → Dev → Build Runtime Scenes** (`RuntimeScenesBuilder`) — правки UI вносить в билдер, а не только в сцену.
 - Точка входа — `ApplicationEntryPoint` (VContainer `IAsyncStartable`). Сервисы приложения реализуют `IApplicationService`, инициализируются `GameFlow.InitializeApplication` в порядке регистрации.
-- `GameFlow.OpenMainMenu` ждёт `IMainMenuPreparation` до публикации `MainMenu`. Подиум готовится во время экрана загрузки при первом входе в меню и использует уже загруженные ассеты при возврате.
+- `GameFlow.OpenMainMenu` ждёт `IMainMenuPreparation` до публикации `MainMenu`. На первом входе `MenuPodiumDemo` одновременно запрашивает модели монстров и пакет уникальных префабов демосцены, затем создаёт объекты. При возврате подиум использует уже загруженные ассеты.
 - `GameFlow` (Application) не знает VContainer: уровень создаёт `ILevelSessionFactory` → `LevelSessionFactory` (Composition) грузит Game, строит `LevelLifetimeScope` дочерним к проектному и регистрирует в нём `LevelData` и `IAssetOwner` уровня. Переходы GameFlow идут по одному, новый отменяет текущий
   - любое исключение → полная выгрузка уровня → `GameFlowState.Error`.
 - Шаги загрузки уровня (§9) — `ILevelLoadStep` со `Stage` (`LevelLoadStage`), регистрируются в `LevelLifetimeScope` из любого слоя; `LevelRuntime` выполняет их по порядку.
   - Последний — `LevelWarmup` (стадия `Warmup`): все вьюхи уровня (и скрытые, с неактивными детьми) и объекты от `IViewWarmup` один раз рисуются служебной камерой на весь уровень, затем `GC.Collect`.
   - **Во время игры ничего не создавать впервые:** новые виды объектов (эффекты, свет, декор) создавать/пулить при загрузке и отдавать в прогрев через `IViewWarmup`. Per-frame логика уровня — `ILevelTickable`: тикается только в `Running` (пауза = нет тиков, `Time.timeScale` не трогаем).
 - Addressables: только через `IAddressablesService.CreateOwner(name)` → `IAssetOwner.LoadAsync`; handle регистрируется в owner сразу. Owner уровня освобождается после Dispose LevelScope и выгрузки Game. `AddressablesService.ActiveHandleCount` — для проверки утечек в тестах.
+  - `PrefabLoadBatch` объединяет независимые запросы префабов по `RuntimeKey` внутри шага. Дроп, оружие в руках и эффекты создают пулы после завершения своей пачки. Порядок шагов уровня и прогрев сохраняются.
 - Логи — `GameLog` (`[Purge][Channel]`, каналы из §108), не голый `Debug.Log`. `Info` в release-сборке пишется без стектрейса.
 - Каталог уровней — `LevelCatalog` (Addressable `"LevelCatalog"`, `Data/Levels/LevelCatalog.asset`); Build/Sync добавляет уровень. `LevelId` = имя ассета уровня. Уровень открыт, если пройден предыдущий в каталоге (`ProgressService.IsUnlocked`; новые уровни из обновления открываются сами).
 - **Уровни сейчас:** игровых уровней Maze нет (Level_01–30 удалены 2026-10-14); в основном каталоге — `Level_Forest_01` и отдельно `Level_Tutorial`. `Level_Run` и `Level_Dev` находятся в dev-каталоге.

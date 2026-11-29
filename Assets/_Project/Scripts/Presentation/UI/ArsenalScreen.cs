@@ -18,6 +18,11 @@ namespace Purge.Presentation.UI
         [SerializeField] private ArsenalPreview _preview;
         [SerializeField] private UiStyle _style;
         [SerializeField] private UiShape _cardFrame;
+        [SerializeField] private Button _drops, _closeDrops;
+        [SerializeField] private GameObject _dropPanel;
+        [SerializeField] private TMP_Text _dropContext, _dropStatus, _dropRow;
+        [SerializeField] private ScrollRect _dropScroll;
+        private readonly List<TMP_Text> _dropRows = new List<TMP_Text>();
         private readonly List<Button> _tiles = new List<Button>();
         [SerializeField] private Button _upgrade, _fork4a, _fork4b, _fork8a, _fork8b;
         public event Action UpgradeClicked;
@@ -25,6 +30,7 @@ namespace Purge.Presentation.UI
         public ArsenalPreview Preview => _preview;
         public event Action BackClicked, PreviousClicked, NextClicked, BuyClicked, FavoriteClicked, ExcludeClicked;
         public event Action<int> Selected;
+        public event Action DropsClicked, CloseDropsClicked;
         private void Awake()
         {
             Bind(_upgrade,()=>UpgradeClicked?.Invoke());
@@ -33,6 +39,42 @@ namespace Purge.Presentation.UI
             Bind(_back, () => BackClicked?.Invoke()); Bind(_previous, () => PreviousClicked?.Invoke());
             Bind(_next, () => NextClicked?.Invoke()); Bind(_buy, () => BuyClicked?.Invoke());
             Bind(_favorite, () => FavoriteClicked?.Invoke()); Bind(_exclude, () => ExcludeClicked?.Invoke());
+            Bind(_drops, () => DropsClicked?.Invoke());
+            Bind(_closeDrops, () => CloseDropsClicked?.Invoke());
+        }
+
+        public void SetDropsAvailable(bool available)
+        {
+            if (_drops != null) _drops.interactable = available;
+        }
+
+        public void SetDropsVisible(bool visible)
+        {
+            if (_dropPanel == null || _dropPanel.activeSelf == visible) return;
+            _dropPanel.SetActive(visible);
+            if (visible) _closeDrops.Select();
+            else if (isActiveAndEnabled) _drops.Select();
+        }
+
+        public void ShowDrops(string context, string status,
+            IReadOnlyList<(string Name, Rarity Rarity, string Details)> rows)
+        {
+            if (_dropPanel == null) return;
+            _dropContext.text = context;
+            _dropStatus.text = status;
+            _dropStatus.gameObject.SetActive(!string.IsNullOrEmpty(status));
+            while (_dropRows.Count < rows.Count)
+                _dropRows.Add(Instantiate(_dropRow, _dropRow.transform.parent));
+            for (var i = 0; i < _dropRows.Count; i++)
+            {
+                var row = _dropRows[i];
+                row.gameObject.SetActive(i < rows.Count);
+                if (i >= rows.Count) continue;
+                var (name, rarity, details) = rows[i];
+                var color = ColorUtility.ToHtmlStringRGB(_style.RarityColor(rarity));
+                row.text = $"<color=#{color}>{name}</color>{details}";
+            }
+            _dropScroll.normalizedPosition = new Vector2(0f, 1f);
         }
         public void List(string category, int money, IReadOnlyList<string> labels, IReadOnlyList<Sprite> icons,
             IReadOnlyList<Rarity> rarities, int selected)

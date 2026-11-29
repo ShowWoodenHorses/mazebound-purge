@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Reflection;
 using NUnit.Framework;
 using Purge.Application.Meta;
@@ -104,6 +105,41 @@ namespace Purge.Tests.EditMode.Progress
             _save.Data.Arsenal.Add(new OwnedItem{Id=_weapon.Id,Level=4,Mark=PoolMark.Favorite});
             var copy=ScriptableObject.CreateInstance<WeaponDefinition>();copy.SetId(_weapon.Id);
             Assert.That(_arsenal.WeightOf(copy),Is.EqualTo(3.9f).Within(0.001));UnityEngine.Object.DestroyImmediate(copy);
+        }
+
+        [Test]
+        public void WeaponChancesUsePoolWeightsAndExcludeStartingWeapons()
+        {
+            _weapon.StartPool = true;
+            _save.Data.Arsenal.Add(new OwnedItem { Id = _weapon.Id, Level = 3, Mark = PoolMark.Favorite });
+            var other = ScriptableObject.CreateInstance<WeaponDefinition>();
+            other.SetId("other");
+            other.StartPool = true;
+            var table = ScriptableObject.CreateInstance<Purge.Core.Drops.DropTable>();
+            table.Configure("weapons", 99, 0, 0, 0, 1);
+            try
+            {
+                var pool = new DropPool(null, null, _arsenal);
+                pool.Configure(table, new[] { _weapon, other }, null);
+                var chances = new List<(WeaponDefinition Weapon, float Chance)>();
+                DropRoller.GetWeaponChances(pool, default, chances);
+                Assert.That(chances.Count, Is.EqualTo(2));
+                Assert.That(chances[0].Chance, Is.EqualTo(3.6f / 4.6f).Within(0.0001f));
+                Assert.That(chances[0].Chance + chances[1].Chance, Is.EqualTo(1f).Within(0.0001f));
+
+                var context = new DropContext { First = _weapon };
+                DropRoller.GetWeaponChances(pool, context, chances);
+                Assert.That(chances, Is.EqualTo(new[] { (other, 1f) }));
+
+                _arsenal.SetMark(other, PoolMark.Excluded);
+                DropRoller.GetWeaponChances(pool, context, chances);
+                Assert.That(chances, Is.Empty);
+            }
+            finally
+            {
+                UnityEngine.Object.DestroyImmediate(other);
+                UnityEngine.Object.DestroyImmediate(table);
+            }
         }
     }
 }

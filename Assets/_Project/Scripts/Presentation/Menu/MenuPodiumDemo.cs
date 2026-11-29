@@ -83,14 +83,49 @@ namespace Purge.Presentation.Menu
         }
 
         public async UniTask LoadAsync(SharedDefinitionsService definitions, IAssetOwner owner,
-            Func<WeaponDefinition, CancellationToken, UniTask<GameObject>> loadWeapon, CancellationToken cancellation)
+            Func<WeaponDefinition, AssetReferenceGameObject> getWeaponPrefab,
+            Action<WeaponDefinition, GameObject> createWeapon, CancellationToken cancellation)
         {
             var visual = definitions.CombatVisual;
             if (_player == null || _rig == null || visual == null || definitions.Content == null) return;
+
+            var batch = new PrefabLoadBatch();
+            int AddEffect(AssetReferenceGameObject reference) => CombatVisualDefinition.IsSet(reference) ? batch.Add(reference) : -1;
+            var tracerIndex = batch.Add(visual.Bullet);
+            var hitIndex = AddEffect(visual.TargetHit);
+            var weapons = new (WeaponDefinition Definition, int Held, int Muzzle, int Impact)[_weapons.Length];
+            var chainHitIndex = -1;
+            var chainHitCount = 0;
+            for (var i = 0; i < weapons.Length; i++)
+            {
+                var weapon = definitions.Content.Find<WeaponDefinition>(WeaponIds[i]);
+                if (weapon == null) return;
+                var held = getWeaponPrefab(weapon);
+                if (held == null) return;
+                var flash = CombatVisualDefinition.IsSet(weapon.Effects?.MuzzleFlash)
+                    ? weapon.Effects.MuzzleFlash : visual.MuzzleFlashOf(weapon.Hold) ?? visual.MuzzleFlash;
+                var muzzle = weapon.Attack is StreamAttack ? visual.StreamOf(weapon) : flash;
+                var impact = weapon.Attack is ExplosiveAttack explosive
+                    ? (CombatVisualDefinition.IsSet(explosive.Look) ? explosive.Look : visual.ExplosionOf(explosive.Radius))
+                    : null;
+                weapons[i] = (weapon, batch.Add(held), AddEffect(muzzle), AddEffect(impact));
+                if (weapon.Attack is ChainAttack chain)
+                {
+                    chainHitCount = Mathf.Clamp(chain.Jumps + 1, 1, _chainTargets.Length);
+                    chainHitIndex = AddEffect(visual.ChainHitOf(weapon) ?? visual.TargetHit);
+                }
+            }
+
+            var monsters = new UniTask<HordeVisualDefinition>[MonsterAddresses.Length];
+            for (var i = 0; i < monsters.Length; i++)
+                monsters[i] = owner.LoadAsync<HordeVisualDefinition>(MonsterAddresses[i], cancellation);
+            var (prefabs, looks) = await UniTask.WhenAll(batch.LoadAsync(owner, cancellation), UniTask.WhenAll(monsters));
+            cancellation.ThrowIfCancellationRequested();
+
             _root = new GameObject("Menu Demo").transform;
             _root.SetParent(_view.Stage, false);
             _root.gameObject.SetActive(false);
-            var tracer = await owner.LoadAsync<GameObject>(visual.Bullet, cancellation);
+            var tracer = prefabs[tracerIndex];
             _lightningMaterial = visual.ChainBolt;
             for (var i = 0; i < _tracers.Length; i++)
             {
@@ -109,34 +144,25 @@ namespace Purge.Presentation.Menu
                 _lightningMesh.uv = uv;
                 _lightningWidth = visual.ChainBoltWidth / 0.1f;
             }
-            _hit = await LoadEffect(owner, visual.TargetHit, cancellation);
-            for (var i = 0; i < _weapons.Length; i++)
+            CombatEffect EffectAt(int index) => index < 0 ? null : CreateEffect(prefabs[index]);
+            _hit = EffectAt(hitIndex);
+            for (var i = 0; i < weapons.Length; i++)
             {
-                var weapon = definitions.Content.Find<WeaponDefinition>(WeaponIds[i]);
-                if (weapon == null || await loadWeapon(weapon, cancellation) == null) return;
-                var flash = CombatVisualDefinition.IsSet(weapon.Effects?.MuzzleFlash)
-                    ? weapon.Effects.MuzzleFlash : visual.MuzzleFlashOf(weapon.Hold) ?? visual.MuzzleFlash;
-                var muzzle = weapon.Attack is StreamAttack ? visual.StreamOf(weapon) : flash;
-                var impact = weapon.Attack switch
-                {
-                    ExplosiveAttack explosive => CombatVisualDefinition.IsSet(explosive.Look)
-                        ? explosive.Look : visual.ExplosionOf(explosive.Radius),
-                    _ => null
-                };
-                _weapons[i] = new DemoWeapon(weapon, await LoadEffect(owner, muzzle, cancellation),
-                    await LoadEffect(owner, impact, cancellation));
-                if (weapon.Attack is ChainAttack chain)
-                {
-                    _chainImpacts = new CombatEffect[Mathf.Clamp(chain.Jumps + 1, 1, _chainTargets.Length)];
-                    var chainHit = visual.ChainHitOf(weapon) ?? visual.TargetHit;
-                    for (var j = 0; j < _chainImpacts.Length; j++)
-                        _chainImpacts[j] = await LoadEffect(owner, chainHit, cancellation);
-                }
+                var (weapon, held, muzzle, impact) = weapons[i];
+                createWeapon(weapon, prefabs[held]);
+                _weapons[i] = new DemoWeapon(weapon, EffectAt(muzzle), EffectAt(impact));
             }
+
+            if (chainHitCount > 0)
+            {
+                _chainImpacts = new CombatEffect[chainHitCount];
+                for (var i = 0; i < _chainImpacts.Length; i++)
+                    _chainImpacts[i] = EffectAt(chainHitIndex);
+            }
+
             for (var i = 0; i < _looks.Length; i++)
             {
-                var monsterVisual = await owner.LoadAsync<HordeVisualDefinition>(MonsterAddresses[i], cancellation);
-                cancellation.ThrowIfCancellationRequested();
+                var monsterVisual = looks[i];
                 if (monsterVisual == null || monsterVisual.Mesh == null || monsterVisual.Variants.Length == 0) return;
                 var run = monsterVisual.FindClip(HordeClipKind.Run);
                 var death = monsterVisual.FindClip(HordeClipKind.Death);
@@ -467,12 +493,8 @@ namespace Purge.Presentation.Menu
             foreach (var tracer in _tracers) tracer.gameObject.SetActive(false);
         }
 
-        private async UniTask<CombatEffect> LoadEffect(IAssetOwner owner, AssetReferenceGameObject reference,
-            CancellationToken cancellation)
+        private CombatEffect CreateEffect(GameObject prefab)
         {
-            if (!CombatVisualDefinition.IsSet(reference)) return null;
-            var prefab = await owner.LoadAsync<GameObject>(reference, cancellation);
-            cancellation.ThrowIfCancellationRequested();
             var instance = UnityEngine.Object.Instantiate(prefab, _root, false);
             instance.SetActive(false);
             var effect = instance.GetComponent<CombatEffect>();

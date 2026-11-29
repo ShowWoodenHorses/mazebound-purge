@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Purge.Core.Common;
@@ -31,6 +32,7 @@ namespace Purge.Gameplay.Drops
         private readonly PlayerCombat _combat;
         private readonly PlayerHealth _health;
         private DeterministicRandom _random;
+        private readonly HashSet<string> _droppedWeaponIds = new HashSet<string>(StringComparer.Ordinal);
         private bool _subscribed;
         private readonly bool _lucky;
         private readonly WaveSystem _waves;
@@ -50,6 +52,8 @@ namespace Purge.Gameplay.Drops
             _combat = combat;
             _health = health;
             _lucky = options?.HasSkill(CharacterSkills.Luck) == true;
+            if (options?.Resume?.DroppedWeaponIds != null)
+                _droppedWeaponIds.UnionWith(options.Resume.DroppedWeaponIds);
             _survival = options?.Survival == true;
             _waves = waves;
         }
@@ -63,6 +67,12 @@ namespace Purge.Gameplay.Drops
 
         /// <summary>(roll, where) after every item that dropped.</summary>
         public event Action<DropRoll, Vector2> ItemDropped;
+
+        internal void CaptureDroppedWeapons(List<string> destination)
+        {
+            destination.AddRange(_droppedWeaponIds);
+            destination.Sort(StringComparer.Ordinal);
+        }
 
         public UniTask ExecuteAsync(CancellationToken cancellation)
         {
@@ -108,6 +118,7 @@ namespace Purge.Gameplay.Drops
             var table = _horde.IsChampion(agent) ? _horde.Champions.DropOf(definition != null ? definition.Rank : MonsterRank.Mass) : null;
             if (table == null) table = definition != null && definition.Drop != null ? definition.Drop : _pool.Table;
             var context = Context();
+            context.DroppedWeaponIds = _droppedWeaponIds;
             if (_survival)
             {
                 var wave = _waves?.WaveIndex ?? -1;
@@ -147,6 +158,7 @@ namespace Purge.Gameplay.Drops
                 _ => null,
             };
             if (pickup == null) return false;
+            if (roll.Kind == DropKind.Weapon) _droppedWeaponIds.Add(roll.Item.Id);
             Dropped++;
             ItemDropped?.Invoke(roll, position);
             return true;

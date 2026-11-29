@@ -67,15 +67,21 @@ namespace Purge.Presentation.Visual
 
             _parent = new GameObject("Pack Emitters").transform;
             _parent.SetParent(_root != null ? _root.transform : null, false);
+            var batch = new PrefabLoadBatch();
+            var views = new Dictionary<string, int>();
             foreach (var reference in wanted)
+                if (!views.ContainsKey(reference.AssetGUID))
+                    views.Add(reference.AssetGUID, batch.Add(reference));
+
+            var prefabs = await batch.LoadAsync(_assets, cancellation);
+            cancellation.ThrowIfCancellationRequested();
+            foreach (var entry in views)
             {
-                if (_emitters.ContainsKey(reference.AssetGUID)) continue;
-                var prefab = await _assets.LoadAsync<GameObject>(reference, cancellation);
-                cancellation.ThrowIfCancellationRequested();
+                var prefab = prefabs[entry.Value];
                 var view = UnityEngine.Object.Instantiate(prefab, _parent);
                 view.name = prefab.name;
                 var emitter = new Emitter(view);
-                _emitters[reference.AssetGUID] = emitter;
+                _emitters[entry.Key] = emitter;
                 _warmup.Add(view);
             }
         }

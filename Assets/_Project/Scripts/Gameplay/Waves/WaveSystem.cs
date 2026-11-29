@@ -281,7 +281,8 @@ namespace Purge.Gameplay.Waves
                     IsSurvival ? SurvivalWaves.TargetCount(index) - 1 : WaveGenerator.MaxSpawns));
             _spawns.AddRange(IsSurvival
                 ? _survival.Generate(_currentWave, index, SurvivalWaves.TargetCount(index) - (boss == null ? 0 : 1 + _escort.Count))
-                : WaveGenerator.Generate(_currentWave, _horde.Difficulty, WaveGenerator.SeedOf(Seed, index)));
+                : WaveGenerator.Generate(_currentWave, _horde.Difficulty, WaveGenerator.SeedOf(Seed, index),
+                    extraSpawnPercent: Scenario.ExtraSpawnPercent, bossAndEscortCount: (_bossPending ? 1 : 0) + _escort.Count));
             if (_kinds.Length < _spawns.Count) _kinds = new int[_spawns.Count];
             for (var i = 0; i < _spawns.Count; i++)
                 _kinds[i] = _horde.KindIndexOf(_spawns[i].Monster);

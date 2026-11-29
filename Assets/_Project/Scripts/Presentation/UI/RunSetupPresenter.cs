@@ -406,7 +406,7 @@ namespace Purge.Presentation.UI
             return index >= 0 ? index : 0;
         }
 
-        private int HighestOpenDifficulty(LevelCatalogEntry level)
+        internal int HighestOpenDifficulty(LevelCatalogEntry level)
         {
             if (level == null) return 0;
             for (var d = DifficultyNames.Length - 1; d > 0; d--)

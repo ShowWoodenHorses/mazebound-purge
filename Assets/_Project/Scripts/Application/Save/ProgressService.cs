@@ -297,6 +297,7 @@ namespace Purge.Application.Save
             run.SupplyPlaced = save.SupplyPlaced;
             run.Supply.AddRange(save.Supply);
             run.AmmoReserve.AddRange(save.AmmoReserve);
+            if (save.DroppedWeaponIds != null) run.DroppedWeaponIds.AddRange(save.DroppedWeaponIds);
             run.Barrier = save.Barrier;
             run.Skills = save.Skills;
             run.StartMedkitTaken = save.StartMedkitTaken;
@@ -359,6 +360,9 @@ namespace Purge.Application.Save
             save.Supply.AddRange(run.Supply);
             save.AmmoReserve.Clear();
             save.AmmoReserve.AddRange(run.AmmoReserve);
+            save.DroppedWeaponIds ??= new List<string>();
+            save.DroppedWeaponIds.Clear();
+            save.DroppedWeaponIds.AddRange(run.DroppedWeaponIds);
             save.Barrier = run.Barrier;
             save.Skills = run.Skills;
             save.StartMedkitTaken = run.StartMedkitTaken;

@@ -190,6 +190,8 @@ namespace Purge.Tests.PlayMode
         {
             var save = _container.Resolve<SaveService>();
             var progress = _container.Resolve<IProgressService>();
+            var catalog = _container.Resolve<ILevelCatalog>();
+            var castleLevelId = catalog.Levels.First(level => level.Location == LevelLocation.Castle).LevelId;
             var ui = _container.Resolve<UIRoot>();
             save.Data.Levels.Clear();
             save.Data.Survival.Clear();
@@ -197,7 +199,7 @@ namespace Purge.Tests.PlayMode
             save.Data.Loadout = null;
             save.Data.Arsenal.Clear();
             save.Data.Arsenal.Add(new OwnedItem { Id = "desert" });
-            Assert.That(progress.IsUnlocked("Level_Castle_01"), Is.False);
+            Assert.That(progress.IsUnlocked(castleLevelId), Is.False);
 
             var podium = FindRoot<MenuPodiumView>(SceneManager.GetSceneByName(BootstrapScene));
             var demo = podium.transform.Find("Stage/Menu Demo");
@@ -238,7 +240,7 @@ namespace Purge.Tests.PlayMode
             ui.RunSetup.GetComponentsInChildren<Button>(true).Single(b => b.name == "FightButton").onClick.Invoke();
             await WaitFor(() => _flow.State == GameFlowState.Playing || _flow.State == GameFlowState.Error);
             Assert.That(_flow.State, Is.EqualTo(GameFlowState.Playing), _flow.ErrorMessage);
-            Assert.That(_flow.CurrentLevelId, Is.EqualTo("Level_Castle_01"));
+            Assert.That(_flow.CurrentLevelId, Is.EqualTo(castleLevelId));
             Assert.That(_flow.CurrentLaunch.Survival, Is.True);
 
             var level = FindRoot<LevelLifetimeScope>(SceneManager.GetSceneByName(GameScene)).Container;
@@ -272,7 +274,7 @@ namespace Purge.Tests.PlayMode
             _flow.FailLevel();
             Assert.That(progress.FindSurvival("castle").BestScore, Is.EqualTo(4500));
             Assert.That(progress.FindSurvival("castle").BestWave, Is.EqualTo(9));
-            Assert.That(progress.IsUnlocked("Level_Castle_01"), Is.False);
+            Assert.That(progress.IsUnlocked(castleLevelId), Is.False);
             Assert.That(progress.HasRun, Is.False);
         });
 
@@ -562,6 +564,43 @@ namespace Purge.Tests.PlayMode
             Assert.IsNotNull(_audio.Catalog, "Audio catalog loaded.");
             Assert.AreSame(_audio.Catalog.MenuMusic, _audio.CurrentMusic, "Menu music in the menu.");
         }
+
+        [UnityTest]
+        public IEnumerator Arsenal_WeaponDropsOpensListAndReleasesLevel() => Async(async () =>
+        {
+            var presenter = _container.Resolve<ArsenalPresenter>();
+            var screen = _container.Resolve<UIRoot>().Arsenal;
+            var level = _container.Resolve<ILevelCatalog>().Levels[0];
+            var baseline = AppHandles;
+            presenter.Open(false, level, _flow.DifficultyAt(0));
+            await WaitFor(() => !presenter.IsLoading);
+            var withPreview = AppHandles;
+            var buttons = screen.GetComponentsInChildren<Button>(true);
+            var next = buttons.Single(button => button.name == "Next");
+            var drops = buttons.Single(button => button.name == "Drops");
+            var money = screen.GetComponentsInChildren<TMPro.TMP_Text>(true).Single(label => label.name == "Money");
+            Assert.That(drops.transform.position.x, Is.GreaterThan(next.transform.position.x));
+            Assert.That(drops.transform.position.x, Is.LessThan(money.transform.position.x));
+            Assert.That(drops.interactable, Is.True);
+
+            drops.onClick.Invoke();
+            IEnumerable<TMPro.TMP_Text> VisibleRows() => screen.GetComponentsInChildren<TMPro.TMP_Text>()
+                .Where(label => label.name == "WeaponRow(Clone)" && label.text.Contains("%"));
+            await WaitFor(() => VisibleRows().Any() && AppHandles == withPreview);
+            foreach (var row in VisibleRows())
+            {
+                Assert.That(row.richText, Is.True);
+                Assert.That(row.text, Does.Match(@"^<color=#[0-9A-F]{6}>.+</color>( ★)?   ·   [^·]+%$"));
+            }
+            var texts = _container.Resolve<LocalizationService>();
+            var context = screen.GetComponentsInChildren<TMPro.TMP_Text>().Single(label => label.name == "Context");
+            Assert.That(context.text, Is.EqualTo(texts.Get("arsenal.drop.context") + "\n" + texts.Get("arsenal.drop.hint")));
+            buttons.Single(button => button.name == "CloseDrops").onClick.Invoke();
+            Assert.That(VisibleRows(), Is.Empty);
+            Assert.That(screen.IsVisible, Is.True);
+            presenter.Close();
+            await WaitFor(() => AppHandles == baseline);
+        });
 
         [UnityTest]
         public IEnumerator MenuPodium_PlaysWeaponCycle_AndRestartsAfterRun() => Async(async () =>
@@ -952,6 +991,9 @@ namespace Purge.Tests.PlayMode
             var combat = container.Resolve<Purge.Gameplay.Combat.PlayerCombat>();
             var targets = container.Resolve<Purge.Gameplay.Combat.CombatTargets>();
             var player = container.Resolve<PlayerSystem>();
+            var viewRoot = container.Resolve<LevelViewRoot>().transform;
+            bool HasTargetHit() => viewRoot.Cast<Transform>().Any(child =>
+                child.name == "TargetHit" && child.gameObject.activeSelf);
             Assert.IsTrue(horde.IsActive, "The sandbox has a horde.");
             Assert.IsTrue(weapons.Active != null && weapons.Active.IsBase, "The base pistol is in hands.");
             Assert.Greater(level.Weapons.Count, 0);
@@ -978,6 +1020,8 @@ namespace Purge.Tests.PlayMode
                     var name = pickup.Definition.name;
                     Assert.IsTrue(pickups.TryTakeWeapon(pickup.Position), $"Takes {name}.");
                     Assert.AreSame(pickup.Definition, weapons.Active.Definition);
+                    if (pickup.Definition.IsMelee)
+                        await WaitFor(() => !HasTargetHit());
                     hits = 0;
                     // At the nearest monster until one is hurt: the horde comes to the player, so melee reaches too.
                     var until = Time.realtimeSinceStartup + 12f;
@@ -990,6 +1034,8 @@ namespace Purge.Tests.PlayMode
                     }
 
                     Assert.Greater(hits, 0, $"{name} hurts the horde.");
+                    if (pickup.Definition.IsMelee)
+                        await WaitFor(HasTargetHit);
                 }
 
                 Assert.Greater(pushed, 0, "Hits knock monsters back.");

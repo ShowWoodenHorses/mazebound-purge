@@ -186,11 +186,14 @@ namespace Purge.Core.Waves
         [SerializeField, Min(0f)] private float _pauseTime = 20f;
         [Tooltip("Seconds before the first wave.")]
         [SerializeField, Min(0f)] private float _firstDelay = 3f;
+        [Tooltip("Extra enemies in each campaign wave as a percentage of its total, including the boss and escort.")]
+        [SerializeField, Range(0, 100)] private int _extraSpawnPercent;
 
         public WaveDefinition[] Waves => _waves ??= Array.Empty<WaveDefinition>();
         public int Count => Waves.Length;
         public float PauseTime => _pauseTime;
         public float FirstDelay => _firstDelay;
+        public int ExtraSpawnPercent => _extraSpawnPercent;
 
         /// <summary>Money per second of the pause skipped before wave <paramref name="index"/> (from 0), the default resolved.</summary>
         public float SkipRateOf(int index)
@@ -217,11 +220,12 @@ namespace Purge.Core.Waves
         }
 
         /// <summary>For tests and tools.</summary>
-        internal void Configure(WaveDefinition[] waves, float pauseTime, float firstDelay)
+        internal void Configure(WaveDefinition[] waves, float pauseTime, float firstDelay, int extraSpawnPercent = 0)
         {
             _waves = waves ?? Array.Empty<WaveDefinition>();
             _pauseTime = pauseTime;
             _firstDelay = firstDelay;
+            _extraSpawnPercent = extraSpawnPercent;
         }
     }
 }

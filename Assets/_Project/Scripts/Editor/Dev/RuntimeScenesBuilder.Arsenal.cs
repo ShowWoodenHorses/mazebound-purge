@@ -62,7 +62,43 @@ namespace Purge.Editor.Dev
             var upgrade=TextButton(card,"Upgrade","",true,null,56,23);Place(upgrade,new Vector2(0.5f,0),new Vector2(0,360),new Vector2(680,56));SetReference(screen,"_upgrade",upgrade);
             var fields=new[]{"_fork4a","_fork4b","_fork8a","_fork8b"};
             for(int i=0;i<4;i++){var button=TextButton(card,"Fork"+i,"",false,null,50,19);Place(button,new Vector2(0.5f,0),new Vector2(i%2==0?-176:176,i<2?300:245),new Vector2(328,50));SetReference(screen,fields[i],button);}
+            BuildArsenalDrops(screen, area, icons.ChevronLeft);
             return screen;
+        }
+
+        private static void BuildArsenalDrops(ArsenalScreen screen, Transform parent, Sprite backIcon)
+        {
+            var drops = TextButton(parent, "Drops", Loc("arsenal.drop.title"), false, null, 64, 28);
+            Place(drops, TopLeft, new Vector2(1080, -90), new Vector2(338, 64));
+            SetReference(screen, "_drops", drops);
+
+            var overlay = Shape(parent, "WeaponDropOverlay", Center, Vector2.zero, Vector2.zero, true);
+            Stretch(overlay.rectTransform);
+            overlay.Fill = new Color(0f, 0f, 0f, 0.83f);
+            var panel = PanelArea(overlay.transform, "WeaponDrops", Center, Center,
+                new Vector2(-590, -435), new Vector2(590, 435));
+            var back = RoundButton(panel, "CloseDrops", backIcon, TopLeft, new Vector2(66, -62), 80, 34);
+            AutoSize(Text(panel, "Title", Loc("arsenal.drop.title"), 38, true, new Vector2(0.5f, 1f), Center,
+                new Vector2(0, -62), new Vector2(900, 66), TextAlignmentOptions.Center));
+            var context = AutoSize(Text(panel, "Context", "", 27, false, new Vector2(0.5f, 1f), Center,
+                new Vector2(0, -133), new Vector2(1060, 76), TextAlignmentOptions.Center));
+
+            var list = PanelArea(panel, "List", Vector2.zero, Vector2.one, new Vector2(40, 34), new Vector2(-40, -185));
+            var content = ScrollColumn(list);
+            var row = AutoSize(Text(content, "WeaponRow", "", 31, false, Center, Center,
+                Vector2.zero, Vector2.zero, TextAlignmentOptions.MidlineLeft));
+            row.gameObject.AddComponent<LayoutElement>().preferredHeight = 55f;
+            row.gameObject.SetActive(false);
+            var status = AutoSize(Text(list, "Status", "", 31, false, Center, Center,
+                Vector2.zero, new Vector2(940, 90), TextAlignmentOptions.Center));
+
+            SetReference(screen, "_dropPanel", overlay.gameObject);
+            SetReference(screen, "_closeDrops", back);
+            SetReference(screen, "_dropContext", context);
+            SetReference(screen, "_dropStatus", status);
+            SetReference(screen, "_dropRow", row);
+            SetReference(screen, "_dropScroll", list.GetComponent<ScrollRect>());
+            overlay.gameObject.SetActive(false);
         }
     }
 }

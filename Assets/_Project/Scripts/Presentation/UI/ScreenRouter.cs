@@ -291,7 +291,9 @@ namespace Purge.Presentation.UI
         private void OnArsenal()
         {
             if (_flow.State != GameFlowState.MainMenu) return;
-            _arsenal?.Open(NeedsGuidedPurchase);
+            var entry = _catalog.Find(LevelToPlay());
+            var difficulty = _setup?.HighestOpenDifficulty(entry) ?? 0;
+            _arsenal?.Open(NeedsGuidedPurchase, entry, _flow.DifficultyAt(difficulty));
             Show(_flow.State);
         }
 

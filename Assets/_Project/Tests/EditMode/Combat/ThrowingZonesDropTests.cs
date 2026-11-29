@@ -706,6 +706,39 @@ namespace Purge.Tests.EditMode.Combat
             Assert.That(Oranges(10f), Is.InRange(360, 560));
         }
 
+        [Test]
+        public void Drop_RepeatWeaponLosesWeight_WithoutChangingTheDropKind()
+        {
+            var ammo = ScriptableObject.CreateInstance<AmmoDefinition>();
+            _created.Add(ammo);
+            var repeat = WeaponWith("repeat", ammo, 12, Rarity.Common);
+            var fresh = WeaponWith("fresh", ammo, 12, Rarity.Common);
+            var table = ScriptableObject.CreateInstance<DropTable>();
+            _created.Add(table);
+            table.Configure("mixed", 1f, 0f, 0f, 0f, 1f);
+            var pool = new DropPool(_level);
+            pool.Configure(table, new[] { repeat, fresh }, null);
+            var baselineRandom = new DeterministicRandom(11);
+            var adjustedRandom = new DeterministicRandom(11);
+            var adjusted = new DropContext { DroppedWeaponIds = new HashSet<string> { repeat.Id } };
+            var weaponDrops = 0;
+            var repeats = 0;
+
+            for (var i = 0; i < 2000; i++)
+            {
+                var baseline = DropRoller.Roll(table, pool, default, baselineRandom);
+                var roll = DropRoller.Roll(table, pool, adjusted, adjustedRandom);
+                Assert.AreEqual(baseline.Kind, roll.Kind);
+                if (roll.Kind != DropKind.Weapon) continue;
+                weaponDrops++;
+                if (roll.Item == repeat) repeats++;
+            }
+
+            Assert.That((float)repeats / weaponDrops, Is.InRange(0.16f, 0.24f));
+            pool.Configure(table, new[] { repeat }, null);
+            Assert.AreSame(repeat, DropRoller.Weapon(table, pool, adjusted, adjustedRandom).Item);
+        }
+
         private WeaponDefinition WeaponWith(string id, AmmoDefinition ammo, int magazine, Rarity rarity)
         {
             var weapon = ScriptableObject.CreateInstance<WeaponDefinition>();

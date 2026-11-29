@@ -123,6 +123,8 @@ namespace Purge.Presentation.Visual
 
             _parent = new GameObject("Drops").transform;
             _parent.SetParent(_root != null ? _root.transform : null, false);
+            var batch = new PrefabLoadBatch();
+            var views = new List<(ContentDefinition Item, Kind Kind, int Pickup, int Flying)>();
             foreach (var item in _items)
             {
                 if (item == null || _kinds.ContainsKey(Key(item))) continue;
@@ -135,12 +137,19 @@ namespace Purge.Presentation.Visual
                     continue;
                 }
 
-                kind.Pickup = await _assets.LoadAsync<GameObject>(visual.Pickup, cancellation);
+                var pickup = batch.Add(visual.Pickup);
+                var flying = -1;
                 if (item is ThrowableDefinition throwable)
-                    kind.Flying = throwable.Deployable?.Kind == DeployableKind.Turret
-                        ? kind.Pickup
-                        : await _assets.LoadAsync<GameObject>(visual.Flying, cancellation);
-                cancellation.ThrowIfCancellationRequested();
+                    flying = throwable.Deployable?.Kind == DeployableKind.Turret ? pickup : batch.Add(visual.Flying);
+                views.Add((item, kind, pickup, flying));
+            }
+
+            var prefabs = await batch.LoadAsync(_assets, cancellation);
+            cancellation.ThrowIfCancellationRequested();
+            foreach (var (item, kind, pickup, flying) in views)
+            {
+                kind.Pickup = prefabs[pickup];
+                if (flying >= 0) kind.Flying = prefabs[flying];
                 // Weapons: the most monsters can leave of one + the player's two slots dropped.
                 var poolSize = item is WeaponDefinition ? PickupSystem.MaxSameWeaponDropped + 2 : PickupPoolSize;
                 if (_options?.Survival == true && item is AmmoDefinition) poolSize += PickupSystem.SurvivalAmmoPilesPerType;

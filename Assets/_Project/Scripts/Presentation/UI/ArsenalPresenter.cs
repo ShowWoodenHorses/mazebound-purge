@@ -10,6 +10,9 @@ using Purge.Core.Content;
 using Purge.Core.Definitions;
 using Purge.Core.Common;
 using Purge.Core.Audio;
+using Purge.Core.Level;
+using Purge.Core.Monsters;
+using Purge.Gameplay.Drops;
 using Purge.Presentation.Localization;
 using UnityEngine;
 namespace Purge.Presentation.UI
@@ -27,6 +30,14 @@ namespace Purge.Presentation.UI
         public bool IsLoading { get; private set; }
         private WeaponDefinition _guidedPurchase;
         private readonly List<ContentDefinition> _catalogItems = new List<ContentDefinition>();
+        private readonly RunPreparation _preparation;
+        private readonly IProgressService _progress;
+        private readonly List<(WeaponDefinition Weapon, float Chance)> _dropChances = new();
+        private readonly List<(string Name, Rarity Rarity, string Details)> _dropRows = new();
+        private CancellationTokenSource _dropRequest;
+        private LevelCatalogEntry _dropLevel;
+        private float _dropRarityFactor;
+        private string _dropStatus;
 
         public event Action BackRequested;
         public event Action GuidedPurchaseCompleted;
@@ -42,7 +53,11 @@ namespace Purge.Presentation.UI
             return _catalogItems.Exists(_arsenal.CanBuy);
         }
         public ArsenalPresenter(UIRoot ui, ArsenalService arsenal, SharedDefinitionsService shared, LocalizationService texts,
-            IAddressablesService assets, AudioService audio) { _ui=ui; _arsenal=arsenal; _shared=shared; _texts=texts; _assets=assets; _audio=audio; }
+            IAddressablesService assets, AudioService audio, RunPreparation preparation = null, IProgressService progress = null)
+        {
+            _ui=ui; _arsenal=arsenal; _shared=shared; _texts=texts; _assets=assets; _audio=audio;
+            _preparation = preparation; _progress = progress;
+        }
         private ArsenalScreen View => _ui.Arsenal;
         public void Initialize()
         {
@@ -50,25 +65,103 @@ namespace Purge.Presentation.UI
             View.UpgradeClicked += Upgrade; View.ForkClicked += Fork;
             View.BackClicked += Back; View.PreviousClicked += Previous; View.NextClicked += Next;
             View.Selected += Select; View.BuyClicked += Buy; View.FavoriteClicked += Favorite; View.ExcludeClicked += Exclude;
+            View.DropsClicked += OpenDrops; View.CloseDropsClicked += CloseDrops;
             _texts.LanguageChanged += LanguageChanged;
         }
         public void Open() => Open(false);
 
-        public void Open(bool guidePurchase)
+        public void Open(bool guidePurchase, LevelCatalogEntry level = null, DifficultyDefinition difficulty = null)
         {
             Initialize();
             if (View == null) return;
+            CloseDrops();
+            _dropLevel = level;
+            _dropRarityFactor = difficulty != null ? difficulty.DropRarity : 1f;
             _guidedPurchase = guidePurchase ? GuidedWeapon : null;
             if (_guidedPurchase != null) _category = (int)_guidedPurchase.ArsenalClass;
             IsOpen = true;
             View.SetVisible(true);
+            View.SetDropsAvailable(_guidedPurchase == null && _dropLevel != null);
             Fill();
         }
-        public void Close() { _guidedPurchase = null; IsOpen=false; ClearPreview(); if (View != null) View.SetVisible(false); }
+        public void Close() { CloseDrops(); _guidedPurchase = null; IsOpen=false; ClearPreview(); if (View != null) View.SetVisible(false); }
         private void Back() { Close(); BackRequested?.Invoke(); }
         private void Previous() { if (_guidedPurchase != null) return; _category=(_category+8)%9; _selected=0; Fill(); }
         private void Next() { if (_guidedPurchase != null) return; _category=(_category+1)%9; _selected=0; Fill(); }
-        private void LanguageChanged() { if (IsOpen) Fill(); }
+        private void LanguageChanged()
+        {
+            if (!IsOpen) return;
+            Fill();
+            if (_dropRequest != null) ShowDrops();
+        }
+
+        private void OpenDrops()
+        {
+            if (!IsOpen || _guidedPurchase != null || _dropLevel == null || _dropRequest != null) return;
+            _dropRequest = new CancellationTokenSource();
+            _dropStatus = "arsenal.drop.loading";
+            View.SetDropsVisible(true);
+            ShowDrops();
+            LoadDrops(_dropLevel, _dropRequest.Token).Forget();
+        }
+
+        private void CloseDrops()
+        {
+            if (_dropRequest == null) return;
+            _dropRequest.Cancel();
+            _dropRequest.Dispose();
+            _dropRequest = null;
+            _dropChances.Clear();
+            View.SetDropsVisible(false);
+        }
+
+        private async UniTask LoadDrops(LevelCatalogEntry entry, CancellationToken token)
+        {
+            try
+            {
+                using var owner = _assets.CreateOwner("Arsenal weapon drops");
+                var level = await owner.LoadAsync<LevelData>(entry.Address, token);
+                token.ThrowIfCancellationRequested();
+                var pool = new DropPool(level, _shared.Content, _arsenal);
+                await pool.ExecuteAsync(token);
+                token.ThrowIfCancellationRequested();
+                var saved = _preparation?.Find<WeaponDefinition>(_progress?.Loadout?.WeaponId);
+                var context = new DropContext
+                {
+                    First = _preparation?.CanStartWith(saved) == true ? saved : _preparation?.BaseWeapon,
+                    RarityFactor = _dropRarityFactor
+                };
+                DropRoller.GetWeaponChances(pool, context, _dropChances);
+                _dropChances.Sort((a, b) =>
+                {
+                    var order = b.Chance.CompareTo(a.Chance);
+                    return order != 0 ? order : string.CompareOrdinal(a.Weapon.Id, b.Weapon.Id);
+                });
+                _dropStatus = _dropChances.Count == 0 ? "arsenal.drop.empty" : null;
+                ShowDrops();
+            }
+            catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+            catch (Exception e)
+            {
+                if (token.IsCancellationRequested) return;
+                GameLog.Exception(LogChannel.Visual, e, "Arsenal weapon drops");
+                _dropStatus = "arsenal.drop.error";
+                ShowDrops();
+            }
+        }
+
+        private void ShowDrops()
+        {
+            var context = T("arsenal.drop.context") + "\n" + T("arsenal.drop.hint");
+            _dropRows.Clear();
+            foreach (var (weapon, chance) in _dropChances)
+            {
+                var favorite = _arsenal.Mark(weapon) == PoolMark.Favorite ? " ★" : "";
+                var percent = chance < 0.0001f ? "< 0.01%" : chance.ToString("0.##%");
+                _dropRows.Add((Name(weapon), weapon.Rarity, favorite + "   ·   " + percent));
+            }
+            View.ShowDrops(context, _dropStatus != null ? T(_dropStatus) : null, _dropRows);
+        }
         private string T(string key) => _texts.Get(key);
         private ContentDefinition Item => _items.Count > _selected ? _items[_selected] : null;
         private void Fill()
@@ -188,6 +281,7 @@ namespace Purge.Presentation.UI
             if(View==null)return; View.BackClicked-=Back;View.PreviousClicked-=Previous;View.NextClicked-=Next;View.Selected-=Select;
             View.UpgradeClicked-=Upgrade;View.ForkClicked-=Fork;
             View.BuyClicked-=Buy;View.FavoriteClicked-=Favorite;View.ExcludeClicked-=Exclude;
+            View.DropsClicked -= OpenDrops; View.CloseDropsClicked -= CloseDrops;
         }
     }
 }

@@ -39,6 +39,7 @@ MonoBehaviour:
   - menu.shop
   - menu.reset_progress
   - loading
+  - hud.vehicle.enter
   - hud.level
   - hud.reload
   - hud.weapon_here
@@ -297,6 +298,8 @@ MonoBehaviour:
   - arsenal.damage
   - arsenal.dps
   - arsenal.range
+  - arsenal.move_speed
+  - arsenal.ammo_type
   - arsenal.interval
   - arsenal.magazine
   - arsenal.reload
@@ -534,6 +537,11 @@ MonoBehaviour:
   - card.card_inferno
   - card.card_inferno.text
   - cards.evolution_mark
+  - cards.guide
+  - cards.guide.all
+  - cards.guide.evolutions
+  - cards.guide.leads_to
+  - cards.guide.per_pick
   - hint.flashbang
   - hint.mine
   - hint.card_evolution
@@ -605,6 +613,7 @@ MonoBehaviour:
   - SKLEP
   - "DEBUG: RESETUJ POST\u0118P"
   - WCZYTYWANIE
+  - "Naci\u015Bnij \u201EAkcja\u201D, aby wsi\u0105\u015B\u0107 do pojazdu"
   - POZIOM {0}
   - "PRZE\u0141ADOWANIE"
   - "{0}: naci\u015Bnij \u201EAkcja\u201D, aby podnie\u015B\u0107"
@@ -839,13 +848,13 @@ MonoBehaviour:
   - "+{0} maks. P\u017B i tyle samo leczenia"
   - MAGNES
   - "Zasi\u0119g zbierania +{0}"
-  - GRANATY
+  - "UZUPE\u0141NIENIE MIOTANYCH"
   - Od razu +{0} do rzucania
   - "LECZENIE ZA ZAB\xD3JSTWO"
   - "+{0} P\u017B za ka\u017Cde zab\xF3jstwo"
   - "MATERIA\u0141Y WYBUCHOWE"
   - "+{0}% obra\u017Ce\u0144 wybuch\xF3w, +{1}% zasi\u0119gu"
-  - PODPALACZ
+  - "OBRA\u017BENIA P\u0141ON\u0104CYCH CEL\xD3W"
   - "+{0}% obra\u017Ce\u0144 p\u0142on\u0105cym wrogom"
   - TRAFIENIE KRYTYCZNE
   - "+{0}% szansy na podw\xF3jne obra\u017Cenia (pociski, walka wr\u0119cz)"
@@ -893,6 +902,8 @@ MonoBehaviour:
   - "Obra\u017Cenia / atak"
   - "Obra\u017Cenia / sekund\u0119"
   - "Zasi\u0119g"
+  - "Szybko\u015B\u0107 ruchu"
+  - Typ amunicji
   - "Odst\u0119p atak\xF3w"
   - Magazynek
   - "Prze\u0142adowanie"
@@ -1160,6 +1171,11 @@ MonoBehaviour:
   - "Ewolucja: p\u0142on\u0105ce potwory wybuchaj\u0105 po \u015Bmierci, zadaj\u0105c
     60 obra\u017Ce\u0144 w promieniu 1,5 m."
   - "\u25C6"
+  - Przewodnik po kartach
+  - Wszystkie karty
+  - Ewolucje
+  - 'Ewolucja: {0}'
+  - "{0} za wyb\xF3r"
   - "Granat najpierw og\u0142usza, potem o\u015Blepia potwory."
   - "Naci\u015Bnij Rzu\u0107, aby po\u0142o\u017Cy\u0107 min\u0119 pod nogami. Uzbroi
     si\u0119 w p\xF3\u0142 sekundy."
@@ -1184,7 +1200,7 @@ MonoBehaviour:
   - Damaging thrown explosions ignite survivors for 3 s.
   - Scorched Earth
   - Grenades leave fire within 1.5 m for 3 s.
-  - Concussion Charge
+  - "\u0141adunek spowalniaj\u0105cy"
   - Grenades slow enemies that survive the explosion for 2 s.
   - Ordnance Reserve
   - Once per wave, killing an officer or elite with a thrown explosion returns one

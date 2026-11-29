@@ -216,21 +216,26 @@ namespace Purge.Presentation.UI
             screen.SetBanish(_cards.CanBanish, _banishArmed, _texts.Get(_banishArmed ? TextKeys.CharacterBanishSelect : TextKeys.CharacterBanish));
         }
 
-        private string NameOf(CardDefinition card)
+        private string NameOf(CardDefinition card) => NameOf(_texts, card);
+
+        internal static string NameOf(LocalizationService texts, CardDefinition card)
         {
             var key = TextKeys.CardPrefix + card.Id;
-            return _texts.Has(key) ? _texts.Get(key) : card.Id;
+            return texts.Has(key) ? texts.Get(key) : card.Id;
         }
 
-        private string TextOf(CardDefinition card)
+        private string TextOf(CardDefinition card) => TextOf(_texts, card);
+
+        internal static string TextOf(LocalizationService texts, CardDefinition card, int level = 1)
         {
             var key = TextKeys.CardPrefix + card.Id + TextKeys.CardTextSuffix;
-            if (!_texts.Has(key)) return string.Empty;
+            if (!texts.Has(key)) return string.Empty;
             var modules = card.Modules;
             var values = new object[modules.Count];
             for (var i = 0; i < values.Length; i++)
-                values[i] = modules[i] != null ? modules[i].ShownValue : 0f;
-            return _texts.Format(key, values);
+                values[i] = modules[i] == null ? 0f :
+                    (float)Math.Round(modules[i].ShownValue * (modules[i] is ThrowablesCard ? 1 : level), 1);
+            return texts.Format(key, values);
         }
 
         private void OnExperienceChanged() => _experienceDirty = true;

@@ -14,6 +14,8 @@ namespace Purge.Application.Flow
         private readonly GameFlow _flow;
         private bool _initialized;
 
+        public Func<bool> ClosePauseOverlay { private get; set; }
+
         public PauseController(IInputService input, GameFlow flow)
         {
             _input = input;
@@ -38,6 +40,7 @@ namespace Purge.Application.Flow
 
         private void OnPauseRequested()
         {
+            if (ClosePauseOverlay?.Invoke() == true) return;
             if (_flow.State == GameFlowState.Playing) _flow.PauseGameplay();
             else if (_flow.State == GameFlowState.Paused) _flow.ResumeGameplay();
             else if (_flow.State == GameFlowState.Map) _flow.CloseMap();

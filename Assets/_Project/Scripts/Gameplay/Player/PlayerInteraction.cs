@@ -103,15 +103,22 @@ namespace Purge.Gameplay.Player
         }
 
         /// <summary>What <see cref="Interact"/> would use now (same order); cheap, no allocations.</summary>
-        public InteractionTarget CurrentTarget()
+        public InteractionTarget CurrentTarget() => CurrentTarget(out _);
+
+        public InteractionTarget CurrentTarget(out Pickup pickup)
         {
+            pickup = null;
             if (!_player.IsSpawned) return InteractionTarget.None;
             if (_player.InVehicle) return InteractionTarget.Vehicle;
             var here = _pickups.At(_player.Cell);
             for (var i = 0; i < here.Count; i++)
                 if (here[i].Kind == PickupKind.Weapon)
+                {
+                    pickup = here[i];
                     return InteractionTarget.Weapon;
-            if (_pickups.ThrowableToSwap(_player.Cell) != null) return InteractionTarget.Throwable;
+                }
+            pickup = _pickups.ThrowableToSwap(_player.Cell);
+            if (pickup != null) return InteractionTarget.Throwable;
             if (_chests != null && _chests.FindUsable() != null) return InteractionTarget.Chest;
             if (_vehicles != null && _vehicles.FindEnterable() != null) return InteractionTarget.Vehicle;
             return FindDoor() != null ? InteractionTarget.Door : InteractionTarget.None;

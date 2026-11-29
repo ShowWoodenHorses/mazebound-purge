@@ -162,7 +162,7 @@ namespace Purge.Presentation.UI
 
         private readonly List<Image> _keyImages = new List<Image>();
         private float _messageHideTime;
-        private bool _desktopUseShown;
+        private string _usePrompt;
         private float _damageElapsed = float.MaxValue;
         private Texture2D _vignette;
         private Texture2D _arcTexture;
@@ -260,7 +260,7 @@ namespace Purge.Presentation.UI
             if (_messageHideTime > 0f && Time.unscaledTime >= _messageHideTime)
             {
                 _messageHideTime = 0f;
-                RefreshDesktopUse();
+                RefreshUsePrompt();
             }
 
             UpdateHealthBar(Time.unscaledDeltaTime);
@@ -545,21 +545,21 @@ namespace Purge.Presentation.UI
             _message.text = message;
             if (_messageRow != null) _messageRow.SetActive(!string.IsNullOrEmpty(message));
             _messageHideTime = string.IsNullOrEmpty(message) ? 0f : Time.unscaledTime + MessageSeconds;
-            if (_messageHideTime == 0f) RefreshDesktopUse();
+            if (_messageHideTime == 0f) RefreshUsePrompt();
         }
 
-        public void SetDesktopUse(bool hasTarget)
+        public void SetUsePrompt(bool hasTarget, string actionPrompt)
         {
-            var shown = hasTarget && !TouchShown && Keyboard.current != null;
-            if (_desktopUseShown == shown) return;
-            _desktopUseShown = shown;
-            if (_messageHideTime == 0f) RefreshDesktopUse();
+            var prompt = actionPrompt ?? (hasTarget && !TouchShown && Keyboard.current != null ? "E" : string.Empty);
+            if (_usePrompt == prompt) return;
+            _usePrompt = prompt;
+            if (_messageHideTime == 0f) RefreshUsePrompt();
         }
 
-        private void RefreshDesktopUse()
+        private void RefreshUsePrompt()
         {
-            if (_message != null) _message.text = _desktopUseShown ? "E" : string.Empty;
-            if (_messageRow != null) _messageRow.SetActive(_desktopUseShown);
+            if (_message != null) _message.text = _usePrompt ?? string.Empty;
+            if (_messageRow != null) _messageRow.SetActive(!string.IsNullOrEmpty(_usePrompt));
         }
 
         /// <summary>The level caption as shown (already in the language's letter case).</summary>
@@ -601,8 +601,8 @@ namespace Purge.Presentation.UI
             SetKeys(Array.Empty<Color>());
             SetWaveShown(false);
             _messageHideTime = 0f;
-            _desktopUseShown = false;
-            RefreshDesktopUse();
+            _usePrompt = null;
+            RefreshUsePrompt();
             _damageElapsed = float.MaxValue;
             if (_damageFlash != null) _damageFlash.enabled = false;
             foreach (var arc in _damageArcs)

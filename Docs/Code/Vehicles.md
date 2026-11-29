@@ -31,6 +31,8 @@
 - Аналитика (`LevelAnalytics`): `vehicle_enter` (level, vehicle, wave), `vehicle_ram` при выходе или выбросе (hits, kills за поездку), `vehicle_broken` (level, vehicle, wave, driven).
 
 ## Вид, звук, HUD
+
+- Рядом с машиной, в которую можно сесть, HUD показывает локализованную подсказку `hud.vehicle.enter` под счётчиком патронов.
 - `VehicleViewPresenter` (`BuildVisuals`, `IViewWarmup`): модель Look на машину, `EntityView` (`VisualKind.Vehicle`, видимость по клетке центра), каждый late tick — позиция, курс, колёса (дети `*Wheel*`: катятся по пройденному, `*Wheel_f*` поворачиваются до 30°, вращение в системе машины). Камера: `TopDownCamera.ExtraHalfExtent` = `CameraZoom` × доля скорости, сглажено 0,6 с. Сломанная — `Look.Smoke` над капотом (`PackEffectsPlayer.Follow/Move`; эффекты машин уровня — дым и `Wreck.Effects` — грузит `PackEffectsPlayer`); взорванная — скрыта и убрана из `EntityViewRegistry`. Дым — `FX_Vehicle_Smoke` (Synty `FX_Smoke_Black_01` ×0,7, Flat; Build Pack Effects).
 - `VehicleHudPresenter`: полоска HP (`HudScreen.VehicleBar`, `HudWorldBar` цвета здоровья) над едущей машиной.
 - Всплески смертей: дроп — общий `MaxLying`, эффекты смерти — `MonsterDeathEffects.MaxPerTick` 6 за тик (остальные ждут), звук удара — один на тик, `kill_pop` — `MinInterval`/`MaxVoices` кью.

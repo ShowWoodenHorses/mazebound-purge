@@ -225,6 +225,9 @@ namespace Purge.Application.Flow
 
         public bool IsTestRun => _usedCheats || _save?.IsDevProgress == true;
 
+        public int RunCardLevel(Core.Cards.CardDefinition card) =>
+            State == GameFlowState.Paused && _session is IRunCardProgress progress ? progress.LevelOf(card) : 0;
+
         public bool CanUseCheats => UnityEngine.Debug.isDebugBuild && State == GameFlowState.Paused &&
                                    _session is ILevelCheats && _shared?.Content != null;
 

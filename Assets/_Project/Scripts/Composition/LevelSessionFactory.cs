@@ -109,7 +109,7 @@ namespace Purge.Composition
             return null;
         }
 
-        private sealed class LevelSession : ILevelSession, ILevelCheats
+        private sealed class LevelSession : ILevelSession, ILevelCheats, IRunCardProgress
         {
             private readonly Scene _scene;
             private readonly IAssetOwner _assets;
@@ -137,6 +137,9 @@ namespace Purge.Composition
             public event Action<RunSnapshot> RunCheckpoint;
 
             public bool IsRun => !_released && _checkpoints.IsActive;
+
+            public int LevelOf(Purge.Core.Cards.CardDefinition card) =>
+                _scope.Container.Resolve<CardSystem>().LevelOf(card);
 
             public UniTask LoadAsync(CancellationToken cancellation) => _runtime.LoadAsync(cancellation);
 

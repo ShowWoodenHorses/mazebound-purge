@@ -33,6 +33,7 @@ namespace Purge.Presentation.UI
 
         [Tooltip("The cards of the run's level-up over the HUD (stage 6c).")]
         [SerializeField] private CardsScreen _cards;
+        [SerializeField] private CardGuideScreen _cardGuide;
 
         [Tooltip("The death window over the HUD: revive by an ad or the skill, or give up (stage 6d).")]
         [SerializeField] private DeathScreen _death;
@@ -70,6 +71,7 @@ namespace Purge.Presentation.UI
         public SettingsScreen Settings => _settings;
         public TutorialScreen Tutorial => _tutorial;
         public CardsScreen Cards => _cards;
+        public CardGuideScreen CardGuide => _cardGuide;
         public DeathScreen Death => _death;
         public ConfirmScreen Confirm => _confirm;
         public TouchControls TouchControls => _touchControls;
@@ -101,7 +103,7 @@ namespace Purge.Presentation.UI
             foreach (var text in _localizedTexts)
                 if (text != null) text.Apply(texts);
 
-            UIScreen[] screens = { _mainMenu, _devLevels, _runSetup, _loading, _error, _hud, _pause, _result, _map, _settings, _tutorial, _cards };
+            UIScreen[] screens = { _mainMenu, _devLevels, _runSetup, _loading, _error, _hud, _pause, _result, _map, _settings, _tutorial, _cards, _cardGuide };
             foreach (var screen in screens)
                 if (screen != null) screen.ApplyLanguage(texts);
             if (_touchControls != null && _touchControls.LayoutEditor != null)

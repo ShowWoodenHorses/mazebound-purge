@@ -21,6 +21,7 @@ namespace Purge.Presentation.UI
         [SerializeField] private Button _back;
         [SerializeField] private Button _buy;
         [SerializeField] private Button _reset;
+        [SerializeField] private Button _cardGuide;
         [SerializeField] private TMP_Text _money;
         [SerializeField] private TMP_Text _details;
         [SerializeField] private TMP_Text _buyLabel;
@@ -30,6 +31,7 @@ namespace Purge.Presentation.UI
         public event Action BackClicked;
         public event Action BuyClicked;
         public event Action ResetClicked;
+        public event Action CardGuideClicked;
         public event Action<int> NodeClicked;
 
         private void Awake()
@@ -37,6 +39,7 @@ namespace Purge.Presentation.UI
             Bind(_back, () => BackClicked?.Invoke());
             Bind(_buy, () => BuyClicked?.Invoke());
             Bind(_reset, () => ResetClicked?.Invoke());
+            Bind(_cardGuide, () => CardGuideClicked?.Invoke());
 
             _labels = new TMP_Text[_nodes.Length];
             _nodeGroups = new CanvasGroup[_nodes.Length];

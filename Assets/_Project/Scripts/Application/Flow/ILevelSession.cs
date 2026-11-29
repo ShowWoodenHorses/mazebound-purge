@@ -13,6 +13,11 @@ namespace Purge.Application.Flow
         void SpawnWeapon(Core.Definitions.WeaponDefinition weapon);
     }
 
+    public interface IRunCardProgress
+    {
+        int LevelOf(Core.Cards.CardDefinition card);
+    }
+
     /// <summary>
     /// The active level: its LevelScope, scene and level-specific assets. Created by
     /// <see cref="ILevelSessionFactory"/>; the composition root knows how scopes are built, GameFlow does not.

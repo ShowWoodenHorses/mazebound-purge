@@ -39,6 +39,7 @@ MonoBehaviour:
   - menu.shop
   - menu.reset_progress
   - loading
+  - hud.vehicle.enter
   - hud.level
   - hud.reload
   - hud.weapon_here
@@ -297,6 +298,8 @@ MonoBehaviour:
   - arsenal.damage
   - arsenal.dps
   - arsenal.range
+  - arsenal.move_speed
+  - arsenal.ammo_type
   - arsenal.interval
   - arsenal.magazine
   - arsenal.reload
@@ -534,6 +537,11 @@ MonoBehaviour:
   - card.card_inferno
   - card.card_inferno.text
   - cards.evolution_mark
+  - cards.guide
+  - cards.guide.all
+  - cards.guide.evolutions
+  - cards.guide.leads_to
+  - cards.guide.per_pick
   - hint.flashbang
   - hint.mine
   - hint.card_evolution
@@ -605,6 +613,7 @@ MonoBehaviour:
   - BOUTIQUE
   - "DEBUG : R\xC9INITIALISER LA PROGRESSION"
   - CHARGEMENT
+  - "Appuyez sur \xAB Action \xBB pour monter dans le v\xE9hicule"
   - NIVEAU {0}
   - RECHARGEMENT
   - "{0} : appuyez sur \xAB Action \xBB pour ramasser"
@@ -834,13 +843,13 @@ MonoBehaviour:
   - +{0} PV max., soigne d'autant
   - AIMANT
   - Rayon de ramassage +{0}
-  - GRENADES
+  - "R\xC9APPROVISIONNEMENT DE PROJECTILES"
   - +{0} projectiles tout de suite
   - "SOIN PAR \xC9LIMINATION"
   - "+{0} PV par \xE9limination"
   - EXPLOSIFS
   - "+{0} % de d\xE9g\xE2ts d'explosion, +{1} % de rayon"
-  - INCENDIAIRE
+  - "D\xC9G\xC2TS AUX CIBLES EN FEU"
   - "+{0} % de d\xE9g\xE2ts aux ennemis en feu"
   - COUP CRITIQUE
   - "+{0} % de chances de d\xE9g\xE2ts doubl\xE9s (balles, m\xEAl\xE9e)"
@@ -881,14 +890,16 @@ MonoBehaviour:
   - "Verrouill\xE9"
   - Niveau
   - "Butin d\u2019armes"
-  - "Nouvelle partie sans bonus"
+  - Nouvelle partie sans bonus
   - "Chance par arme l\xE2ch\xE9e par un ennemi ordinaire"
-  - "Chargement du butin..."
+  - Chargement du butin...
   - Aucune arme disponible
   - Impossible de charger le butin
   - "D\xE9g\xE2ts / attaque"
   - "D\xE9g\xE2ts / seconde"
   - "Port\xE9e"
+  - "Vitesse de d\xE9placement"
+  - Type de munitions
   - Intervalle des attaques
   - Chargeur
   - Rechargement
@@ -1157,6 +1168,11 @@ MonoBehaviour:
   - "\xC9volution : les monstres en feu explosent en mourant, infligeant 60 d\xE9g\xE2ts
     \xE0 1,5 m."
   - "\u25C6"
+  - Guide des cartes
+  - Toutes les cartes
+  - "\xC9volutions"
+  - "\xC9volution : {0}"
+  - '{0} par choix'
   - "La grenade flash \xE9tourdit, puis aveugle les monstres."
   - "Appuie sur Lancer pour poser une mine \xE0 tes pieds. Elle s\u2019arme en une
     demi-seconde."
@@ -1182,7 +1198,7 @@ MonoBehaviour:
   - Damaging thrown explosions ignite survivors for 3 s.
   - Scorched Earth
   - Grenades leave fire within 1.5 m for 3 s.
-  - Concussion Charge
+  - Charge ralentissante
   - Grenades slow enemies that survive the explosion for 2 s.
   - Ordnance Reserve
   - Once per wave, killing an officer or elite with a thrown explosion returns one

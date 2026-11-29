@@ -39,6 +39,7 @@ MonoBehaviour:
   - menu.shop
   - menu.reset_progress
   - loading
+  - hud.vehicle.enter
   - hud.level
   - hud.reload
   - hud.weapon_here
@@ -297,6 +298,8 @@ MonoBehaviour:
   - arsenal.damage
   - arsenal.dps
   - arsenal.range
+  - arsenal.move_speed
+  - arsenal.ammo_type
   - arsenal.interval
   - arsenal.magazine
   - arsenal.reload
@@ -534,6 +537,11 @@ MonoBehaviour:
   - card.card_inferno
   - card.card_inferno.text
   - cards.evolution_mark
+  - cards.guide
+  - cards.guide.all
+  - cards.guide.evolutions
+  - cards.guide.leads_to
+  - cards.guide.per_pick
   - hint.flashbang
   - hint.mine
   - hint.card_evolution
@@ -604,6 +612,7 @@ MonoBehaviour:
   - "DO\u02BBKON"
   - 'DEBUG: PROGRESSNI TIKLASH'
   - YUKLANMOQDA
+  - "Mashinaga o\u2018tirish uchun \xABHarakat\xBB tugmasini bosing"
   - '{0}-DARAJA'
   - "QAYTA O\u02BBQLASH"
   - "{0}: olish uchun \xABHarakat\xBB tugmasini bosing"
@@ -831,13 +840,13 @@ MonoBehaviour:
   - Maks. HP +{0}, shuncha davolaydi
   - MAGNIT
   - "Yig\u02BBish radiusi +{0}"
-  - GRANATALAR
+  - ULOQTIRMA ZAXIRASI
   - Darhol +{0} otiladigan
   - "O\u02BBLDIRGANDA DAVOLANISH"
   - "Har o\u02BBldirish uchun +{0} HP"
   - PORTLOVCHI
   - Portlash zarari +{0}%, radiusi +{1}%
-  - "O\u02BBT QO\u02BBYUVCHI"
+  - YONAYOTGAN NISHONLARGA ZARAR
   - Yonayotgan dushmanlarga +{0}% zarar
   - KRIT
   - "Ikki barobar zarar ehtimoli +{0}% (o\u02BBq, yaqin jang)"
@@ -886,6 +895,8 @@ MonoBehaviour:
   - Zarar / hujum
   - Zarar / soniya
   - Masofa
+  - Harakat tezligi
+  - "O\u02BBq-dori turi"
   - "Hujum oralig\u02BBi"
   - "O\u02BBqdon"
   - "Qayta o\u02BBqlash"
@@ -1147,6 +1158,11 @@ MonoBehaviour:
   - Jahannam
   - "Evolyutsiya: yonayotgan maxluq o\u2018lsa, 1,5 m radiusda 60 zarar bilan portlaydi."
   - "\u25C6"
+  - "Kartalar qo\u02BBllanmasi"
+  - Barcha kartalar
+  - Evolyutsiyalar
+  - 'Evolyutsiya: {0}'
+  - Har tanlovda {0}
   - "Yorug\u2018lik granatasi avval karaxt, keyin ko\u2018r qiladi."
   - "Oyoq ostiga mina qo\u2018yish uchun Uloqtirish tugmasini bos. U yarim soniyada
     faollashadi."
@@ -1171,7 +1187,7 @@ MonoBehaviour:
   - Damaging thrown explosions ignite survivors for 3 s.
   - Scorched Earth
   - Grenades leave fire within 1.5 m for 3 s.
-  - Concussion Charge
+  - Sekinlashtiruvchi zaryad
   - Grenades slow enemies that survive the explosion for 2 s.
   - Ordnance Reserve
   - Once per wave, killing an officer or elite with a thrown explosion returns one

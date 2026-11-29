@@ -39,6 +39,7 @@ MonoBehaviour:
   - menu.shop
   - menu.reset_progress
   - loading
+  - hud.vehicle.enter
   - hud.level
   - hud.reload
   - hud.weapon_here
@@ -297,6 +298,8 @@ MonoBehaviour:
   - arsenal.damage
   - arsenal.dps
   - arsenal.range
+  - arsenal.move_speed
+  - arsenal.ammo_type
   - arsenal.interval
   - arsenal.magazine
   - arsenal.reload
@@ -534,6 +537,11 @@ MonoBehaviour:
   - card.card_inferno
   - card.card_inferno.text
   - cards.evolution_mark
+  - cards.guide
+  - cards.guide.all
+  - cards.guide.evolutions
+  - cards.guide.leads_to
+  - cards.guide.per_pick
   - hint.flashbang
   - hint.mine
   - hint.card_evolution
@@ -604,6 +612,7 @@ MonoBehaviour:
   - TOKO
   - 'DEBUG: ATUR ULANG PROGRES'
   - MEMUAT
+  - "Tekan \u201CAksi\u201D untuk masuk ke kendaraan"
   - LEVEL {0}
   - ISI ULANG
   - "{0}: tekan \u201CAksi\u201D untuk mengambil"
@@ -848,13 +857,13 @@ MonoBehaviour:
   - +{0} HP maks., pulihkan sebanyak itu
   - MAGNET
   - Radius pungut +{0}
-  - GRANAT
+  - ISI ULANG ITEM LEMPAR
   - +{0} lemparan sekarang
   - PULIH SAAT MEMBUNUH
   - +{0} HP tiap membunuh
   - BAHAN PELEDAK
   - +{0}% kerusakan ledakan, +{1}% radius
-  - PEMBAKAR
+  - KERUSAKAN PADA TARGET TERBAKAR
   - +{0}% kerusakan ke musuh terbakar
   - SERANGAN KRITIS
   - +{0}% peluang kerusakan ganda (peluru, jarak dekat)
@@ -894,14 +903,16 @@ MonoBehaviour:
   - Terkunci
   - Level
   - Jarahan senjata
-  - "Sesi baru tanpa penguat"
+  - Sesi baru tanpa penguat
   - Peluang saat musuh biasa menjatuhkan senjata
-  - "Memuat jarahan senjata..."
+  - Memuat jarahan senjata...
   - Tidak ada senjata tersedia
   - Gagal memuat jarahan senjata
   - Kerusakan / serangan
   - Kerusakan / detik
   - Jangkauan
+  - Kecepatan gerak
+  - Jenis amunisi
   - Jeda serangan
   - Magasin
   - Isi ulang
@@ -1162,6 +1173,11 @@ MonoBehaviour:
   - 'Evolusi: monster yang terbakar meledak saat mati, memberi 60 kerusakan dalam
     radius 1,5 m.'
   - "\u25C6"
+  - Panduan Kartu
+  - Semua Kartu
+  - Evolusi
+  - 'Evolusi: {0}'
+  - '{0} per pilihan'
   - Granat kilat membuat monster linglung, lalu buta.
   - Tekan Lempar untuk meletakkan ranjau di dekat kaki. Ranjau aktif setelah setengah
     detik.
@@ -1185,7 +1201,7 @@ MonoBehaviour:
   - Damaging thrown explosions ignite survivors for 3 s.
   - Scorched Earth
   - Grenades leave fire within 1.5 m for 3 s.
-  - Concussion Charge
+  - Muatan Pelambat
   - Grenades slow enemies that survive the explosion for 2 s.
   - Ordnance Reserve
   - Once per wave, killing an officer or elite with a thrown explosion returns one

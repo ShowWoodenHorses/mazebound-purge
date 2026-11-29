@@ -35,6 +35,8 @@ namespace Purge.Presentation.Localization
         public const string CharacterLocked = "character.locked";
         public const string UpgradePrefix = "upgrade.";
         public const string ArsenalPrefix = "arsenal.";
+        public const string ArsenalMoveSpeed = "arsenal.move_speed";
+        public const string ArsenalAmmoType = "arsenal.ammo_type";
         public const string ThrowablePrefix = "throwable.";
         // Shared.
         public const string Settings = "common.settings";
@@ -89,6 +91,7 @@ namespace Purge.Presentation.Localization
         public const string HudRefuge = "hud.refuge";
         public const string HudRefugeOver = "hud.refuge.over";
         public const string HudChestLocked = "hud.chest.locked";
+        public const string HudVehicleEnter = "hud.vehicle.enter";
         public const string HudVehicleBlocked = "hud.vehicle.blocked";
         public const string HudChestKey = "hud.chest.key";
         public const string HudChallenge = "hud.chest.challenge";
@@ -117,6 +120,11 @@ namespace Purge.Presentation.Localization
         public const string CardsSubtitle = "cards.subtitle";
         public const string CardsNew = "cards.new";
         public const string CardsLevel = "cards.level";
+        public const string CardGuide = "cards.guide";
+        public const string CardGuideAll = "cards.guide.all";
+        public const string CardGuideEvolutions = "cards.guide.evolutions";
+        public const string CardGuideLeadsTo = "cards.guide.leads_to";
+        public const string CardGuidePerPick = "cards.guide.per_pick";
         public const string CardsEvolutionMark = "cards.evolution_mark";
         public const string CardsReroll = "cards.reroll";
 

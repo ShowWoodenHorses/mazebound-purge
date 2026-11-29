@@ -414,6 +414,49 @@ namespace Purge.Tests.PlayMode
         });
 
         [UnityTest]
+        public IEnumerator CardGuide_ShowsRecipesAndRunProgress_AndReturnsToPause() => Async(async () =>
+        {
+            Button ButtonNamed(UIScreen screen, string name) =>
+                screen.GetComponentsInChildren<Button>(true).Single(button => button.name == name);
+
+            var ui = _container.Resolve<UIRoot>();
+            var deck = _container.Resolve<SharedDefinitionsService>().Cards;
+            var guide = ui.CardGuide;
+            ButtonNamed(ui.MainMenu, "CharacterButton").onClick.Invoke();
+            ButtonNamed(ui.Character, "CardGuide").onClick.Invoke();
+            Assert.IsTrue(guide.IsVisible);
+            Assert.IsFalse(ui.Character.IsVisible);
+            Assert.AreEqual(deck.Cards.Count(card => card.Evolution != null) * 3,
+                guide.GetComponentsInChildren<CardGuideTile>().Length);
+            ButtonNamed(guide, "AllCards").onClick.Invoke();
+            var texts = _container.Resolve<LocalizationService>();
+            var catalogNames = guide.GetComponentsInChildren<CardGuideTile>()
+                .Select(tile => tile.GetComponentsInChildren<TMPro.TMP_Text>().Single(label => label.name == "Name").text);
+            var expectedNames = deck.Cards.OrderByDescending(card => card.Rarity)
+                .Select(card => texts.Get(TextKeys.CardPrefix + card.Id));
+            CollectionAssert.AreEqual(expectedNames, catalogNames);
+            ButtonNamed(guide, "Back").onClick.Invoke();
+            Assert.IsTrue(ui.Character.IsVisible);
+
+            var levelId = _container.Resolve<ILevelCatalog>().Levels[0].LevelId;
+            await _flow.StartLevel(levelId, new LevelLaunchOptions(startIndex: 0));
+            Assert.AreEqual(GameFlowState.Playing, _flow.State, _flow.ErrorMessage);
+            var level = FindRoot<LevelLifetimeScope>(SceneManager.GetSceneByName(GameScene)).Container;
+            var card = deck.Cards.Single(item => item.Id == "card_damage");
+            level.Resolve<Purge.Gameplay.Run.CardSystem>().Apply(card);
+
+            _flow.PauseGameplay();
+            ButtonNamed(ui.Pause, "CardGuideButton").onClick.Invoke();
+            Assert.IsTrue(guide.IsVisible);
+            Assert.IsFalse(ui.Pause.IsVisible);
+            Assert.That(guide.GetComponentsInChildren<TMPro.TMP_Text>().Any(label => label.text.EndsWith("1/5")));
+            ButtonNamed(guide, "Back").onClick.Invoke();
+            Assert.IsFalse(guide.IsVisible);
+            Assert.IsTrue(ui.Pause.IsVisible);
+            Assert.AreEqual(GameFlowState.Paused, _flow.State);
+        });
+
+        [UnityTest]
         public IEnumerator DevCheats_ButtonsChangeTestStateWithoutSavingIt() => Async(async () =>
         {
             if (!Debug.isDebugBuild) Assert.Ignore("Development UI only.");

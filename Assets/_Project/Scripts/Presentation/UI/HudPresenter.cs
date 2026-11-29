@@ -4,8 +4,8 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using Purge.Application.Platform;
 using Purge.Application.Services;
+using Purge.Core.Content;
 using Purge.Core.Definitions;
-using Purge.Core.Grid;
 using Purge.Core.Level;
 using Purge.Core.Visual;
 using Purge.Gameplay.Combat;
@@ -36,7 +36,6 @@ namespace Purge.Presentation.UI
         private readonly WeaponSystem _weapons;
         private readonly PlayerInteraction _interaction;
         private readonly PlayerSystem _player;
-        private readonly PickupSystem _pickups;
         private readonly WeaponVisualCatalog _visuals;
         private readonly LocalizationService _texts;
         private readonly LevelProgress _progress;
@@ -49,10 +48,13 @@ namespace Purge.Presentation.UI
         private readonly Purge.Gameplay.Run.CharacterRunEffects _character;
         private int _lastHealth;
         private bool _bound;
+        private Pickup _usePickup;
+        private int _useLanguage;
+        private string _pickupPrompt;
 
         public HudPresenter(UIRoot ui, LevelData level, PlayerHealth health, PlayerInventory inventory,
             WeaponSystem weapons, PlayerInteraction interaction, PlayerSystem player,
-            PickupSystem pickups, WeaponVisualCatalog visuals, LocalizationService texts,
+            WeaponVisualCatalog visuals, LocalizationService texts,
             LevelProgress progress, PlatformService platform = null, PlayerThrowing throwing = null, ItemVisualCatalog items = null,
             AmmoStock ammo = null, PlayerCombat combat = null, Purge.Gameplay.Run.CharacterRunEffects character = null)
         {
@@ -71,7 +73,6 @@ namespace Purge.Presentation.UI
             _weapons = weapons;
             _interaction = interaction;
             _player = player;
-            _pickups = pickups;
             _visuals = visuals;
         }
 
@@ -87,7 +88,6 @@ namespace Purge.Presentation.UI
                 if (_character != null) _character.ThreatDetected += OnThreat;
                 _inventory.KeysChanged += RefreshKeys;
                 _interaction.Interacted += OnInteracted;
-                _player.CellChanged += OnPlayerCellChanged;
                 _bound = true;
             }
 
@@ -111,7 +111,6 @@ namespace Purge.Presentation.UI
             if (_character != null) _character.ThreatDetected -= OnThreat;
             _inventory.KeysChanged -= RefreshKeys;
             _interaction.Interacted -= OnInteracted;
-            _player.CellChanged -= OnPlayerCellChanged;
             _bound = false;
             if (_ui != null && _ui.Hud != null)
                 _ui.Hud.ClearLevelInfo();
@@ -126,8 +125,20 @@ namespace Purge.Presentation.UI
             var throwable = ThrowableState();
             _ui.Hud.SetThrowable(throwable);
 
-            var target = _interaction.CurrentTarget();
-            _ui.Hud.SetDesktopUse(target != InteractionTarget.None);
+            var target = _interaction.CurrentTarget(out var pickup);
+            if (_usePickup != pickup || _useLanguage != _texts.LanguageIndex)
+            {
+                _usePickup = pickup;
+                _useLanguage = _texts.LanguageIndex;
+                _pickupPrompt = pickup == null ? null : _texts.Format(TextKeys.HudWeaponHere,
+                    pickup.Kind == PickupKind.Weapon
+                        ? WeaponName(pickup.Weapon.Definition)
+                        : ItemName(pickup.Throwable, TextKeys.ThrowablePrefix));
+            }
+            var prompt = target == InteractionTarget.Vehicle && !_player.InVehicle
+                ? _texts.Get(TextKeys.HudVehicleEnter)
+                : _pickupPrompt;
+            _ui.Hud.SetUsePrompt(target != InteractionTarget.None, prompt);
 
             var touch = _ui.TouchControls;
             if (touch == null) return;
@@ -224,17 +235,6 @@ namespace Purge.Presentation.UI
             _ui.Hud.SetKeys(_keyColors);
         }
 
-        /// <summary>Weapons are picked up by Interact, not on entering: tell the player how.</summary>
-        private void OnPlayerCellChanged(GridPosition from, GridPosition to)
-        {
-            foreach (var pickup in _pickups.At(to))
-                if (pickup.Kind == PickupKind.Weapon)
-                {
-                    _ui.Hud.ShowMessage(_texts.Format(TextKeys.HudWeaponHere, WeaponName(pickup.Weapon.Definition)));
-                    return;
-                }
-        }
-
         private void OnInteracted(InteractionResult result, DoorData door)
         {
             switch (result)
@@ -264,11 +264,12 @@ namespace Purge.Presentation.UI
             }
         }
 
-        /// <summary>"weapon.&lt;id&gt;" from the table; without a text — the id with spaces.</summary>
-        private string WeaponName(WeaponDefinition weapon)
+        private string WeaponName(WeaponDefinition weapon) => ItemName(weapon, TextKeys.WeaponPrefix);
+
+        private string ItemName(ContentDefinition item, string prefix)
         {
-            var id = string.IsNullOrEmpty(weapon.Id) ? weapon.name : weapon.Id;
-            var key = TextKeys.WeaponPrefix + id;
+            var id = string.IsNullOrEmpty(item.Id) ? item.name : item.Id;
+            var key = prefix + id;
             return _texts.Has(key) ? _texts.Get(key) : id.Replace('_', ' ');
         }
     }

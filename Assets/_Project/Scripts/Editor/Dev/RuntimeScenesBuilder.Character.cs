@@ -18,7 +18,7 @@ namespace Purge.Editor.Dev
             var back = RoundButton(area, "Back", UiIcons().ChevronLeft, TopLeft, new Vector2(100, -78), 84, 36);
             SetReference(screen, "_back", back);
             Text(area, "Title", Loc(TextKeys.MenuCharacter), 38, true, TopLeft, Center,
-                new Vector2(460, -78), new Vector2(600, 68), TextAlignmentOptions.Left);
+                new Vector2(320, -78), new Vector2(320, 68), TextAlignmentOptions.Left);
             var money = Text(area, "Money", "", 38, true, new Vector2(1, 1), Center,
                 new Vector2(-175, -78), new Vector2(220, 68), TextAlignmentOptions.Center);
             AddBalanceCoin(money);
@@ -36,6 +36,9 @@ namespace Purge.Editor.Dev
             var reset = TextButton(area, "Reset", Loc(TextKeys.CharacterReset), false, null, 58, 23);
             Place(reset, TopLeft, new Vector2(970, -78), new Vector2(280, 58));
             SetReference(screen, "_reset", reset);
+            var cardGuide = TextButton(area, "CardGuide", Loc(TextKeys.CardGuide), false, null, 66, 25);
+            Place(cardGuide, TopLeft, new Vector2(645, -78), new Vector2(300, 66));
+            SetReference(screen, "_cardGuide", cardGuide);
             return screen;
         }
 

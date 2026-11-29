@@ -315,6 +315,7 @@ namespace Purge.Editor.Dev
             SetReference(root, "_death", BuildDeath(parent));
             SetReference(root, "_pause", BuildPause(parent));
             SetReference(root, "_cheats", BuildCheats(parent));
+            SetReference(root, "_cardGuide", BuildCardGuide(parent));
             SetReference(root, "_map", BuildMap(parent));
             SetReference(root, "_result", BuildResult(parent));
             SetReference(root, "_settings", BuildSettings(parent));
@@ -881,8 +882,8 @@ namespace Purge.Editor.Dev
             keyLayout.preferredWidth = keyLayout.preferredHeight = 36f;
             keyTemplate.gameObject.SetActive(false); // Cloned per carried key.
 
-            // Top centre: the message between diamonds.
-            var messageRow = Row(root, "MessageRow", new Vector2(0.5f, 1f), new Vector2(0f, -210f), 14f, new Vector2(0.5f, 1f));
+            // Between the ammo reserve and the boss bar: the message between diamonds.
+            var messageRow = Row(root, "MessageRow", new Vector2(0.5f, 1f), new Vector2(0f, -174f), 14f, new Vector2(0.5f, 1f));
             messageRow.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.MiddleCenter;
             Ornament(messageRow, false);
             var message = Text(messageRow, "Message", "", 32f, false, Center, Center, Vector2.zero, new Vector2(10f, 40f),
@@ -890,7 +891,7 @@ namespace Purge.Editor.Dev
             AutoSize(message);
             var messageFitter = message.gameObject.AddComponent<LayoutElement>();
             messageFitter.preferredWidth = 920f;
-            messageFitter.preferredHeight = 76f;
+            messageFitter.preferredHeight = 54f;
             Ornament(messageRow, true);
             messageRow.gameObject.SetActive(false); // Shown with a message.
 
@@ -1817,6 +1818,7 @@ namespace Purge.Editor.Dev
             var resume = TextButton(panel, "ResumeButton", Loc(TextKeys.PauseResume), true, icons.Resume, 86f);
             var retry = TextButton(panel, "RetryButton", Loc(TextKeys.PauseRestart), false, icons.Retry, 86f);
             var settings = TextButton(panel, "SettingsButton", Loc(TextKeys.Settings), false, icons.Settings, 86f);
+            var cardGuide = TextButton(panel, "CardGuideButton", Loc(TextKeys.CardGuide), false, null, 86f, 29f);
             var exit = TextButton(panel, "ExitButton", Loc(TextKeys.PauseExit), false, icons.Exit, 86f);
 
             var debugGroup = ButtonRow(panel, "DebugGroup", 14f, 56f);
@@ -1826,6 +1828,7 @@ namespace Purge.Editor.Dev
             SetReference(screen, "_resumeButton", resume);
             SetReference(screen, "_retryButton", retry);
             SetReference(screen, "_settingsButton", settings);
+            SetReference(screen, "_cardGuide", cardGuide);
             SetReference(screen, "_exitButton", exit);
             SetReference(screen, "_debugGroup", debugGroup.gameObject);
             SetReference(screen, "_debugCompleteButton", complete);

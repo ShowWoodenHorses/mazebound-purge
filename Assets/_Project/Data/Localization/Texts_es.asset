@@ -39,6 +39,7 @@ MonoBehaviour:
   - menu.shop
   - menu.reset_progress
   - loading
+  - hud.vehicle.enter
   - hud.level
   - hud.reload
   - hud.weapon_here
@@ -297,6 +298,8 @@ MonoBehaviour:
   - arsenal.damage
   - arsenal.dps
   - arsenal.range
+  - arsenal.move_speed
+  - arsenal.ammo_type
   - arsenal.interval
   - arsenal.magazine
   - arsenal.reload
@@ -534,6 +537,11 @@ MonoBehaviour:
   - card.card_inferno
   - card.card_inferno.text
   - cards.evolution_mark
+  - cards.guide
+  - cards.guide.all
+  - cards.guide.evolutions
+  - cards.guide.leads_to
+  - cards.guide.per_pick
   - hint.flashbang
   - hint.mine
   - hint.card_evolution
@@ -604,6 +612,7 @@ MonoBehaviour:
   - TIENDA
   - 'DEBUG: REINICIAR PROGRESO'
   - CARGANDO
+  - "Pulsa Usar para subir al veh\xEDculo"
   - NIVEL {0}
   - RECARGA
   - '{0}: pulsa Usar para recoger'
@@ -829,13 +838,13 @@ MonoBehaviour:
   - "+{0} de PV m\xE1x. y cura lo mismo"
   - "IM\xC1N"
   - Radio de recogida +{0}
-  - GRANADAS
+  - "REPOSICI\xD3N DE ARROJADIZOS"
   - +{0} arrojables ahora mismo
   - CURA AL MATAR
   - +{0} PV por cada muerte
   - EXPLOSIVOS
   - "+{0} % de da\xF1o de explosi\xF3n, +{1} % de radio"
-  - INCENDIARIO
+  - "DA\xD1O A ENEMIGOS EN LLAMAS"
   - "+{0} % de da\xF1o a enemigos en llamas"
   - "GOLPE CR\xCDTICO"
   - "+{0} % de probabilidad de da\xF1o doble (balas, cuerpo a cuerpo)"
@@ -876,7 +885,7 @@ MonoBehaviour:
   - Bloqueado
   - Nivel
   - "Bot\xEDn de armas"
-  - "Nueva partida sin potenciadores"
+  - Nueva partida sin potenciadores
   - "Probabilidad si un enemigo com\xFAn suelta un arma"
   - "Cargando bot\xEDn de armas..."
   - No hay armas disponibles
@@ -884,6 +893,8 @@ MonoBehaviour:
   - "Da\xF1o / ataque"
   - "Da\xF1o / segundo"
   - Alcance
+  - Velocidad de movimiento
+  - "Tipo de munici\xF3n"
   - Intervalo de ataque
   - Cargador
   - Recarga
@@ -1148,6 +1159,11 @@ MonoBehaviour:
   - "Evoluci\xF3n: los monstruos ardiendo explotan al morir e infligen 60 de da\xF1o
     en 1,5 m."
   - "\u25C6"
+  - "Gu\xEDa de cartas"
+  - Todas las cartas
+  - Evoluciones
+  - "Evoluci\xF3n: {0}"
+  - "{0} por elecci\xF3n"
   - La granada aturde y luego ciega a los monstruos.
   - Pulsa Lanzar para poner una mina a tus pies. Se arma en medio segundo.
   - "Maximiza las dos cartas con el mismo n\xFAmero \u25C6 para desbloquear su evoluci\xF3n."
@@ -1171,7 +1187,7 @@ MonoBehaviour:
   - Damaging thrown explosions ignite survivors for 3 s.
   - Scorched Earth
   - Grenades leave fire within 1.5 m for 3 s.
-  - Concussion Charge
+  - Carga ralentizadora
   - Grenades slow enemies that survive the explosion for 2 s.
   - Ordnance Reserve
   - Once per wave, killing an officer or elite with a thrown explosion returns one

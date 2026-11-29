@@ -210,6 +210,8 @@ namespace Purge.Presentation.UI
                 details += "\n"+unit+": "+(damage*_arsenal.DamageFactor(w)).ToString("0.#")+"   "+T("arsenal.range")+": "+range.ToString("0.#")+
                     "\n"+T("arsenal.interval")+": "+w.Cooldown.ToString("0.##")+" s";
                 if(w.UsesAmmo) details+="\n"+T("arsenal.magazine")+": "+UnityEngine.Mathf.CeilToInt(w.MagazineSize*(_arsenal.Has(w,WeaponUpgrade.Magazine)?1.5f:1f))+"   "+T("arsenal.reload")+": "+w.ReloadTime.ToString("0.#")+" s";
+                details += $"\n{T(TextKeys.ArsenalMoveSpeed)}: {w.SpeedInHands * 100f:0.#}%   " +
+                    $"{T(TextKeys.ArsenalAmmoType)}: {AmmoName(w)}";
                 if(w.TryGet<SilencerModule>(out _)) details+="\n◈ "+T("arsenal.silencer");
                 if(w.Attack is BulletAttack bullet && bullet.Pierce>0) details+="   ◆ "+T("arsenal.pierce")+" +"+bullet.Pierce;
                 if(w.Attack is ChainAttack chain) details+="   ↯ "+T("arsenal.chain")+" +"+chain.Jumps;
@@ -222,6 +224,14 @@ namespace Purge.Presentation.UI
                 "★ "+T(mark==PoolMark.Favorite?"arsenal.normal":"arsenal.favorite"),"⊘ "+T(mark==PoolMark.Excluded?"arsenal.normal":"arsenal.exclude"),_arsenal.CanBuy(item),open);
             ShowUpgrades(item);
             ClearPreview(); _selection=new CancellationTokenSource(); LoadPreview(item,_selection.Token).Forget();
+        }
+
+        private string AmmoName(WeaponDefinition weapon)
+        {
+            var ammo = weapon.UsesAmmo ? weapon.Ammo.Ammo : null;
+            if (ammo == null) return "—";
+            var key = TextKeys.AmmoPrefix + ammo.Id;
+            return _texts.Has(key) ? T(key) : ammo.Id;
         }
         private async UniTask LoadPreview(ContentDefinition item,CancellationToken token)
         {

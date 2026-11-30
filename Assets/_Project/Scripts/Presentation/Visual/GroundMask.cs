@@ -15,16 +15,19 @@ namespace Purge.Presentation.Visual
     public sealed class GroundMask : IDisposable
     {
         private const byte Ground = 255;
+        private static readonly int DetailId = Shader.PropertyToID("_PurgeGroundDetail");
 
         private Texture2D _texture;
         private readonly Texture2D _ground;
+        private readonly Texture2D _detail;
         private readonly Vector4 _size;
         private readonly Vector4 _parameters;
 
-        private GroundMask(Texture2D texture, Texture2D ground, Vector4 size, Vector4 parameters)
+        private GroundMask(Texture2D texture, Texture2D ground, Texture2D detail, Vector4 size, Vector4 parameters)
         {
             _texture = texture;
             _ground = ground;
+            _detail = detail;
             _size = size;
             _parameters = parameters;
         }
@@ -36,7 +39,8 @@ namespace Purge.Presentation.Visual
         {
             var theme = level.VisualTheme;
             var settings = theme != null ? theme.Ground : null;
-            if (settings == null || settings.Albedo == null)
+            var albedo = settings?.ResolvedAlbedo;
+            if (albedo == null)
                 return null;
 
             var geometry = level.Geometry;
@@ -65,9 +69,11 @@ namespace Purge.Presentation.Visual
             texture.SetPixelData(cells, 0);
             texture.Apply(false, true);
 
-            var size = new Vector4(1f / width, 1f / height, 1f / Mathf.Max(0.25f, settings.TileCells), 0f);
-            return new GroundMask(texture, settings.Albedo, size,
-                new Vector4(settings.EdgeSoftness, settings.EdgeNoise, settings.NoiseScale, 0f));
+            var size = new Vector4(1f / width, 1f / height, 1f / Mathf.Max(0.25f, settings.TileCells),
+                Mathf.Clamp(settings.ReliefStrength, 0f, 2f));
+            var detail = floor == 0 ? level.GroundDetail : null;
+            return new GroundMask(texture, albedo, detail, size,
+                new Vector4(settings.EdgeSoftness, settings.EdgeNoise, settings.NoiseScale, detail != null ? 1f : 0f));
         }
 
         /// <summary>Makes the shader use this mask. Only one level (one mask) is active at a time.</summary>
@@ -76,6 +82,7 @@ namespace Purge.Presentation.Visual
             if (_texture == null) return;
             Shader.SetGlobalTexture(GeometryShader.GroundMaskId, _texture);
             Shader.SetGlobalTexture(GeometryShader.GroundTextureId, _ground);
+            Shader.SetGlobalTexture(DetailId, _detail != null ? _detail : Texture2D.blackTexture);
             Shader.SetGlobalVector(GeometryShader.GroundSizeId, _size);
             Shader.SetGlobalVector(GeometryShader.GroundParamsId, _parameters);
             Shader.DisableKeyword(GeometryShader.SnowdriftKeyword);
@@ -86,6 +93,7 @@ namespace Purge.Presentation.Visual
         {
             if (_texture == null) return;
             Shader.DisableKeyword(GeometryShader.GroundKeyword);
+            Shader.SetGlobalTexture(DetailId, Texture2D.blackTexture);
             UnityObjects.Destroy(_texture);
             _texture = null;
         }

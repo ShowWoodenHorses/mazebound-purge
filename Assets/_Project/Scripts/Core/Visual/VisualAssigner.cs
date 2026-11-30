@@ -349,7 +349,7 @@ namespace Purge.Core.Visual
                      HasAutoVariant(theme.GetSet(kind), VisualCategory.Ice))
                 category = VisualCategory.Ice;
             else if (layer == CellLayer.Floor && geometry.GetSurface(position) == CellSurface.Ground &&
-                     theme.Ground.Albedo == null && HasAutoVariant(theme.GetSet(kind), VisualCategory.Ground))
+                     theme.Ground.ResolvedAlbedo == null && HasAutoVariant(theme.GetSet(kind), VisualCategory.Ground))
                 category = VisualCategory.Ground; // with a ground texture the shader draws the ground over the plain floor (soft edge both ways)
 
             var variant = VisualSelector.PickOrDefault(theme.GetSet(kind), category, null, key);

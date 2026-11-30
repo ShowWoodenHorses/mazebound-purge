@@ -19,6 +19,7 @@ Shader "Purge/Geometry"
     {
         _Color ("Color", Color) = (1, 1, 1, 1)
         _MainTex ("Albedo", 2D) = "white" {}
+        _GroundBlend ("Apply Ground Overlay", Float) = 1
         [Normal] _BumpMap ("Normal Map", 2D) = "bump" {}
         _Glossiness ("Smoothness", Range(0, 1)) = 0.2
         [Gamma] _Metallic ("Metallic", Range(0, 1)) = 0
@@ -63,12 +64,17 @@ Shader "Purge/Geometry"
         #if PURGE_GROUND
         sampler2D _PurgeGround;
         sampler2D _PurgeGroundTex;
-        float4 _PurgeGroundSize;   // x = 1 / width, y = 1 / height, z = 1 / tile cells
+        sampler2D _PurgeGroundDetail;
+        half _GroundBlend;
+        float4 _PurgeGroundSize;   // x = 1 / width, y = 1 / height, z = 1 / tile cells, w = relief strength
         float4 _PurgeGroundParams; // x = edge softness, y = edge noise, z = noise scale (per cell)
 
         // Ground over the floor: grid cell (x, y) is world (x, 0, y); the floor top is at y = 0.
         half3 PurgeGroundBlend(half3 albedo, float3 worldPos, float3 normal)
         {
+            if (_GroundBlend < 0.5)
+                return albedo;
+
             half surface = saturate((normal.y - 0.6) * 4) * saturate((0.06 - worldPos.y) * 20);
             float mask = tex2D(_PurgeGround, (worldPos.xz + 0.5) * _PurgeGroundSize.xy).r;
             float2 p = worldPos.xz * _PurgeGroundParams.z;
@@ -76,7 +82,22 @@ Shader "Purge/Geometry"
             float edge = mask + (noise - 0.5) * _PurgeGroundParams.y;
             float soft = _PurgeGroundParams.x;
             half cover = smoothstep(0.5 - soft, 0.5 + soft, edge) * surface;
-            half3 ground = tex2D(_PurgeGroundTex, (worldPos.xz + 0.5) * _PurgeGroundSize.z).rgb;
+            half4 groundSample = tex2D(_PurgeGroundTex, (worldPos.xz + 0.5) * _PurgeGroundSize.z);
+            half3 ground = groundSample.rgb;
+            if (_PurgeGroundParams.w > 0.5 && surface > 0.01)
+            {
+                // The editor-baked mask covers the whole floor in world space.
+                half4 detail = tex2D(_PurgeGroundDetail, (worldPos.xz + 0.5) * _PurgeGroundSize.xy);
+                half meadow = PurgeDriftNoise(worldPos.xz * 0.37 + 23.6);
+                half3 moss = lerp(half3(0.055, 0.091, 0.028), half3(0.19, 0.25, 0.068), meadow);
+                moss *= lerp(0.57, 1.4, groundSample.a);
+                albedo = lerp(albedo, moss, surface * 0.88);
+                ground *= lerp(0.81, 1.12, noise);
+                ground *= 1 - 0.55 * detail.g;
+                ground = lerp(ground, half3(0.105, 0.125, 0.118), detail.b * 0.78);
+                half relief = lerp(1, lerp(0.74, 1.27, detail.a), surface * _PurgeGroundSize.w);
+                return lerp(albedo, ground, cover) * relief * (1 - 0.71 * detail.r * surface);
+            }
             return lerp(albedo, ground, cover);
         }
         #endif

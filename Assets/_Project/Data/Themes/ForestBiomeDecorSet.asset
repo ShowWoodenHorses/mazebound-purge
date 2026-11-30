@@ -86,7 +86,7 @@ MonoBehaviour:
     _category: 0
     _definition: {fileID: 11400000, guid: 47e074f3cf2dcae47a6996b7f3a181ad, type: 2}
     _colorTag: 
-    _height: 1.277
+    _height: 0.51
   - _id: SM_Env_Bush_02
     _prefab:
       m_AssetGUID: 1ac87911e5209f24b8a10eea348cbfee
@@ -98,19 +98,7 @@ MonoBehaviour:
     _category: 0
     _definition: {fileID: 11400000, guid: 47e074f3cf2dcae47a6996b7f3a181ad, type: 2}
     _colorTag: 
-    _height: 0.444
-  - _id: SM_Env_Rock_Pile_05
-    _prefab:
-      m_AssetGUID: cd7df39fdbef3dd4195d32633ca37b7d
-      m_SubObjectName: 
-      m_SubObjectType: 
-      m_SubObjectGUID: 
-      m_EditorAssetChanged: 0
-    _weight: 1
-    _category: 0
-    _definition: {fileID: 11400000, guid: e74038749402533478c64197ac9db16b, type: 2}
-    _colorTag: 
-    _height: 0.645
+    _height: 0.34
   - _id: SM_Tree_Stump_01
     _prefab:
       m_AssetGUID: 2ddd9f4cb1c294448b54ab7c196332c9
@@ -122,19 +110,7 @@ MonoBehaviour:
     _category: 0
     _definition: {fileID: 11400000, guid: e74038749402533478c64197ac9db16b, type: 2}
     _colorTag: 
-    _height: 0.541
-  - _id: SM_Env_Rock_Cliff_01
-    _prefab:
-      m_AssetGUID: 1f7d879f11a8b294e97072aee132272f
-      m_SubObjectName: 
-      m_SubObjectType: 
-      m_SubObjectGUID: 
-      m_EditorAssetChanged: 0
-    _weight: 1
-    _category: 0
-    _definition: {fileID: 11400000, guid: 72b7690f1bc6b194981389b952c5b3c3, type: 2}
-    _colorTag: 
-    _height: 2.259
+    _height: 0.40729
   - _id: SM_Env_Tree_Birch_01
     _prefab:
       m_AssetGUID: fcd4b54980ccc974f856c64dbb32f536
@@ -255,4 +231,88 @@ MonoBehaviour:
     _definition: {fileID: 11400000, guid: 72b7690f1bc6b194981389b952c5b3c3, type: 2}
     _colorTag: 
     _height: 2.453
+  - _id: SM_Env_Wildflowers_Patch_01
+    _prefab:
+      m_AssetGUID: d6b9b93d3f934ea44a11c012ac47750a
+      m_SubObjectName:
+      m_SubObjectType:
+      m_SubObjectGUID:
+      m_EditorAssetChanged: 0
+    _weight: 0
+    _category: 0
+    _definition: {fileID: 0}
+    _colorTag:
+    _height: 0.25
+  - _id: SM_Env_Wildflowers_Patch_02
+    _prefab:
+      m_AssetGUID: 8f426071f5e519a4695b347cd7fb388d
+      m_SubObjectName:
+      m_SubObjectType:
+      m_SubObjectGUID:
+      m_EditorAssetChanged: 0
+    _weight: 0
+    _category: 0
+    _definition: {fileID: 0}
+    _colorTag:
+    _height: 0.25
+  - _id: SM_Env_Wildflowers_Patch_03
+    _prefab:
+      m_AssetGUID: 64502c410e0712048b6184eab48ae95a
+      m_SubObjectName:
+      m_SubObjectType:
+      m_SubObjectGUID:
+      m_EditorAssetChanged: 0
+    _weight: 0
+    _category: 0
+    _definition: {fileID: 0}
+    _colorTag:
+    _height: 0.25
+  - _id: SM_Tree_Fallen_01
+    _prefab:
+      m_AssetGUID: 929163ea2c8838e4a9147285e9ff9215
+      m_SubObjectName:
+      m_SubObjectType:
+      m_SubObjectGUID:
+      m_EditorAssetChanged: 0
+    _weight: 0
+    _category: 0
+    _definition: {fileID: 11400000, guid: e74038749402533478c64197ac9db16b, type: 2}
+    _colorTag:
+    _height: 0.35147
+  - _id: SM_Forest_Pebbles
+    _prefab:
+      m_AssetGUID: ee1db5e422764264994083ce7d8ce082
+      m_SubObjectName:
+      m_SubObjectType:
+      m_SubObjectGUID:
+      m_EditorAssetChanged: 0
+    _weight: 0
+    _category: 0
+    _definition: {fileID: 0}
+    _colorTag:
+    _height: 0.0559
+  - _id: SM_Forest_Twigs
+    _prefab:
+      m_AssetGUID: 1aa2abca8b7995c4abcadb26102ec423
+      m_SubObjectName:
+      m_SubObjectType:
+      m_SubObjectGUID:
+      m_EditorAssetChanged: 0
+    _weight: 0
+    _category: 0
+    _definition: {fileID: 0}
+    _colorTag:
+    _height: 0.06658
+  - _id: SM_Forest_Fern
+    _prefab:
+      m_AssetGUID: f4feda30650278a478a3839d09ac4786
+      m_SubObjectName:
+      m_SubObjectType:
+      m_SubObjectGUID:
+      m_EditorAssetChanged: 0
+    _weight: 0
+    _category: 0
+    _definition: {fileID: 0}
+    _colorTag:
+    _height: 0.196
   _shapelessWalls: 0

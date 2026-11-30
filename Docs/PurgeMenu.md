@@ -537,6 +537,8 @@ Collection, набор на способ держать оружие (Unarmed, P
 
 Готовит модели биома `Art/Biomes/Purge/<Биом>` для генератора. Для Леса собирает тему `ForestBiomeTheme` (копия
 `ForestTheme`: пол, свет, туман) с наборами `ForestBiomeWallSet` (деревья, стены без формы) и `ForestBiomeDecorSet`.
+Лесной поваленный ствол, папоротник, галька и ветки доступны для ручной расстановки. Исходные OBJ этих моделей,
+пня и двух кустов с общим атласом пересобираются командой `python -X utf8 Tools/ForestLook/build_props.py`.
 Папка = роль: `Stop_shoot_and_move` — препятствие Tree (+ деревья лес-стены), `Stop_move` — Bush (кусты) / Stone (остальное),
 `Floor_decor` — декор, `Floor_decor/For_fire` — декор травы (категория Grass). Материалы — копии на `Purge/Geometry`
 (`<Биом>/Materials`; листва — альфа-срез, двусторонняя), меши шейдера Synty Vegetation режутся на ствол и листву

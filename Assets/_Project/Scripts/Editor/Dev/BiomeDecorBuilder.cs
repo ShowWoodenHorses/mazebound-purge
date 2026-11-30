@@ -110,15 +110,22 @@ namespace Purge.Editor.Dev
             foreach (var path in Prefabs(folder))
             {
                 var name = System.IO.Path.GetFileNameWithoutExtension(path);
+                if (name == "SM_Env_Rock_Cliff_01" || name == "SM_Env_Rock_Pile_05")
+                    continue;
+
                 var role = RoleOf(path);
                 var source = AssetDatabase.LoadAssetAtPath<GameObject>(path);
-                if (SourceFootprint(source) > MaxSourceFootprint)
+                var manualFlowers = name.StartsWith("SM_Env_Wildflowers_Patch_", System.StringComparison.Ordinal);
+                var manualForestDetail = name == "SM_Forest_Fern" || name == "SM_Forest_Pebbles" || name == "SM_Forest_Twigs";
+                var manualFallenTree = name == "SM_Tree_Fallen_01";
+                if (!manualFlowers && SourceFootprint(source) > MaxSourceFootprint)
                 {
                     skipped.Add(name);
                     continue;
                 }
 
-                Prepare(path, folder, role);
+                if (!manualFallenTree)
+                    Prepare(path, folder, role);
                 var guid = AssetDatabase.AssetPathToGUID(path);
                 var light = Triangles(AssetDatabase.LoadAssetAtPath<GameObject>(path)) <= MaxAutoTriangles;
                 var weight = light ? 1 : 0;
@@ -130,13 +137,14 @@ namespace Purge.Editor.Dev
                             wallVariants.Add((name, guid, weight));
                         break;
                     case Role.Low:
-                        decorVariants.Add((name, guid, weight, VisualCategory.General, name.Contains("Bush") ? bush : stone));
+                        decorVariants.Add((name, guid, manualFallenTree ? 0 : weight, VisualCategory.General,
+                            name.Contains("Bush") ? bush : stone));
                         break;
                     case Role.Grass:
                         decorVariants.Add((name, guid, weight, VisualCategory.Grass, null));
                         break;
                     default:
-                        decorVariants.Add((name, guid, weight, VisualCategory.General, null));
+                        decorVariants.Add((name, guid, manualFlowers || manualForestDetail ? 0 : weight, VisualCategory.General, null));
                         break;
                 }
             }

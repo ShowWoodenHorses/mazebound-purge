@@ -15,6 +15,11 @@ namespace Purge.Core.Visual
         [Tooltip("Ground texture (seamless), repeated every Tile Cells cells. Empty = no ground blending.")]
         public Texture2D Albedo;
 
+        [Tooltip("Hand-authored ground texture. Overrides the default generated for this biome.")]
+        public Texture2D CustomAlbedo;
+
+        public Texture2D ResolvedAlbedo => CustomAlbedo != null ? CustomAlbedo : Albedo;
+
         [Tooltip("Cells covered by one repeat of the texture.")]
         [Range(0.25f, 8f)] public float TileCells = 1f;
 
@@ -26,5 +31,8 @@ namespace Purge.Core.Visual
 
         [Tooltip("Size of the edge bumps: noise frequency per cell.")]
         [Range(0.5f, 6f)] public float NoiseScale = 1.3f;
+
+        [Tooltip("Contrast of baked terrain relief. 1 uses the original contrast; 0 disables the relief shading.")]
+        [Range(0f, 2f)] public float ReliefStrength = 1f;
     }
 }

@@ -21,6 +21,10 @@ namespace Purge.Core.Visual
 
         [Range(0f, 2f)] public float MoonIntensity = 0.35f;
 
+        [Tooltip("Use the theme?s directional light angles instead of the Game scene defaults.")]
+        public bool OverrideMoonAngles;
+        public Vector2 MoonAngles = new Vector2(50f, -30f);
+
         [Tooltip("Light around the player (shaders Purge/Geometry and Purge/Lit).")]
         public Color LanternColor = new Color(1f, 0.82f, 0.58f);
 

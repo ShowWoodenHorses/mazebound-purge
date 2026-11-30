@@ -73,6 +73,33 @@ namespace Purge.Tests.EditMode.Visual
         }
 
         [Test]
+        public void StaticBatching_LeavesLargeChunkOnItsOriginalMesh()
+        {
+            _fixture.AddSet(VisualKind.Decor, null, VisualFixture.Variant("decor_large", 1));
+            var floor = Enumerable.Range(0, Level.Geometry.CellCount).Select(Level.Geometry.ToPosition)
+                .First(p => Level.Geometry.GetCell(p) == CellType.Floor);
+            LevelEditing.SetCellOverride(Level, floor, CellLayer.Decor, new VisualChoice("decor_large"));
+
+            var mesh = Track(new Mesh { indexFormat = UnityEngine.Rendering.IndexFormat.UInt32 });
+            var vertices = new Vector3[ushort.MaxValue + 1];
+            vertices[vertices.Length - 2] = Vector3.forward;
+            vertices[vertices.Length - 1] = Vector3.right;
+            mesh.vertices = vertices;
+            mesh.triangles = new[] { 0, vertices.Length - 2, vertices.Length - 1 };
+            _prefabs.Decor = Track(new GameObject("Large decor"));
+            _prefabs.Decor.AddComponent<MeshFilter>().sharedMesh = mesh;
+            _prefabs.Decor.AddComponent<MeshRenderer>().sharedMaterial = _wallMaterial;
+
+            _view = new GeometryBuilder(_prefabs).Build(Level, _parent.transform, staticBatching: true);
+
+            var chunk = _view.Chunks.Single(c => c.Cells.Contains(floor));
+            Assert.AreEqual(UnityEngine.Rendering.IndexFormat.UInt32, chunk.Mesh.indexFormat);
+            Assert.AreSame(chunk.Mesh, chunk.GameObject.GetComponent<MeshFilter>().sharedMesh);
+            Assert.IsFalse(chunk.GameObject.GetComponent<MeshRenderer>().isPartOfStaticBatch);
+            Assert.IsTrue(_view.Chunks.Any(c => c.GameObject.GetComponent<MeshRenderer>().isPartOfStaticBatch));
+        }
+
+        [Test]
         public void CombinedMesh_HasFloorForEveryCell_AndWallForEveryWallCell()
         {
             var view = Build();

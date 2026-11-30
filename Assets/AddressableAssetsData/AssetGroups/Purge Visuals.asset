@@ -120,6 +120,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 1aa2abca8b7995c4abcadb26102ec423
+    m_Address: Assets/_Project/Art/Biomes/Purge/Forest/Floor_decor/SM_Forest_Twigs.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 1abf5e27cdaa2d24cb55353ed64a8861
     m_Address: Assets/_Project/Art/Decor/SM_DeadBody_Male_12.prefab
     m_ReadOnly: 0
@@ -510,6 +515,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 64502c410e0712048b6184eab48ae95a
+    m_Address: Assets/_Project/Art/Biomes/Purge/Forest/Floor_decor/SM_Env_Wildflowers_Patch_03.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 65cb953b8c1bf1442bcc55ba7064c22a
     m_Address: Assets/_Project/Art/Weapons/Pickups/Lynx_Pickup.prefab
     m_ReadOnly: 0
@@ -690,6 +700,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 8f426071f5e519a4695b347cd7fb388d
+    m_Address: Assets/_Project/Art/Biomes/Purge/Forest/Floor_decor/SM_Env_Wildflowers_Patch_02.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 908a49eb224c91946abc6ff3c1c2c762
     m_Address: Assets/_Project/Art/Biomes/Forest/Prefabs/floor_forest_ground.prefab
     m_ReadOnly: 0
@@ -707,6 +722,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: 9290850bbe7deb045a8fb86a2b17bed2
     m_Address: Assets/_Project/Art/Biomes/Purge/Forest/Floor_decor/For_fire/SM_Env_Grass_Tall_Clump_05.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 929163ea2c8838e4a9147285e9ff9215
+    m_Address: Assets/_Project/Art/Biomes/Purge/Forest/Stop_move/SM_Tree_Fallen_01.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -1055,6 +1075,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: d6b9b93d3f934ea44a11c012ac47750a
+    m_Address: Assets/_Project/Art/Biomes/Purge/Forest/Floor_decor/SM_Env_Wildflowers_Patch_01.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: d701131d6feb34d4e8f55054c3c5d81b
     m_Address: Assets/_Project/Art/Biomes/Purge/Forest/Floor_decor/SM_Env_Grass_Short_Clump_02.prefab
     m_ReadOnly: 0
@@ -1170,6 +1195,11 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: ee1db5e422764264994083ce7d8ce082
+    m_Address: Assets/_Project/Art/Biomes/Purge/Forest/Floor_decor/SM_Forest_Pebbles.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: ef2e3b55b1a877b48829b34cad1b5807
     m_Address: Assets/_Project/Art/Effects/PolygonArsenal/FX_LootRay_Orange.prefab
     m_ReadOnly: 0
@@ -1212,6 +1242,11 @@ MonoBehaviour:
     FlaggedDuringContentUpdateRestriction: 0
   - m_GUID: f3c0ce2e4a62f3a4190ef0546d171d13
     m_Address: Assets/_Project/Art/Effects/PolygonParticleFX/FX_Fall_Fireball.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: f4feda30650278a478a3839d09ac4786
+    m_Address: Assets/_Project/Art/Biomes/Purge/Forest/Floor_decor/SM_Forest_Fern.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

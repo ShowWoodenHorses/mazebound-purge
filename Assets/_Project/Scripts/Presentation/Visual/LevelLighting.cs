@@ -27,6 +27,7 @@ namespace Purge.Presentation.Visual
         private readonly LevelViewRoot _root;
         private readonly PlayerViewPresenter _player;
         private ThemeLighting _lighting;
+        private Quaternion? _originalMoonRotation;
 
         public LevelLighting(LevelData level, LevelViewRoot root, PlayerViewPresenter player)
         {
@@ -48,6 +49,13 @@ namespace Purge.Presentation.Visual
             var moon = _root.Moon;
             if (moon != null)
             {
+                if (_lighting.OverrideMoonAngles)
+                {
+                    _originalMoonRotation ??= moon.transform.localRotation;
+                    var angles = _lighting.MoonAngles;
+                    moon.transform.localRotation = Quaternion.Euler(angles.x, angles.y, 0f);
+                }
+
                 moon.shadows = LightShadows.None;
                 moon.color = _lighting.MoonColor;
                 moon.intensity = _lighting.MoonIntensity;
@@ -84,6 +92,10 @@ namespace Purge.Presentation.Visual
 
         public void Dispose()
         {
+            var moon = _root.Moon;
+            if (moon != null && _originalMoonRotation.HasValue)
+                moon.transform.localRotation = _originalMoonRotation.Value;
+            _originalMoonRotation = null;
             ClearLantern();
             Shader.SetGlobalVector(LightCeilingId, Vector4.zero);
             Shader.SetGlobalVector(FrostColorId, Vector4.zero);

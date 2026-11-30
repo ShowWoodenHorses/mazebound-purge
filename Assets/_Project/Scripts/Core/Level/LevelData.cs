@@ -34,6 +34,8 @@ namespace Purge.Core.Level
         [Tooltip("Cells edited by hand and locked areas: the biome generator leaves them as they are (editor only).")]
         [SerializeField] private AuthoringMarks _marks = new AuthoringMarks();
         [SerializeField] private VisualTheme _visualTheme;
+        [Tooltip("Baked floor detail for the base floor: red = canopy shadow, green = wheel ruts, blue = damp ground, alpha = relief lighting.")]
+        [SerializeField] private Texture2D _groundDetail;
         [SerializeField] private VisualData _visualData = new VisualData();
 
         [Tooltip("Steps of the tutorial: set only on the tutorial level (Build / Sync lists it apart from the numbered levels).")]
@@ -47,6 +49,7 @@ namespace Purge.Core.Level
 
         public LevelSettings Settings => _settings;
         public VisualTheme VisualTheme { get => _visualTheme; internal set => _visualTheme = value; }
+        public Texture2D GroundDetail => _groundDetail;
         public VisualData VisualData => _visualData;
 
         /// <summary>Tutorial steps; null for every level but the tutorial.</summary>

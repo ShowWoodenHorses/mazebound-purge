@@ -3,6 +3,7 @@ using Purge.Core.Grid;
 using Purge.Core.Level;
 using Purge.Core.Visual;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Purge.Presentation.Visual
 {
@@ -61,8 +62,19 @@ namespace Purge.Presentation.Visual
                     chunks.Add(chunk);
             }
 
-            if (staticBatching && chunks.Count > 0)
-                StaticBatchingUtility.Combine(root.gameObject);
+            if (staticBatching)
+            {
+                var batchable = new List<GameObject>(chunks.Count);
+                foreach (var chunk in chunks)
+                {
+                    // Unity's static batch can corrupt an already combined chunk with 32-bit indices.
+                    if (chunk.Mesh.indexFormat == IndexFormat.UInt16)
+                        batchable.Add(chunk.GameObject);
+                }
+
+                if (batchable.Count > 1)
+                    StaticBatchingUtility.Combine(batchable.ToArray(), root.gameObject);
+            }
 
             var view = new LevelGeometryView(root, chunks, new CellVisibilityMask(geometry.Width, geometry.Height, floor), missing,
                 SnowdriftMask.Create(level, floor), GroundMask.Create(level, floor));

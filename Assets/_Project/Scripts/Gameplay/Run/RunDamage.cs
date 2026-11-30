@@ -5,7 +5,9 @@ using Cysharp.Threading.Tasks;
 using Purge.Core.Common;
 using Purge.Core.Cards;
 using Purge.Core.Definitions;
+using Purge.Core.Content;
 using Purge.Core.Effects;
+using Purge.Core.Monsters;
 using Purge.Gameplay.Combat;
 using Purge.Gameplay.Effects;
 using Purge.Gameplay.Level;
@@ -30,10 +32,17 @@ namespace Purge.Gameplay.Run
         private readonly HordeSystem _horde;
         private readonly PlayerHealth _health;
         private readonly EffectSystem _effects;
+        private readonly StatusDefinition _burning;
+        private readonly StatusDefinition _slow;
+        private readonly StatusDefinition _poison;
+        private readonly MonsterAbilities _abilities;
+        private readonly List<CombatTarget> _behaviorTargets = new List<CombatTarget>();
         private readonly DeterministicRandom _random = new DeterministicRandom(0xc417);
+        private readonly DeterministicRandom _ignition = new DeterministicRandom(0xc418);
         private readonly List<CombatTarget> _nearby = new List<CombatTarget>();
         private readonly List<(Vector2 Position, int Floor, bool Inferno)> _pending = new();
         private readonly ExplosionEffect _infernoLook = new ExplosionEffect();
+        private readonly ExplosionEffect _pushLook = new ExplosionEffect();
         private float[] _cursedUntil;
         private int[] _cursedGeneration;
         private bool _applyingInferno;
@@ -42,7 +51,8 @@ namespace Purge.Gameplay.Run
         private int _vampireHealed;
 
         public RunDamage(RunStats stats, CombatTargets targets, StatusSystem statuses = null,
-            HordeSystem horde = null, PlayerHealth health = null, EffectSystem effects = null)
+            HordeSystem horde = null, PlayerHealth health = null, EffectSystem effects = null, ContentCatalog content = null,
+            MonsterAbilities abilities = null)
         {
             _stats = stats;
             _targets = targets;
@@ -50,6 +60,10 @@ namespace Purge.Gameplay.Run
             _horde = horde;
             _health = health;
             _effects = effects;
+            _burning = content?.Find<StatusDefinition>("status_burning");
+            _slow = content?.Find<StatusDefinition>("status_slow");
+            _poison = content?.Find<StatusDefinition>("status_poison");
+            _abilities = abilities;
         }
 
         public LevelLoadStage Stage => LevelLoadStage.SpawnZombies;
@@ -64,6 +78,7 @@ namespace Purge.Gameplay.Run
         {
             _targets.Modifier = this;
             _targets.WeaponDamageResolved += OnWeaponDamage;
+            _targets.BulletHitSurvivor += OnBulletHit;
             _targets.BlastKilledMonster += OnBlastKill;
             if (_horde?.IsActive == true)
             {
@@ -78,6 +93,7 @@ namespace Purge.Gameplay.Run
         {
             if (_targets.Modifier == this) _targets.Modifier = null;
             _targets.WeaponDamageResolved -= OnWeaponDamage;
+            _targets.BulletHitSurvivor -= OnBulletHit;
             _targets.BlastKilledMonster -= OnBlastKill;
             if (_horde != null) _horde.Killed -= OnKilled;
         }
@@ -100,7 +116,7 @@ namespace Purge.Gameplay.Run
                 factor *= 1.15f;
             amount *= factor;
             var chance = _stats.CritChance;
-            if (kind == PlayerDamage.Precise && chance > 0f && _random.NextDouble() < chance)
+            if ((kind == PlayerDamage.Precise || kind == PlayerDamage.Bullet) && chance > 0f && _random.NextDouble() < chance)
             {
                 critical = true;
                 amount *= _stats.Has(RunPerk.Executioner) ? 3f : RunStats.CriticalFactor;
@@ -112,7 +128,19 @@ namespace Purge.Gameplay.Run
         private void OnWeaponDamage(CombatTarget target, WeaponDefinition weapon, float amount, bool killed)
         {
             if (target.Agent < 0 || amount <= 0f) return;
-            if (killed && weapon.IsMelee && _stats.Has(RunPerk.Grinder)) _stats.GrindTime = 2f;
+            if (!killed && _stats.Has(RunPerk.FreezeFrame)) _abilities?.DelayOfficerShot(target.Agent);
+            if (killed && weapon.Attack is BulletAttack && _stats.Has(RunPerk.BrokenOrder) &&
+                _horde.DefinitionOf(target.Agent)?.Rank == MonsterRank.Officer)
+                ScatterRankAndFile(target.Agent);
+            if (killed && weapon.IsMelee)
+            {
+                if (_stats.Has(RunPerk.Grinder)) _stats.GrindTime = 2f;
+                if (_stats.Has(RunPerk.CircularDefense) && _stats.CircularDefenseCooldown <= 0f)
+                {
+                    _stats.CircularDefenseCooldown = 5f;
+                    PushAround(_horde.Positions[target.Agent], _horde.FloorOf(target.Agent), 2f);
+                }
+            }
             if (!killed && _cursedUntil != null && _stats.Has(RunPerk.Cursed))
             {
                 var agent = target.Agent;
@@ -133,8 +161,27 @@ namespace Purge.Gameplay.Run
             _health.Heal(healing);
         }
 
+        private void OnBulletHit(CombatTarget target, bool critical)
+        {
+            var igniteChance = _stats.PerkValue(RunPerk.Ignite);
+            if (_burning != null && igniteChance > 0f && _ignition.NextDouble() < igniteChance / 100f)
+                _statuses?.Apply(target, _burning, 3f);
+            var slowSeconds = _stats.PerkValue(RunPerk.ColdSteel);
+            if (critical && _slow != null && slowSeconds > 0f)
+                _statuses?.Apply(target, _slow, slowSeconds);
+        }
+
+        internal void PushAround(Vector2 origin, int floor, float radius)
+        {
+            _effects?.PushAway(origin, floor, radius, 8f, 0.4f);
+            _effects?.ShowExplosion(origin, floor, radius, _pushLook);
+        }
+
         private void OnKilled(int agent, Vector2 position)
         {
+            var spread = (int)_stats.PerkValue(RunPerk.Epidemic);
+            if (spread > 0 && _statuses != null && _statuses.TryGetTransfer(agent, _poison, out var duration, out var strength))
+                SpreadPoison(agent, position, spread, duration, strength);
             if (_applyingInferno || !_stats.Has(RunPerk.Inferno) || _statuses == null) return;
             foreach (var bonus in _stats.StatusDamage)
             {
@@ -142,6 +189,61 @@ namespace Purge.Gameplay.Run
                 _pending.Add((position, _horde.FloorOf(agent), true));
                 break;
             }
+        }
+
+        private void ScatterRankAndFile(int officer)
+        {
+            var floor = _horde.FloorOf(officer);
+            var positions = _horde.Positions;
+            var origin = positions[officer];
+            Span<int> chosen = stackalloc int[3];
+            for (var n = 0; n < chosen.Length; n++)
+            {
+                var best = -1;
+                var closest = float.PositiveInfinity;
+                for (var candidate = 0; candidate < _horde.HighWater; candidate++)
+                {
+                    if (!HordeSystem.IsAlive(_horde.States[candidate]) || _horde.FloorOf(candidate) != floor ||
+                        !_horde.CanScatter(candidate) || chosen[..n].IndexOf(candidate) >= 0) continue;
+                    var at = positions[candidate];
+                    var distance = (at - origin).sqrMagnitude;
+                    if (distance >= closest || !_targets.IsClear(origin, at, floor)) continue;
+                    closest = distance;
+                    best = candidate;
+                }
+                if (best < 0) break;
+                chosen[n] = best;
+                _horde.Scatter(best, origin);
+            }
+        }
+
+        private void SpreadPoison(int agent, Vector2 position, int count, float duration, float strength)
+        {
+            const float radius = 2f;
+            var floor = _horde.FloorOf(agent);
+            _targets.Collect(position, radius, floor, _behaviorTargets);
+            while (count > 0)
+            {
+                var best = -1;
+                var closest = radius * radius;
+                for (var i = 0; i < _behaviorTargets.Count; i++)
+                {
+                    var target = _behaviorTargets[i];
+                    if (target.Agent < 0 || target.Agent == agent || !_targets.IsAlive(target) ||
+                        _statuses.Left(target.Agent, _poison) > 0f) continue;
+                    var at = _targets.PositionOf(target);
+                    var distance = (at - position).sqrMagnitude;
+                    if (distance > closest || distance == closest && best >= 0 ||
+                        !_targets.IsClear(position, at, floor)) continue;
+                    closest = distance;
+                    best = i;
+                }
+                if (best < 0) break;
+                var chosen = _behaviorTargets[best];
+                _behaviorTargets.RemoveAt(best);
+                if (_statuses.Transfer(chosen, _poison, duration, strength)) count--;
+            }
+            _behaviorTargets.Clear();
         }
 
         private void OnBlastKill(Vector2 position, int floor)

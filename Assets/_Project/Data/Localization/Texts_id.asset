@@ -536,6 +536,20 @@ MonoBehaviour:
   - card.card_cluster.text
   - card.card_inferno
   - card.card_inferno.text
+  - card.card_ignite
+  - card.card_ignite.text
+  - card.card_cold_steel
+  - card.card_cold_steel.text
+  - card.card_payback
+  - card.card_payback.text
+  - card.card_circular_defense
+  - card.card_circular_defense.text
+  - card.card_defensive_pulse
+  - card.card_defensive_pulse.text
+  - card.card_reserve_medkit
+  - card.card_reserve_medkit.text
+  - card.card_field_surgeon
+  - card.card_field_surgeon.text
   - cards.evolution_mark
   - cards.guide
   - cards.guide.all
@@ -586,6 +600,56 @@ MonoBehaviour:
   - throwable.mini_turret
   - hint.decoy
   - hint.mini_turret
+  - card.card_ricochet_rounds
+  - card.card_ricochet_rounds.text
+  - card.card_electric_chain
+  - card.card_electric_chain.text
+  - card.card_through_shot
+  - card.card_through_shot.text
+  - card.card_sniper_calculation
+  - card.card_sniper_calculation.text
+  - card.card_fire_ricochet
+  - card.card_fire_ricochet.text
+  - card.card_thunder_roll
+  - card.card_thunder_roll.text
+  - card.card_armor_piercing_line
+  - card.card_armor_piercing_line.text
+  - card.card_decoy_grenade
+  - card.card_decoy_grenade.text
+  - card.card_shrapnel_belt
+  - card.card_shrapnel_belt.text
+  - card.card_ammo_in_the_fire
+  - card.card_ammo_in_the_fire.text
+  - card.card_tripwire
+  - card.card_tripwire.text
+  - card.card_supply_route
+  - card.card_supply_route.text
+  - card.card_breakthrough
+  - card.card_breakthrough.text
+  - hint.armed_tripwire
+  - hint.supply_reload
+  - card.card_false_target
+  - card.card_false_target.text
+  - card.card_freeze_frame
+  - card.card_freeze_frame.text
+  - card.card_blind_spot
+  - card.card_blind_spot.text
+  - card.card_broken_order
+  - card.card_broken_order.text
+  - card.card_epidemic
+  - card.card_epidemic.text
+  - card.card_target_swap
+  - card.card_target_swap.text
+  - hint.reload_decoy
+  - card.card_intercept
+  - card.card_intercept.text
+  - card.card_wall_piercing_shot
+  - card.card_wall_piercing_shot.text
+  - card.card_return_bullet
+  - card.card_return_bullet.text
+  - card.card_reverse_wall_shot
+  - card.card_reverse_wall_shot.text
+  - hint.wall_piercing_shot
   _texts:
   - Bahasa Indonesia
   - Misi harian
@@ -1172,6 +1236,22 @@ MonoBehaviour:
   - Inferno
   - 'Evolusi: monster yang terbakar meledak saat mati, memberi 60 kerusakan dalam
     radius 1,5 m.'
+  - Penyalaan
+  - Peluru berpeluang {0}% membakar monster yang selamat selama 3 dtk.
+  - Baja Dingin
+  - Tembakan kritis memperlambat target yang selamat selama {0} dtk.
+  - Pembalasan
+  - Di bawah 30% HP, setiap 5 eliminasi memulihkan 35 HP. Penghitung direset pada
+    30% HP.
+  - Pertahanan Melingkar
+  - Eliminasi jarak dekat mendorong musuh dalam 2 m dari target. Jeda 5 dtk.
+  - Denyut Pelindung
+  - Setelah selamat dari luka, dorong musuh dalam 2,5 m. Jeda 12 dtk.
+  - Medkit Cadangan
+  - Saat HP penuh, simpan satu medkit. Dipakai setelah selamat dari serangan jika
+    kurang setidaknya 60 HP.
+  - Ahli Bedah Lapangan
+  - Evolusi. Kelebihan pemulihan dari eliminasi menjadi perisai hingga 10% HP maksimum.
   - "\u25C6"
   - Panduan Kartu
   - Semua Kartu
@@ -1228,4 +1308,72 @@ MonoBehaviour:
   - Menara mini
   - Lempar umpan untuk mengalihkan monster biasa di sekitar.
   - Lempar menara mini. Menara menembaki monster terdekat yang terlihat.
+  - Peluru Pantul
+  - Peluru tengah berpeluang {0}% memantul ke monster yang terlihat. Tiap tingkat
+    menambah satu pantulan.
+  - Rantai Listrik
+  - Tembakan berpeluang 6% menyambar hingga 7 monster lain, sejauh 7 m per lompatan.
+    Kerusakan menurun. Jeda 3 dtk.
+  - Tembakan Tembus
+  - Satu dari setiap {0} tembakan menembus satu musuh tambahan.
+  - Hitungan Penembak Jitu
+  - Peluru memberi {0}% lebih banyak kerusakan setelah menempuh 8 m.
+  - Pantulan Api
+  - Evolusi. Monster yang selamat dari pantulan terbakar selama 3 dtk.
+  - Guntur Bergemuruh
+  - Evolusi. Rantai Listrik menyambar hingga 10 monster tambahan dan menyetrum yang
+    selamat selama 3 dtk.
+  - Garis Penembus Baja
+  - Evolusi. Tembakan Tembus menembus dua musuh tambahan jika menempuh 8 m sebelum
+    mengenai sasaran pertama.
+  - Granat Umpan
+  - Granat biasa menarik monster yang bertahan dalam jarak 3 m ke pusat ledakan.
+  - Sabuk Serpihan
+  - Granat biasa kembali jika mengenai 4 monster berbeda. Sekali per gelombang.
+  - Amunisi dalam Api
+  - Granat biasa meledakkan satu paket amunisi yang tidak cocok dengan kedua senjata.
+    Ledakan ini tidak memicu paket lain.
+  - Kawat Jebakan
+  - Dua ledakan granat biasa berurutan dalam {0} m memasang kawat jika jalurnya bebas.
+    Monster pertama yang melintasi menerima 40 kerusakan dan memutuskannya.
+  - Rute Pasokan
+  - Ambil amunisi dari 3 titik berbeda dalam 10 dtk untuk satu isi ulang tanpa mengurangi
+    cadangan. Menyimpan satu muatan.
+  - Terobosan
+  - Evolusi. Saat Sabuk Serpihan mengembalikan granat, serangan jarak dekat berikutnya
+    dalam 8 dtk memberi tambahan 75% kerusakan dan mendorong musuh.
+  - Pancing monster melintasi kawat. Kawat hilang saat gelombang berakhir atau kawat
+    baru dipasang.
+  - Isi ulang gratis siap. Tetap berfungsi saat cadangan kosong.
+  - Sasaran Palsu
+  - 'Mengisi magazen kosong memasang umpan yang mengalihkan monster biasa di dekatnya
+    selama {0} dtk. Jeda: 15 dtk.'
+  - Bingkai Beku
+  - Serangan yang mengenai perwira saat bersiap menembak menunda tembakan 0,8 dtk,
+    sekali tiap serangan.
+  - Titik Buta
+  - Musuh menyelesaikan ayunan jarak dekat ke arah awal. Meleset menambah waktu pulih
+    1 dtk.
+  - Perintah Gagal
+  - Saat peluru membunuh perwira, hingga 3 monster biasa terdekat kehilangan sasaran
+    dan berpencar selama 2 dtk.
+  - Wabah
+  - Monster beracun yang mati menularkan racun ke hingga {0} monster dalam jarak
+    2 m. Racun hanya menyebar sekali.
+  - Tukar Sasaran
+  - Jika perwira melihat umpan Sasaran Palsu saat Bingkai Beku menunda tembakan,
+    ia menembak umpan.
+  - Menjauhlah dari umpan selagi ia mengalihkan monster di sekitar.
+  - Pencegatan
+  - Peluru menghancurkan proyektil monster lalu habis. Jeda 6 / 4 / 2 dtk.
+  - Tembakan Penembus
+  - Setiap tembakan ke-8 / ke-6 / ke-4 menembus satu dinding tipis dengan 50% kerusakan.
+  - Peluru Balik
+  - Peluru yang mencapai jarak maksimum tanpa mengenai sasaran berbalik dan memberi
+    50% kerusakan pada hantaman pertama. Dinding menghentikannya.
+  - Tembakan Penembus Balik
+  - Peluru yang menembus dinding kembali walau sudah mengenai sasaran. Peluru bisa
+    melewati dinding yang sama dan mengenai sasaran yang sama dua kali.
+  - Tembakan Penembus melewati dinding setebal satu petak di jalur tembak. Pintu
+    tertutup dan dinding lebih tebal menghentikan peluru.
   _missing: []

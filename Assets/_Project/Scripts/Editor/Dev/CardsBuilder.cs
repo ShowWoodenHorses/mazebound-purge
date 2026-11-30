@@ -29,6 +29,7 @@ namespace Purge.Editor.Dev
         {
             public string File;
             public string Icon;
+            public string Id;
             public Rarity Rarity;
             public int MaxLevel;
             public Func<CardModule[]> Modules;
@@ -74,6 +75,49 @@ namespace Purge.Editor.Dev
                     Modules = () => new CardModule[] { new StatusDamageCard { Status = burning, PerLevel = 0.25f } },
                 },
                 Stat("Card_Crit", "card_crit", Rarity.Rare, 5, RunStat.CritChance, 0.05f),
+                Perk("Card_Ignite", "card_ignite", Rarity.Uncommon, 3, RunPerk.Ignite, 8f, 8f),
+                Perk("Card_ColdSteel", "card_cold_steel", Rarity.Rare, 3, RunPerk.ColdSteel, 1f, 0.5f),
+                Perk("Card_Payback", "card_payback", Rarity.Rare, 1, RunPerk.Payback),
+                Perk("Card_CircularDefense", "card_circular_defense", Rarity.Uncommon, 1, RunPerk.CircularDefense),
+                Perk("Card_DefensivePulse", "card_defensive_pulse", Rarity.Uncommon, 1, RunPerk.DefensivePulse),
+                Perk("Card_ReserveMedkit", "card_reserve_medkit", Rarity.Uncommon, 1, RunPerk.ReserveMedkit),
+                new Draft
+                {
+                    File = "Card_FieldSurgeon", Icon = "card_field_surgeon", Id = "card_field_surgeon",
+                    Rarity = Rarity.Legendary, MaxLevel = 1,
+                    Modules = () => new CardModule[]
+                    {
+                        new CardPerk
+                        {
+                            Perk = RunPerk.FieldSurgeon,
+                            First = AssetDatabase.LoadAssetAtPath<CardDefinition>($"{Folder}/Card_HealOnKill.asset"),
+                            Second = AssetDatabase.LoadAssetAtPath<CardDefinition>($"{Folder}/Card_Payback.asset"),
+                        }
+                    },
+                },
+                Perk("Card_RicochetRounds", "card_ricochet_rounds", Rarity.Rare, 4, RunPerk.RicochetRounds, 10f, 10f),
+                Perk("Card_ElectricChain", "card_electric_chain", Rarity.Legendary, 1, RunPerk.ElectricChain),
+                Perk("Card_ThroughShot", "card_through_shot", Rarity.Uncommon, 3, RunPerk.ThroughShot, 5f, -1f),
+                Perk("Card_SniperCalculation", "card_sniper_calculation", Rarity.Rare, 3, RunPerk.SniperCalculation, 15f, 15f),
+                Evolution("FireRicochet", "card_fire_ricochet", RunPerk.FireRicochet, "RicochetRounds", "Ignite"),
+                Evolution("ThunderRoll", "card_thunder_roll", RunPerk.ThunderRoll, "ElectricChain", "ColdSteel"),
+                Evolution("ArmorPiercingLine", "card_armor_piercing_line", RunPerk.ArmorPiercingLine, "SniperCalculation", "ThroughShot"),
+                Perk("Card_DecoyGrenade", "card_decoy_grenade", Rarity.Uncommon, 1, RunPerk.DecoyGrenade),
+                Perk("Card_ShrapnelBelt", "card_shrapnel_belt", Rarity.Rare, 1, RunPerk.ShrapnelBelt),
+                Perk("Card_AmmoInTheFire", "card_ammo_in_the_fire", Rarity.Rare, 1, RunPerk.AmmoInTheFire),
+                Perk("Card_Tripwire", "card_tripwire", Rarity.Rare, 3, RunPerk.Tripwire, 5f, 2f),
+                Perk("Card_SupplyRoute", "card_supply_route", Rarity.Uncommon, 1, RunPerk.SupplyRoute),
+                Evolution("Breakthrough", "card_breakthrough", RunPerk.Breakthrough, "ShrapnelBelt", "CircularDefense"),
+                Perk("Card_FalseTarget", "card_false_target", Rarity.Uncommon, 3, RunPerk.FalseTarget, 2f, 1f),
+                Perk("Card_FreezeFrame", "card_freeze_frame", Rarity.Rare, 1, RunPerk.FreezeFrame),
+                Perk("Card_BlindSpot", "card_blind_spot", Rarity.Uncommon, 1, RunPerk.BlindSpot),
+                Perk("Card_BrokenOrder", "card_broken_order", Rarity.Rare, 1, RunPerk.BrokenOrder),
+                Perk("Card_Epidemic", "card_epidemic", Rarity.Rare, 3, RunPerk.Epidemic, 1f, 1f),
+                Evolution("TargetSwap", "card_target_swap", RunPerk.TargetSwap, "FalseTarget", "FreezeFrame"),
+                Perk("Card_Intercept", "card_intercept", Rarity.Rare, 3, RunPerk.Intercept, 6f, -2f),
+                Perk("Card_WallPiercingShot", "card_wall_piercing_shot", Rarity.Uncommon, 3, RunPerk.WallPiercingShot, 8f, -2f),
+                Perk("Card_ReturnBullet", "card_return_bullet", Rarity.Rare, 1, RunPerk.ReturnBullet),
+                Evolution("ReverseWallShot", "card_reverse_wall_shot", RunPerk.ReverseWallShot, "ReturnBullet", "WallPiercingShot"),
             };
 
             var created = 0;
@@ -84,7 +128,7 @@ namespace Purge.Editor.Dev
                 if (card == null)
                 {
                     card = ScriptableObject.CreateInstance<CardDefinition>();
-                    card.Configure(null, draft.Rarity, draft.MaxLevel, draft.Modules());
+                    card.Configure(draft.Id, draft.Rarity, draft.MaxLevel, draft.Modules());
                     AssetDatabase.CreateAsset(card, path); // the id is given on import (ContentIdAssigner)
                     created++;
                 }
@@ -113,7 +157,8 @@ namespace Purge.Editor.Dev
                 AssetDatabase.CreateAsset(deck, DeckPath);
             }
 
-            deck.SetCards(cards);
+            var existing = new HashSet<CardDefinition>(cards);
+            deck.SetCards(deck.Cards.Where(existing.Remove).Concat(cards.Where(existing.Contains)).ToList());
             EditorUtility.SetDirty(deck);
             AssetDatabase.SaveAssets();
             foreach (var problem in problems) Debug.LogWarning("[Purge] " + problem);
@@ -125,6 +170,35 @@ namespace Purge.Editor.Dev
             {
                 File = file, Icon = icon, Rarity = rarity, MaxLevel = maxLevel,
                 Modules = () => new CardModule[] { new StatCard { Stat = stat, PerLevel = perLevel } },
+            };
+
+        private static Draft Perk(string file, string id, Rarity rarity, int maxLevel, RunPerk perk,
+            float firstLevelValue = 0, float valuePerUpgrade = 0) =>
+            new Draft
+            {
+                File = file, Icon = id, Id = id, Rarity = rarity, MaxLevel = maxLevel,
+                Modules = () => new CardModule[]
+                {
+                    new CardPerk
+                    {
+                        Perk = perk, FirstLevelValue = firstLevelValue, ValuePerUpgrade = valuePerUpgrade
+                    }
+                },
+            };
+
+        private static Draft Evolution(string file, string id, RunPerk perk, string first, string second) =>
+            new Draft
+            {
+                File = "Card_" + file, Icon = id, Id = id, Rarity = Rarity.Legendary, MaxLevel = 1,
+                Modules = () => new CardModule[]
+                {
+                    new CardPerk
+                    {
+                        Perk = perk,
+                        First = AssetDatabase.LoadAssetAtPath<CardDefinition>($"{Folder}/Card_{first}.asset"),
+                        Second = AssetDatabase.LoadAssetAtPath<CardDefinition>($"{Folder}/Card_{second}.asset"),
+                    }
+                },
             };
     }
 }

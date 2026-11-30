@@ -10,6 +10,10 @@ using Purge.Gameplay.Effects;
 using Purge.Gameplay.Level;
 using Purge.Gameplay.Player;
 using Purge.Gameplay.Spatial;
+using Purge.Gameplay.Throwing;
+using Purge.Core.Cards;
+using Purge.Core.Definitions;
+using Purge.Gameplay.Run;
 using UnityEngine;
 
 namespace Purge.Gameplay.Horde
@@ -154,8 +158,15 @@ namespace Purge.Gameplay.Horde
         private readonly int[] _projectileSerial = new int[MaxProjectiles]; // stable while it flies (views follow it)
         private int _nextSerial;
 
+        private readonly RunStats _runStats;
+        private readonly Deployables _deployables;
+        private float[] _extraWarning;
+        private float[] _extraRecovery;
+        private Vector2?[] _redirectedTarget;
+
         public MonsterAbilities(HordeSystem horde, CombatTargets targets, PlayerSystem player, PlayerHealth health,
-            PlayerStatusSystem statuses = null, EffectSystem effects = null)
+            PlayerStatusSystem statuses = null, EffectSystem effects = null, RunStats runStats = null,
+            Deployables deployables = null)
         {
             _horde = horde;
             _targets = targets;
@@ -163,6 +174,8 @@ namespace Purge.Gameplay.Horde
             _health = health;
             _statuses = statuses;
             _effects = effects;
+            _runStats = runStats;
+            _deployables = deployables;
         }
 
         public LevelLoadStage Stage => LevelLoadStage.SpawnZombies;
@@ -428,6 +441,9 @@ namespace Purge.Gameplay.Horde
             _summonKind = new int[capacity * SummonAbility.MaxCount];
             _summonCount = new byte[capacity];
             _landing = new Vector2[capacity * ProjectileAbility.MaxCount];
+            _extraWarning = new float[capacity];
+            _extraRecovery = new float[capacity];
+            _redirectedTarget = new Vector2?[capacity];
             _landingCount = new byte[capacity];
             _summoner = new int[capacity];
             _summonerGeneration = new int[capacity];
@@ -444,6 +460,31 @@ namespace Purge.Gameplay.Horde
             }
 
             return UniTask.CompletedTask;
+        }
+
+        internal void DelayOfficerShot(int i)
+        {
+            if (!IsActive || _horde.DefinitionOf(i)?.Rank != MonsterRank.Officer ||
+                _generation[i] != _horde.Generations[i] || _phase[i] != AbilityPhase.Warning ||
+                _extraWarning[i] > 0f || AbilityOf(i, _cast[i]) is not ProjectileAbility projectile)
+                return;
+
+            _extraWarning[i] = 0.8f;
+            var position = _horde.Positions[i];
+            if (_runStats?.Has(RunPerk.TargetSwap) != true ||
+                _deployables?.SeesReloadDecoy(position, _horde.FloorOf(i), _targets) != true)
+                return;
+
+            var target = _deployables.Decoy.Position;
+            _redirectedTarget[i] = target;
+            var direction = (target - position).normalized;
+            if (projectile.IsArc)
+            {
+                _aim[i] = target;
+                PlanLandings(i, projectile, position);
+            }
+            else if (direction.sqrMagnitude > 0f) _aim[i] = direction;
+            _horde.SetCasting(i, true, direction);
         }
 
         public void Tick(float deltaTime)
@@ -499,14 +540,14 @@ namespace Purge.Gameplay.Horde
                     case AbilityPhase.Warning:
                         var casting = abilities[_cast[i]];
                         if (stunned[i]) Break(i, time);
-                        else if (time - _phaseStart[i] >= casting.Warning) Release(i, casting, time);
+                        else if (time - _phaseStart[i] >= casting.Warning + _extraWarning[i]) Release(i, casting, time);
                         break;
                     case AbilityPhase.Active:
                         if (abilities[_cast[i]] is PullAbility pull) TickHook(i, pull, time, deltaTime);
                         else TickCharge(i, abilities[_cast[i]] as ChargeAbility, time);
                         break;
                     case AbilityPhase.Recovery:
-                        if (time - _phaseStart[i] >= abilities[_cast[i]].Recovery) Finish(i);
+                        if (time - _phaseStart[i] >= abilities[_cast[i]].Recovery + _extraRecovery[i]) Finish(i);
                         break;
                     default:
                         // In melee (attacking) only the rage may begin: a Brute at the player still roars at 30 %.
@@ -567,6 +608,9 @@ namespace Purge.Gameplay.Horde
         {
             var direction = distance > 1e-4f ? toPlayer / distance : Vector2.up;
             _cast[i] = (sbyte)index;
+            _extraWarning[i] = 0f;
+            _extraRecovery[i] = 0f;
+            _redirectedTarget[i] = null;
             _phase[i] = AbilityPhase.Warning;
             _phaseStart[i] = time;
             _origin[i] = position;
@@ -612,13 +656,17 @@ namespace Purge.Gameplay.Horde
                     for (var n = 0; n < count; n++)
                     {
                         var angle = count > 1 ? Mathf.Lerp(-0.5f, 0.5f, n / (count - 1f)) * projectile.FanAngle : 0f;
-                        var direction = Rotate(_aim[i], angle);
-                        Launch(projectile, i, position + direction * radius, direction, Vector2.zero);
+                        var offset = _redirectedTarget[i] is { } decoy ? decoy - position : _aim[i];
+                        var direction = Rotate(offset.sqrMagnitude > 1e-8f ? offset.normalized : _aim[i], angle);
+                        var origin = position + direction * radius;
+                        Launch(projectile, i, origin, direction, Vector2.zero,
+                            _redirectedTarget[i] is { } target ? Mathf.Max(0f, (target - position).magnitude - radius) : float.PositiveInfinity);
                     }
 
                     break;
                 case StrikeAbility strike:
-                    Strike(i, strike, position, _aim[i]);
+                    if (!Strike(i, strike, position, _aim[i]) && _runStats?.Has(RunPerk.BlindSpot) == true)
+                        _extraRecovery[i] = 1f;
                     break;
                 case PushAbility push:
                     Shove(i, push, position);
@@ -884,16 +932,17 @@ namespace Purge.Gameplay.Horde
             if (area.Impact.Count > 0) _effects?.Apply(area.Impact, at, floor, hostile: true);
         }
 
-        private void Strike(int i, StrikeAbility strike, Vector2 position, Vector2 direction)
+        private bool Strike(int i, StrikeAbility strike, Vector2 position, Vector2 direction)
         {
-            if (!_player.IsSpawned) return;
+            if (!_player.IsSpawned) return false;
             var offset = _player.Position - position;
             var distance = offset.magnitude;
-            if (distance > strike.Reach + PlayerRadius) return;
+            if (distance > strike.Reach + PlayerRadius) return false;
             if (strike.Angle < 360f && distance > PlayerRadius &&
-                Vector2.Angle(direction, offset) > strike.Angle * 0.5f) return;
-            if (!_targets.IsClear(position, _player.Position, _player.Floor)) return;
+                Vector2.Angle(direction, offset) > strike.Angle * 0.5f) return false;
+            if (!_targets.IsClear(position, _player.Position, _player.Floor)) return false;
             HurtPlayer(i, _horde.Generations[i], strike.Damage * _horde.DamageFactorOf(i), position, strike.Status, strike.StatusDuration);
+            return true;
         }
 
         /// <summary>Where an arc aimed at <paramref name="target"/> lands: walls cut it short (as a throw).</summary>
@@ -912,7 +961,8 @@ namespace Purge.Gameplay.Horde
             return last;
         }
 
-        private void Launch(ProjectileAbility ability, int agent, Vector2 origin, Vector2 direction, Vector2 target)
+        private void Launch(ProjectileAbility ability, int agent, Vector2 origin, Vector2 direction, Vector2 target,
+            float limit = float.PositiveInfinity)
         {
             if (_projectileCount >= MaxProjectiles) return;
             var p = _projectileCount++;
@@ -937,8 +987,58 @@ namespace Purge.Gameplay.Horde
             else
             {
                 _direction[p] = direction;
-                _left[p] = ability.Range;
+                _left[p] = Mathf.Min(ability.Range, limit);
             }
+        }
+
+        internal bool TryIntercept(Vector2 from, Vector2 to, int floor, float travelTime, float limit,
+            out Vector2 point)
+        {
+            const float interceptRadius = 0.25f;
+            const float interceptHeight = 0.35f;
+            var best = -1;
+            var delta = to - from;
+
+            for (var p = 0; p < _projectileCount; p++)
+            {
+                if (_projectileFloor[p] != floor) continue;
+                var ability = _projectile[p];
+                var origin = _position[p];
+                var direction = ability.IsArc ? (_to[p] - _from[p]).normalized : _direction[p];
+                var step = direction * (ability.Speed * travelTime);
+                if (!SegmentCircle(from, delta - step, origin, interceptRadius, out var time) || time >= limit)
+                    continue;
+
+                var traveled = ability.Speed * travelTime * time;
+                var interceptAt = origin + step * time;
+                if (ability.IsArc)
+                {
+                    var range = Vector2.Distance(_from[p], _to[p]);
+                    if (range <= 1e-3f) continue;
+                    var progress = (_age[p] * ability.Speed + traveled) / range;
+                    if (progress >= 1f || ability.ArcHeight * range * 4f * progress * (1f - progress) > interceptHeight)
+                        continue;
+                }
+                else
+                {
+                    if (traveled >= _left[p] ||
+                        _targets.Spatial.QueryBlocker(origin, interceptAt, floor).Kind == SegmentHitKind.Blocker)
+                        continue;
+                    if (_player.IsSpawned && _player.Floor == floor &&
+                        SegmentCircle(origin, interceptAt - origin, _player.Position, PlayerRadius, out _))
+                        continue;
+                }
+
+                best = p;
+                limit = time;
+            }
+
+            point = default;
+            if (best < 0) return false;
+
+            point = from + delta * limit;
+            End(best, point, floor, hitPlayer: false, impact: false);
+            return true;
         }
 
         private void TickProjectiles(float deltaTime)

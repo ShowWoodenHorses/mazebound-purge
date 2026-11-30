@@ -91,6 +91,7 @@ namespace Purge.Gameplay.Combat
         private readonly PlayerThrowing _throwing;
         private readonly ZoneSystem _zones;
         private readonly RunStats _stats;
+        private readonly Deployables _deployables;
         private readonly IItemUpgrades _upgrades;
         private bool Has(WeaponDefinition w, WeaponUpgrade u) => _upgrades != null && _upgrades.Has(w,u);
         private readonly List<CombatTarget> _found = new List<CombatTarget>();
@@ -126,9 +127,11 @@ namespace Purge.Gameplay.Combat
 
         public PlayerCombat(IPlayerInput input, PlayerSystem player, WeaponSystem weapons, CombatTargets targets,
             BulletSystem bullets, SoundEventBus sounds, IAimSettings aim, DoorSystem doors, AmmoStock ammo,
-            IAimPointer pointer = null, PlayerThrowing throwing = null, ZoneSystem zones = null, RunStats stats = null, IItemUpgrades upgrades = null)
+            IAimPointer pointer = null, PlayerThrowing throwing = null, ZoneSystem zones = null, RunStats stats = null, IItemUpgrades upgrades = null,
+            Deployables deployables = null)
         {
             _zones = zones;
+            _deployables = deployables;
             _stats = stats; _upgrades = upgrades;
             _input = input;
             _player = player;
@@ -479,7 +482,7 @@ namespace Purge.Gameplay.Combat
         private static bool HasRounds(WeaponRuntime weapon) =>
             !weapon.Definition.UsesAmmo || weapon.Ammo >= weapon.Definition.Ammo.PerAttack;
 
-        private bool HasReserve(WeaponDefinition definition) => ReserveOf(definition) > 0;
+        private bool HasReserve(WeaponDefinition definition) => ReserveOf(definition) > 0 || _stats?.HasSupplyReload == true;
 
         /// <summary>Seconds between attacks, with the run's cards.</summary>
         public float CooldownOf(WeaponDefinition definition) =>
@@ -501,8 +504,19 @@ namespace Purge.Gameplay.Combat
             if (weapon.IsReloading) return;
 
             var definition = weapon.Definition;
+            var wasEmpty = !HasRounds(weapon);
             var need = MagazineOf(definition) - weapon.Ammo;
-            weapon.Ammo += definition.Ammo.InfiniteReserve ? need : _ammo.Take(definition.Ammo.Ammo, need);
+            if (need > 0)
+                weapon.Ammo += definition.Ammo.InfiniteReserve || _stats?.ConsumeSupplyReload() == true
+                    ? need
+                    : _ammo.Take(definition.Ammo.Ammo, need);
+            if (wasEmpty && HasRounds(weapon) && !_player.Down && !_player.IsOnStairs &&
+                _stats != null && _stats.FalseTargetCooldown <= 0f)
+            {
+                var duration = _stats.PerkValue(RunPerk.FalseTarget);
+                if (duration > 0f && _deployables?.PlaceReloadDecoy(_player.Position, _player.Floor, _player.Facing, duration) == true)
+                    _stats.FalseTargetCooldown = 15f;
+            }
             ReloadChanged?.Invoke(weapon);
         }
 
@@ -560,7 +574,10 @@ namespace Purge.Gameplay.Combat
             {
                 case BulletAttack bullets:
                     var bonusPierce = _stats?.ConsumePiercingRound(definition.Id) == true ? 1 : 0;
-                    FireBullets(definition, bullets, origin, direction, floor, bonusPierce, primary: true);
+                    var throughShot = _stats?.AdvanceThroughShot() == true;
+                    var wallPiercingShot = _stats?.AdvanceWallPiercingShot() == true;
+                    FireBullets(definition, bullets, origin, direction, floor, bonusPierce, primary: true,
+                        throughShot: throughShot, wallPiercingShot: wallPiercingShot);
                     if (Has(definition, WeaponUpgrade.DoubleShot) && _random.NextDouble() < definition.UpgradeParameter("double_shot_chance"))
                         FireBullets(definition, bullets, origin, direction, floor, bonusPierce, primary: false);
                     break;
@@ -644,7 +661,7 @@ namespace Purge.Gameplay.Combat
         }
 
         private void FireBullets(WeaponDefinition definition, BulletAttack attack, Vector2 origin, Vector2 direction,
-            int floor, int bonusPierce, bool primary)
+            int floor, int bonusPierce, bool primary, bool throughShot = false, bool wallPiercingShot = false)
         {
             var pellets = Mathf.Max(1, attack.Pellets);
             var spread = attack.Spread * (Has(definition,WeaponUpgrade.Wide)?1.5f:1f);
@@ -663,8 +680,11 @@ namespace Purge.Gameplay.Combat
                 }
 
                 _bullets.Spawn(origin, Rotate(direction, degrees * Mathf.Deg2Rad), attack.Speed, attack.Damage * _attackDamageFactor * (Has(definition,WeaponUpgrade.FullMagazineCritical) && _weapons.Active.Ammo>=MagazineOf(definition)?2f:1f), floor,
-                    attack.Range * (Has(definition,WeaponUpgrade.Range)?definition.UpgradeParameter("range_factor"):1f), attack.Pierce + bonusPierce + (Has(definition,WeaponUpgrade.Pierce)?definition.ArsenalClass==ArsenalClass.Snipers?2:1:0), weapon: definition, explosiveRound: Has(definition,WeaponUpgrade.ExplosiveRounds) && _weapons.Active.Shots % Mathf.Max(1,Mathf.RoundToInt(definition.UpgradeParameter("explosive_every"))) == 0,
-                    tracksPrecision: primary && i == pellets / 2 && _stats?.Has(CharacterSkills.SteadyAim) == true);
+                    attack.Range * (Has(definition,WeaponUpgrade.Range)?definition.UpgradeParameter("range_factor"):1f), attack.Pierce + bonusPierce + (throughShot ? 1 : 0) + (Has(definition,WeaponUpgrade.Pierce)?definition.ArsenalClass==ArsenalClass.Snipers?2:1:0), weapon: definition, explosiveRound: Has(definition,WeaponUpgrade.ExplosiveRounds) && _weapons.Active.Shots % Mathf.Max(1,Mathf.RoundToInt(definition.UpgradeParameter("explosive_every"))) == 0,
+                    tracksPrecision: primary && i == pellets / 2 && _stats?.Has(CharacterSkills.SteadyAim) == true,
+                    rollsRicochet: primary && i == pellets / 2 && _stats?.Has(RunPerk.RicochetRounds) == true,
+                    armorPiercingLine: throughShot && _stats?.Has(RunPerk.ArmorPiercingLine) == true,
+                    wallPiercingShot: wallPiercingShot);
             }
         }
 
@@ -792,6 +812,9 @@ namespace Purge.Gameplay.Combat
 
         private void Melee(WeaponDefinition weapon, MeleeAttack melee, Vector2 origin, Vector2 direction, int floor)
         {
+            var breakthrough = _stats != null && _stats.BreakthroughTime > 0f;
+            if (breakthrough) _stats.BreakthroughTime = 0f;
+            var damage = melee.Damage * (breakthrough ? 1.75f : 1f);
             _meleeTargets.Clear();
             _meleeHits.Clear();
             _targets.Collect(origin, melee.Range, floor, _found, direction, Mathf.Cos(melee.Arc * (Has(weapon,WeaponUpgrade.Wide)?1.5f:1f) * 0.5f * Mathf.Deg2Rad));
@@ -803,7 +826,8 @@ namespace Purge.Gameplay.Combat
             foreach (var target in _meleeTargets)
             {
                 if (target.Object != null) _meleeHits.Add(target.Object);
-                _targets.Damage(target, melee.Damage, direction, weapon, PlayerDamage.Precise);
+                _targets.Damage(target, damage, direction, weapon, PlayerDamage.Precise);
+                if (breakthrough) _targets.PushMonster(target, direction * 8f);
             }
 
             LastIceHit = null;

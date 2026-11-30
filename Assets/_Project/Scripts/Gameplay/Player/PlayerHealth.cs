@@ -33,6 +33,8 @@ namespace Purge.Gameplay.Player
         public bool IsFull => Current >= Max;
         public bool IsDead => Current <= 0;
         public int Barrier { get; private set; }
+        public int FieldSurgeonBarrier { get; private set; }
+        public int TotalBarrier => Barrier + FieldSurgeonBarrier;
         public event Action<int> BarrierChanged;
         public void RefillBarrier() => RestoreBarrier(Mathf.RoundToInt(Max * 0.1f));
 
@@ -41,7 +43,15 @@ namespace Purge.Gameplay.Player
             value = Math.Max(0, value);
             if (value == Barrier) return;
             Barrier = value;
-            BarrierChanged?.Invoke(Barrier);
+            BarrierChanged?.Invoke(TotalBarrier);
+        }
+
+        internal void RestoreFieldSurgeonBarrier(int amount)
+        {
+            amount = Mathf.Clamp(amount, 0, Max / 10);
+            if (amount == FieldSurgeonBarrier) return;
+            FieldSurgeonBarrier = amount;
+            BarrierChanged?.Invoke(TotalBarrier);
         }
 
         /// <summary>No damage gets through (the revived player's seconds, <c>PlayerDeathRule</c>).</summary>
@@ -52,6 +62,9 @@ namespace Purge.Gameplay.Player
 
         /// <summary>(damage, where the blow came from) after a hit with a direction (the HUD's damage arc).</summary>
         public event Action<int, Vector2> Hurt;
+
+        /// <summary>Actual HP lost after damage, including attacks without a source position.</summary>
+        public event Action<int> HealthLost;
 
         public void HealToFull()
         {
@@ -67,6 +80,7 @@ namespace Purge.Gameplay.Player
             max = Math.Max(1, max);
             if (max == Max) return;
             Max = max;
+            RestoreFieldSurgeonBarrier(FieldSurgeonBarrier);
             if (Current > Max) Current = Max;
             Changed?.Invoke(Current, Max);
         }
@@ -89,7 +103,10 @@ namespace Purge.Gameplay.Player
             if (amount < 0) throw new ArgumentOutOfRangeException(nameof(amount), amount, null);
             amount = ScaleIncomingDamage(amount);
             if (Invulnerable || amount > 0 && Shield != null && Shield.Absorb(amount)) return;
-            Set(Math.Max(_minimumHealth, Current - ThroughBarrier(amount)));
+            var remaining = Math.Max(_minimumHealth, Current - ThroughBarrier(amount));
+            var lost = Current - remaining;
+            Set(remaining);
+            if (lost > 0) HealthLost?.Invoke(lost);
         }
 
         /// <summary>Damage of a blow from <paramref name="source"/> (grid units): <see cref="Hurt"/> shows where it came from.</summary>
@@ -98,8 +115,11 @@ namespace Purge.Gameplay.Player
             if (amount <= 0 || IsDead || Invulnerable) return;
             amount = ScaleIncomingDamage(amount);
             if (Shield != null && Shield.Absorb(amount)) return;
-            Set(Math.Max(_minimumHealth, Current - ThroughBarrier(amount)));
+            var remaining = Math.Max(_minimumHealth, Current - ThroughBarrier(amount));
+            var lost = Current - remaining;
+            Set(remaining);
             Hurt?.Invoke(amount, source);
+            if (lost > 0) HealthLost?.Invoke(lost);
         }
 
         private int ScaleIncomingDamage(int amount)
@@ -115,7 +135,10 @@ namespace Purge.Gameplay.Player
                 amount = Mathf.RoundToInt(amount * 0.8f);
             var absorbed = Math.Min(amount, Barrier);
             RestoreBarrier(Barrier - absorbed);
-            return amount - absorbed;
+            amount -= absorbed;
+            var fieldSurgeonAbsorbed = Math.Min(amount, FieldSurgeonBarrier);
+            RestoreFieldSurgeonBarrier(FieldSurgeonBarrier - fieldSurgeonAbsorbed);
+            return amount - fieldSurgeonAbsorbed;
         }
 
         private void Set(int value)

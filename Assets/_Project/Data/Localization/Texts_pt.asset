@@ -536,6 +536,20 @@ MonoBehaviour:
   - card.card_cluster.text
   - card.card_inferno
   - card.card_inferno.text
+  - card.card_ignite
+  - card.card_ignite.text
+  - card.card_cold_steel
+  - card.card_cold_steel.text
+  - card.card_payback
+  - card.card_payback.text
+  - card.card_circular_defense
+  - card.card_circular_defense.text
+  - card.card_defensive_pulse
+  - card.card_defensive_pulse.text
+  - card.card_reserve_medkit
+  - card.card_reserve_medkit.text
+  - card.card_field_surgeon
+  - card.card_field_surgeon.text
   - cards.evolution_mark
   - cards.guide
   - cards.guide.all
@@ -586,6 +600,56 @@ MonoBehaviour:
   - throwable.mini_turret
   - hint.decoy
   - hint.mini_turret
+  - card.card_ricochet_rounds
+  - card.card_ricochet_rounds.text
+  - card.card_electric_chain
+  - card.card_electric_chain.text
+  - card.card_through_shot
+  - card.card_through_shot.text
+  - card.card_sniper_calculation
+  - card.card_sniper_calculation.text
+  - card.card_fire_ricochet
+  - card.card_fire_ricochet.text
+  - card.card_thunder_roll
+  - card.card_thunder_roll.text
+  - card.card_armor_piercing_line
+  - card.card_armor_piercing_line.text
+  - card.card_decoy_grenade
+  - card.card_decoy_grenade.text
+  - card.card_shrapnel_belt
+  - card.card_shrapnel_belt.text
+  - card.card_ammo_in_the_fire
+  - card.card_ammo_in_the_fire.text
+  - card.card_tripwire
+  - card.card_tripwire.text
+  - card.card_supply_route
+  - card.card_supply_route.text
+  - card.card_breakthrough
+  - card.card_breakthrough.text
+  - hint.armed_tripwire
+  - hint.supply_reload
+  - card.card_false_target
+  - card.card_false_target.text
+  - card.card_freeze_frame
+  - card.card_freeze_frame.text
+  - card.card_blind_spot
+  - card.card_blind_spot.text
+  - card.card_broken_order
+  - card.card_broken_order.text
+  - card.card_epidemic
+  - card.card_epidemic.text
+  - card.card_target_swap
+  - card.card_target_swap.text
+  - hint.reload_decoy
+  - card.card_intercept
+  - card.card_intercept.text
+  - card.card_wall_piercing_shot
+  - card.card_wall_piercing_shot.text
+  - card.card_return_bullet
+  - card.card_return_bullet.text
+  - card.card_reverse_wall_shot
+  - card.card_reverse_wall_shot.text
+  - hint.wall_piercing_shot
   _texts:
   - "Portugu\xEAs"
   - "Tarefas di\xE1rias"
@@ -1158,6 +1222,24 @@ MonoBehaviour:
   - Inferno
   - "Evolu\xE7\xE3o: monstros em chamas explodem ao morrer, causando 60 de dano em
     1,5 m."
+  - Incendiar
+  - "Tiros t\xEAm {0}% de chance de incendiar monstros sobreviventes por 3 s."
+  - "A\xE7o frio"
+  - "Tiros cr\xEDticos desaceleram os sobreviventes por {0} s."
+  - "Retalia\xE7\xE3o"
+  - "Abaixo de 30% de vida, cada quinta elimina\xE7\xE3o cura 35 PV. O contador reinicia
+    a partir de 30%."
+  - Defesa circular
+  - "Elimina\xE7\xF5es corpo a corpo afastam inimigos a at\xE9 2 m do alvo. Recarga
+    de 5 s."
+  - Pulso defensivo
+  - "Sobreviver a um ferimento afasta inimigos a at\xE9 2,5 m. Recarga de 12 s."
+  - "Kit m\xE9dico reserva"
+  - "Com vida cheia, guarde um kit m\xE9dico. Ele \xE9 usado ap\xF3s sobreviver a
+    um golpe se faltarem pelo menos 60 PV."
+  - "Cirurgi\xE3o de campo"
+  - "Evolu\xE7\xE3o. A cura excedente de elimina\xE7\xF5es gera um escudo de at\xE9
+    10% da vida m\xE1xima."
   - "\u25C6"
   - Guia de cartas
   - Todas as cartas
@@ -1214,4 +1296,74 @@ MonoBehaviour:
   - Minitorreta
   - "Jogue uma isca para distrair os monstros comuns pr\xF3ximos."
   - "Jogue uma minitorreta. Ela dispara no monstro vis\xEDvel mais pr\xF3ximo."
+  - Balas Ricocheteantes
+  - "A bala central tem {0}% de chance de ricochetear entre monstros vis\xEDveis.
+    Cada n\xEDvel permite mais um salto."
+  - "Corrente El\xE9trica"
+  - "Tiros t\xEAm 6% de chance de atingir at\xE9 7 outros monstros, a at\xE9 7 m
+    por salto. O dano cai a cada salto. Recarga de 3 s."
+  - Tiro Perfurante
+  - Um a cada {0} disparos atravessa mais um inimigo.
+  - "C\xE1lculo de Atirador"
+  - "Balas causam {0}% a mais de dano ap\xF3s percorrerem 8 m."
+  - Ricochete Flamejante
+  - "Evolu\xE7\xE3o. Monstros que sobrevivem ao ricochete queimam por 3 s."
+  - "Estrondo do Trov\xE3o"
+  - "Evolu\xE7\xE3o. A Corrente El\xE9trica alcan\xE7a at\xE9 10 monstros extras
+    e eletriza sobreviventes por 3 s."
+  - Linha Perfurante
+  - "Evolu\xE7\xE3o. O Tiro Perfurante atravessa mais dois inimigos se percorrer
+    8 m antes do primeiro impacto."
+  - Granada-isca
+  - "Uma granada comum puxa monstros sobreviventes a at\xE9 3 m para o centro da
+    explos\xE3o."
+  - "Cinto de Estilha\xE7os"
+  - Recupere uma granada comum ao atingir 4 monstros diferentes. Uma vez por onda.
+  - "Muni\xE7\xE3o no Fogo"
+  - "Uma granada comum detona um pacote incompat\xEDvel com ambas as armas. A explos\xE3o
+    n\xE3o detona outros pacotes."
+  - Fio de Armadilha
+  - "Duas granadas comuns seguidas a at\xE9 {0} m criam um fio se o caminho estiver
+    livre. O primeiro monstro a cruzar recebe 40 de dano e rompe o fio."
+  - Rota de Suprimentos
+  - "Recolha muni\xE7\xE3o em 3 pontos diferentes em 10 s para recarregar sem gastar
+    a reserva. Guarda uma carga."
+  - Rompimento
+  - "Evolu\xE7\xE3o. Quando o Cinto de Estilha\xE7os devolve uma granada, o pr\xF3ximo
+    ataque corpo a corpo em 8 s causa mais 75% de dano e empurra inimigos."
+  - Atraia um monstro para o fio. Ele some ao fim da onda ou ao armar outro.
+  - "A recarga gr\xE1tis est\xE1 pronta. Funciona mesmo sem muni\xE7\xE3o de reserva."
+  - Alvo falso
+  - "Recarregar um carregador vazio cria uma isca que distrai monstros comuns pr\xF3ximos
+    por {0} s. Recarga: 15 s."
+  - Quadro congelado
+  - "Um acerto na prepara\xE7\xE3o do disparo de um oficial o atrasa em 0,8 s, uma
+    vez por ataque."
+  - Ponto cego
+  - "Inimigos concluem o golpe corpo a corpo na dire\xE7\xE3o inicial. Errar prolonga
+    a recupera\xE7\xE3o em 1 s."
+  - Ordem interrompida
+  - "Quando uma bala mata um oficial, at\xE9 3 monstros comuns pr\xF3ximos perdem
+    o alvo e se dispersam por 2 s."
+  - Epidemia
+  - "Ao morrer, um monstro envenenado espalha veneno para at\xE9 {0} monstros a 2
+    m. O veneno s\xF3 se espalha uma vez."
+  - Troca de alvo
+  - Se um oficial vir a isca de Alvo falso quando Quadro congelado atrasa o disparo,
+    ele atira na isca.
+  - "Afaste-se da isca enquanto ela distrai os monstros pr\xF3ximos."
+  - "Intercepta\xE7\xE3o"
+  - "A bala destr\xF3i um proj\xE9til de monstro e \xE9 consumida. Recarga de 6 /
+    4 / 2 s."
+  - Tiro Atravessador
+  - "A cada 8 / 6 / 4 disparos, o tiro atravessa uma parede fina e mant\xE9m 50%
+    do dano."
+  - Bala de Retorno
+  - "Uma bala que chega ao alcance m\xE1ximo sem acertar volta pelo mesmo caminho
+    e causa 50% de dano no primeiro acerto. Paredes a param."
+  - Tiro Atravessador de Retorno
+  - "Uma bala que atravessou uma parede volta mesmo ap\xF3s acertar. Pode cruzar
+    a mesma parede e atingir o mesmo alvo duas vezes."
+  - "O Tiro Atravessador passa por uma parede com uma c\xE9lula de espessura na linha
+    de tiro. Portas fechadas e paredes mais grossas param a bala."
   _missing: []

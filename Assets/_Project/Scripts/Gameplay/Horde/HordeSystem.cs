@@ -3,6 +3,8 @@ using System.Diagnostics;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using Purge.Core.Common;
+using Purge.Core.Cards;
+using Purge.Gameplay.Run;
 using Purge.Core.Effects;
 using Purge.Core.Grid;
 using Purge.Core.Horde;
@@ -218,9 +220,16 @@ namespace Purge.Gameplay.Horde
         private bool _decoyFlowDirty;
         private DeployedItem _decoy;
 
+        private readonly RunStats _runStats;
+        private float[] _scatterUntil;
+        private Vector2[] _scatterFrom;
+        private float[] _missRecoveryUntil;
+        private Vector2[] _meleeAim;
+
         public HordeSystem(LevelData level, LevelGrid grid, LevelPassability passability, DoorSystem doors,
             PlayerSystem player, PlayerHealth playerHealth, SoundEventBus sounds = null, VisibilitySystem visibility = null,
-            LevelLaunchOptions options = null, SmokeScreen smoke = null, Deployables deployables = null)
+            LevelLaunchOptions options = null, SmokeScreen smoke = null, Deployables deployables = null,
+            RunStats runStats = null)
         {
             _level = level;
             _grid = grid;
@@ -230,6 +239,7 @@ namespace Purge.Gameplay.Horde
             _playerHealth = playerHealth;
             _sounds = sounds;
             _deployables = deployables;
+            _runStats = runStats;
             Horde = level.Horde;
             Stress = level.StressTest;
             Difficulty = options?.Difficulty != null ? options.Difficulty : Horde != null ? Horde.Difficulty : null;
@@ -742,7 +752,17 @@ namespace Purge.Gameplay.Horde
         public event Action<int, Vector2> Killed;
 
         /// <summary>States of a monster for this tick on (<c>StatusSystem</c>): speed × factor; stunned stands still.</summary>
-        public bool CannotAim(int agent) => _afraid[agent] || _blind[agent];
+        public bool CannotAim(int agent) => _afraid[agent] || _blind[agent] || _scatterUntil[agent] > Time;
+
+        internal bool CanScatter(int agent) => !_held[agent] && _affix[agent] == 0 &&
+            (DefinitionOf(agent)?.Rank ?? MonsterRank.Mass) == MonsterRank.Mass;
+
+        internal void Scatter(int agent, Vector2 origin)
+        {
+            _scatterUntil[agent] = Time + 2f;
+            _scatterFrom[agent] = origin;
+            Perception.ForgetTarget(agent);
+        }
 
         public void SetModifiers(int agent, float speedFactor, bool stunned, float incomingDamageFactor = 1f,
             bool afraid = false, bool blind = false)
@@ -811,6 +831,10 @@ namespace Purge.Gameplay.Horde
             _states = new HordeAgentState[capacity];
             _stateStart = new float[capacity];
             _attackTimer = new float[capacity];
+            _scatterUntil = new float[capacity];
+            _scatterFrom = new Vector2[capacity];
+            _missRecoveryUntil = new float[capacity];
+            _meleeAim = new Vector2[capacity];
             _attackStart = new float[capacity];
             _hitTime = new float[capacity];
             _variant = new byte[capacity];
@@ -981,6 +1005,7 @@ namespace Purge.Gameplay.Horde
             }
 
             var playerPosition = _player.Position;
+            var movementObserved = AgentMoved != null;
             for (var i = 0; i < _highWater; i++)
             {
                 switch (_states[i])
@@ -989,10 +1014,14 @@ namespace Purge.Gameplay.Horde
                     case HordeAgentState.Attacking:
                         if (!Frozen)
                         {
-                            if (_stairsInUse != null && (_floors[i] != _player.Floor || _stairsInUse[i].Active))
+                            var from = movementObserved ? _positions[i] : default;
+                            var floor = _floors[i];
+                            if (_stairsInUse != null && (floor != _player.Floor || _stairsInUse[i].Active))
                                 TickStairChase(i, deltaTime);
                             else
                                 TickAlive(i, playerPosition, deltaTime);
+                            if (movementObserved && floor == _floors[i] && from != _positions[i])
+                                AgentMoved?.Invoke(i, floor, from, _positions[i]);
                         }
                         break;
                     case HordeAgentState.Emerging:
@@ -1019,6 +1048,8 @@ namespace Purge.Gameplay.Horde
 
             SimulationMs = Milliseconds(started);
         }
+
+        internal event Action<int, int, Vector2, Vector2> AgentMoved;
 
         /// <summary>Damages a living monster; true when this hit killed it.</summary>
         public bool Damage(int agent, float amount) => Damage(agent, amount, out _);
@@ -1421,9 +1452,28 @@ namespace Purge.Gameplay.Horde
             // In a vehicle (stage 9b): its body is what they reach for and hit.
             if (Shell != null) distance = Shell.DistanceTo(position) + PlayerRadius;
 
+            var blindSpot = _runStats?.Has(RunPerk.BlindSpot) == true;
+            if (blindSpot && _missRecoveryUntil[i] > 0f && _missRecoveryUntil[i] <= Time)
+            {
+                _missRecoveryUntil[i] = 0f;
+                if (distance > stats.AttackReach * 1.25f)
+                {
+                    _states[i] = HordeAgentState.Moving;
+                    _stateStart[i] = Time;
+                }
+                _meleeAim[i] = toPlayerDirection;
+            }
+            if (blindSpot && _missRecoveryUntil[i] > Time)
+            {
+                var push = Separation(i, position, playerPosition, stats);
+                _positions[i] = MoveWithWalls(position, push, stats.Radius);
+                _pace[i] = HordePace.Still;
+                return;
+            }
+
             if (_states[i] == HordeAgentState.Attacking)
             {
-                if (distance > stats.AttackReach * 1.25f)
+                if (!blindSpot && distance > stats.AttackReach * 1.25f)
                 {
                     _states[i] = HordeAgentState.Moving;
                     _stateStart[i] = Time;
@@ -1435,12 +1485,22 @@ namespace Purge.Gameplay.Horde
                     {
                         _attackTimer[i] += AttackIntervalOf(i);
                         _attackStart[i] = Time;
-                        PlayerHits++;
-                        if (!GodMode && stats.Damage > 0 && !_playerHealth.IsDead && !PlayerUnderRefuge)
+                        var missed = blindSpot && (distance > stats.AttackReach * 1.25f ||
+                            distance > PlayerRadius && Vector2.Dot(_meleeAim[i], toPlayerDirection) < 0.707107f);
+                        if (missed)
                         {
-                            var amount = Mathf.RoundToInt(stats.Damage * _damageFactor[i]);
-                            _playerHealth.Damage(amount, position); // from the monster: the HUD's damage arc
-                            ReportPlayerHit(i, _generation[i], amount);
+                            _missRecoveryUntil[i] = Time + 1f;
+                        }
+                        else
+                        {
+                            PlayerHits++;
+                            if (!GodMode && stats.Damage > 0 && !_playerHealth.IsDead && !PlayerUnderRefuge)
+                            {
+                                var amount = Mathf.RoundToInt(stats.Damage * _damageFactor[i]);
+                                _playerHealth.Damage(amount, position); // from the monster: the HUD's damage arc
+                                ReportPlayerHit(i, _generation[i], amount);
+                            }
+                            _meleeAim[i] = toPlayerDirection;
                         }
                     }
                 }
@@ -1450,6 +1510,7 @@ namespace Purge.Gameplay.Horde
                 _states[i] = HordeAgentState.Attacking;
                 _stateStart[i] = Time;
                 _attackTimer[i] = AttackIntervalOf(i) * 0.5f;
+                _meleeAim[i] = toPlayerDirection;
                 _attackStart[i] = Time - AttackIntervalOf(i) * 0.5f;
                 PlayerAttackStarted?.Invoke(position);
             }
@@ -1477,7 +1538,8 @@ namespace Purge.Gameplay.Horde
                 TickRanged(i, position, playerPosition, toPlayerDirection, distance, stats, deltaTime))
                 return;
 
-            var desired = toPlayerDirection;
+            var desired = blindSpot && _states[i] == HordeAgentState.Attacking && _meleeAim[i] != Vector2.zero
+                ? _meleeAim[i] : toPlayerDirection;
             if (_states[i] == HordeAgentState.Moving &&
                 (_stairsFlow != null || distance > DirectChaseDistance + (stats.Radius > 0.5f ? stats.Radius : 0f)))
             {
@@ -1656,11 +1718,13 @@ namespace Purge.Gameplay.Horde
                 _stateStart[i] = Time;
             }
 
-            var away = position - playerPosition;
-            var angle = _afraid[i] && away.sqrMagnitude > 0.0001f
+            var scattering = _scatterUntil[i] > Time;
+            var away = position - (scattering ? _scatterFrom[i] : playerPosition);
+            var fleeing = _afraid[i] || scattering;
+            var angle = fleeing && away.sqrMagnitude > 0.0001f
                 ? Mathf.Atan2(away.x, away.y)
                 : ((i + Mathf.FloorToInt(Time)) & 7) * (Mathf.PI / 4f);
-            var speed = _afraid[i] ? _speed[i] : stats.WanderSpeed;
+            var speed = fleeing ? _speed[i] : stats.WanderSpeed;
             var distance = speed * _speedFactor[i] * deltaTime;
             _pace[i] = HordePace.Still;
             // Try either side of an obstruction before staying in place.
@@ -1671,7 +1735,7 @@ namespace Purge.Gameplay.Horde
                 var moved = MoveWithWalls(position, direction * distance, stats.Radius);
                 if (Vector2.Dot(moved - position, direction) <= distance * 0.25f) continue;
                 position = moved;
-                _pace[i] = _afraid[i] ? HordePace.Run : HordePace.Walk;
+                _pace[i] = fleeing ? HordePace.Run : HordePace.Walk;
                 Turn(i, direction, stats, deltaTime);
                 break;
             }
@@ -1788,6 +1852,7 @@ namespace Purge.Gameplay.Horde
                     var moved = MoveWithWalls(position, away * (overlap * share), kind.Stats.Radius);
                     stepped = Mathf.Max(0f, Vector2.Dot(moved - position, away));
                     _positions[agent] = moved;
+                    if (moved != position) AgentMoved?.Invoke(agent, _floors[agent], position, moved);
                 }
 
                 var rest = overlap - stepped;
@@ -1822,7 +1887,11 @@ namespace Purge.Gameplay.Horde
                 if (kind.InverseMass <= 0f) continue;
                 var position = _positions[agent];
                 if (shell.PushOut(position, kind.Stats.Radius, out var step))
-                    _positions[agent] = MoveWithWalls(position, step, kind.Stats.Radius);
+                {
+                    var moved = MoveWithWalls(position, step, kind.Stats.Radius);
+                    _positions[agent] = moved;
+                    if (moved != position) AgentMoved?.Invoke(agent, _floors[agent], position, moved);
+                }
             }
         }
 
@@ -2282,6 +2351,9 @@ namespace Purge.Gameplay.Horde
             _enraged[slot] = false;
             _stateStart[slot] = Time;
             _attackTimer[slot] = 0f;
+            _scatterUntil[slot] = 0f;
+            _missRecoveryUntil[slot] = 0f;
+            _meleeAim[slot] = Vector2.zero;
             _attackStart[slot] = -100f;
             _hitTime[slot] = -100f;
             _variant[slot] = (byte)_random.NextInt(256);

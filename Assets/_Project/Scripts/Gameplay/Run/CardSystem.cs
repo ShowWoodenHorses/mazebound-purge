@@ -33,6 +33,7 @@ namespace Purge.Gameplay.Run
         private readonly ThrowableSlot _throwables;
         private readonly PickupSystem _pickups;
         private readonly HordeSystem _horde;
+        private readonly RunDamage _runDamage;
         private readonly DeterministicRandom _random;
         private readonly Dictionary<CardDefinition, int> _levels = new Dictionary<CardDefinition, int>();
         private readonly List<CardDefinition> _offer = new List<CardDefinition>();
@@ -47,7 +48,7 @@ namespace Purge.Gameplay.Run
 
         public CardSystem(RunExperience experience, RunStats stats, PlayerHealth health, PlayerSystem player,
             ThrowableSlot throwables, PickupSystem pickups, HordeSystem horde, LevelLaunchOptions options = null,
-            CardDeck deck = null)
+            CardDeck deck = null, RunDamage runDamage = null)
         {
             _experience = experience;
             _wideChoice = options?.HasSkill(CharacterSkills.WideChoice) == true;
@@ -60,6 +61,7 @@ namespace Purge.Gameplay.Run
             _throwables = throwables;
             _pickups = pickups;
             _horde = horde;
+            _runDamage = runDamage;
             _random = new DeterministicRandom((int)StableHash.Of($"cards/{options?.Seed ?? Environment.TickCount}"));
         }
 
@@ -68,11 +70,20 @@ namespace Purge.Gameplay.Run
         public bool IsActive => _deck != null && _experience.IsActive;
 
         public CardDeck Deck => _deck;
-        public RunPerkState PerkState => _stats.CapturePerks();
+        public RunPerkState PerkState
+        {
+            get
+            {
+                var state = _stats.CapturePerks();
+                state.FieldSurgeonBarrier = _health?.FieldSurgeonBarrier ?? 0;
+                return state;
+            }
+        }
 
         public void RestorePerks(RunPerkState state)
         {
             _stats.RestorePerks(state);
+            _health?.RestoreFieldSurgeonBarrier(state.FieldSurgeonBarrier);
             PushToPlayer();
         }
 
@@ -111,7 +122,12 @@ namespace Purge.Gameplay.Run
         {
             if (_subscribed || _deck == null || !_horde.IsActive) return UniTask.CompletedTask;
             _horde.Killed += OnKilled;
-            if (_health != null) _health.Hurt += OnHurt;
+            if (_health != null)
+            {
+                _health.Hurt += OnHurt;
+                _health.HealthLost += OnHealthLost;
+                _health.Changed += OnHealthChanged;
+            }
             _subscribed = true;
             return UniTask.CompletedTask;
         }
@@ -120,7 +136,12 @@ namespace Purge.Gameplay.Run
         {
             if (!_subscribed) return;
             _horde.Killed -= OnKilled;
-            if (_health != null) _health.Hurt -= OnHurt;
+            if (_health != null)
+            {
+                _health.Hurt -= OnHurt;
+                _health.HealthLost -= OnHealthLost;
+                _health.Changed -= OnHealthChanged;
+            }
             _subscribed = false;
         }
 
@@ -130,7 +151,13 @@ namespace Purge.Gameplay.Run
 
         public int EvolutionNumber(CardDefinition card)
         {
-            if (_deck == null) return 0;
+            foreach (var number in EvolutionNumbers(card)) return number;
+            return 0;
+        }
+
+        public IEnumerable<int> EvolutionNumbers(CardDefinition card)
+        {
+            if (_deck == null || card == null) yield break;
             var number = 0;
             foreach (var candidate in _deck.Cards)
             {
@@ -138,9 +165,8 @@ namespace Purge.Gameplay.Run
                 number++;
                 if (candidate == card || (evolution.First == card || evolution.Second == card) &&
                     LevelOf(candidate) < candidate.MaxLevel)
-                    return number;
+                    yield return number;
             }
-            return 0;
         }
 
         /// <summary>
@@ -226,7 +252,7 @@ namespace Purge.Gameplay.Run
                 switch (module)
                 {
                     case CardPerk perk:
-                        _stats.Unlock(perk.Perk);
+                        _stats.Unlock(perk.Perk, perk.ValueAtLevel(level));
                         break;
                     case StatCard stat:
                         _stats.Add(stat.Stat, stat.PerLevel);
@@ -318,8 +344,41 @@ namespace Purge.Gameplay.Run
                 _stats.RageStacks = Mathf.Min(5, _stats.RageStacks + 1);
                 _stats.RageTime = 3f;
             }
+            if (_health == null || _health.IsDead) return;
             var heal = _stats.HealOnKill;
-            if (heal > 0 && _health != null && !_health.IsDead && !_health.IsFull) _health.Heal(heal);
+            if (_stats.Has(RunPerk.Payback) && IsLowHealth(_health.Current, _health.Max) && ++_stats.PaybackKills >= 5)
+            {
+                _stats.PaybackKills = 0;
+                heal += 35;
+            }
+            if (heal <= 0) return;
+            var overflow = heal - (_health.Max - _health.Current);
+            if (!_health.IsFull) _health.Heal(heal);
+            if (overflow > 0 && _stats.Has(RunPerk.FieldSurgeon))
+                _health.RestoreFieldSurgeonBarrier(_health.FieldSurgeonBarrier + overflow);
+        }
+
+        private static bool IsLowHealth(int current, int maximum) =>
+            current > 0 && current * 10L < maximum * 3L;
+
+        private void OnHealthChanged(int current, int maximum)
+        {
+            if (!IsLowHealth(current, maximum)) _stats.PaybackKills = 0;
+        }
+
+        private void OnHealthLost(int amount)
+        {
+            if (_health.IsDead) return;
+            var medkit = _stats.ReservedMedkit;
+            if (medkit != 0 && _health.Max - _health.Current >= 60)
+            {
+                _stats.SetReservedMedkit(0);
+                _health.Heal(medkit);
+            }
+            if (_player == null || _runDamage == null || !_stats.Has(RunPerk.DefensivePulse) ||
+                _stats.DefensivePulseCooldown > 0f) return;
+            _stats.DefensivePulseCooldown = 12f;
+            _runDamage.PushAround(_player.Position, _player.Floor, 2.5f);
         }
 
         private void OnHurt(int amount, Vector2 source)
@@ -335,6 +394,13 @@ namespace Purge.Gameplay.Run
         {
             _stats.CalmTime = Mathf.Min(3f, _stats.CalmTime + deltaTime);
             _stats.GrindTime = Mathf.Max(0f, _stats.GrindTime - deltaTime);
+            _stats.CircularDefenseCooldown = Mathf.Max(0f, _stats.CircularDefenseCooldown - deltaTime);
+            _stats.ElectricChainCooldown = Mathf.Max(0f, _stats.ElectricChainCooldown - deltaTime);
+            _stats.BreakthroughTime = Mathf.Max(0f, _stats.BreakthroughTime - deltaTime);
+            _stats.TickSupplyRoute(deltaTime);
+            _stats.FalseTargetCooldown = Mathf.Max(0f, _stats.FalseTargetCooldown - deltaTime);
+            _stats.InterceptCooldown = Mathf.Max(0f, _stats.InterceptCooldown - deltaTime);
+            _stats.DefensivePulseCooldown = Mathf.Max(0f, _stats.DefensivePulseCooldown - deltaTime);
             _stats.EscapeCooldown = Mathf.Max(0f, _stats.EscapeCooldown - deltaTime);
             if (_stats.EscapeTime > 0f)
             {

@@ -47,6 +47,9 @@ namespace Purge.Presentation.UI
         private readonly BossSystem _boss;
         private readonly ThrowableSlot _throwables;
         private readonly CardSystem _cards;
+        private readonly GrenadeTripwire _tripwire;
+        private readonly Deployables _deployables;
+        private readonly RunStats _runStats;
         private readonly List<HintDefinition> _remaining = new List<HintDefinition>();
         private readonly List<int> _visibleMonsters = new List<int>();
         private float _untilProbe = ProbeInterval;
@@ -56,7 +59,7 @@ namespace Purge.Presentation.UI
             LocalizationService texts, AnalyticsService analytics, PlayerSystem player, WeaponSystem weapons,
             HordeSystem horde, VisibilitySystem visibility, ChestSystem chests, PlayerInventory inventory,
             RefugeSystem refuge, BarrelSystem barrels, VehicleSystem vehicles, BossSystem boss,
-            ThrowableSlot throwables, CardSystem cards)
+            ThrowableSlot throwables, CardSystem cards, GrenadeTripwire tripwire, RunStats runStats, Deployables deployables)
         {
             _ui = ui;
             _flow = flow;
@@ -76,6 +79,9 @@ namespace Purge.Presentation.UI
             _boss = boss;
             _throwables = throwables;
             _cards = cards;
+            _tripwire = tripwire;
+            _deployables = deployables;
+            _runStats = runStats;
         }
 
         public LevelLoadStage Stage => LevelLoadStage.InitializeUI;
@@ -132,6 +138,15 @@ namespace Purge.Presentation.UI
                     return _flow.CurrentLaunch.Survival;
                 case HintCondition.Ice:
                     return _player.IsOnIce;
+                case HintCondition.ReloadDecoy:
+                    var decoy = _deployables.Decoy;
+                    return decoy.FromReload && decoy.Remaining > 0f && decoy.Floor == _player.Floor;
+                case HintCondition.ArmedTripwire:
+                    return _tripwire.State.Armed && _tripwire.State.Floor == _player.Floor;
+                case HintCondition.SupplyReload:
+                    return _runStats.HasSupplyReload;
+                case HintCondition.WallPiercingShot:
+                    return _runStats.Has(Purge.Core.Cards.RunPerk.WallPiercingShot);
                 case HintCondition.EquippedThrowable:
                     return !_throwables.IsEmpty && _throwables.Definition.Id == hint.ThrowableId;
                 case HintCondition.EvolutionIngredient:

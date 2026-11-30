@@ -536,6 +536,20 @@ MonoBehaviour:
   - card.card_cluster.text
   - card.card_inferno
   - card.card_inferno.text
+  - card.card_ignite
+  - card.card_ignite.text
+  - card.card_cold_steel
+  - card.card_cold_steel.text
+  - card.card_payback
+  - card.card_payback.text
+  - card.card_circular_defense
+  - card.card_circular_defense.text
+  - card.card_defensive_pulse
+  - card.card_defensive_pulse.text
+  - card.card_reserve_medkit
+  - card.card_reserve_medkit.text
+  - card.card_field_surgeon
+  - card.card_field_surgeon.text
   - cards.evolution_mark
   - cards.guide
   - cards.guide.all
@@ -586,6 +600,56 @@ MonoBehaviour:
   - throwable.mini_turret
   - hint.decoy
   - hint.mini_turret
+  - card.card_ricochet_rounds
+  - card.card_ricochet_rounds.text
+  - card.card_electric_chain
+  - card.card_electric_chain.text
+  - card.card_through_shot
+  - card.card_through_shot.text
+  - card.card_sniper_calculation
+  - card.card_sniper_calculation.text
+  - card.card_fire_ricochet
+  - card.card_fire_ricochet.text
+  - card.card_thunder_roll
+  - card.card_thunder_roll.text
+  - card.card_armor_piercing_line
+  - card.card_armor_piercing_line.text
+  - card.card_decoy_grenade
+  - card.card_decoy_grenade.text
+  - card.card_shrapnel_belt
+  - card.card_shrapnel_belt.text
+  - card.card_ammo_in_the_fire
+  - card.card_ammo_in_the_fire.text
+  - card.card_tripwire
+  - card.card_tripwire.text
+  - card.card_supply_route
+  - card.card_supply_route.text
+  - card.card_breakthrough
+  - card.card_breakthrough.text
+  - hint.armed_tripwire
+  - hint.supply_reload
+  - card.card_false_target
+  - card.card_false_target.text
+  - card.card_freeze_frame
+  - card.card_freeze_frame.text
+  - card.card_blind_spot
+  - card.card_blind_spot.text
+  - card.card_broken_order
+  - card.card_broken_order.text
+  - card.card_epidemic
+  - card.card_epidemic.text
+  - card.card_target_swap
+  - card.card_target_swap.text
+  - hint.reload_decoy
+  - card.card_intercept
+  - card.card_intercept.text
+  - card.card_wall_piercing_shot
+  - card.card_wall_piercing_shot.text
+  - card.card_return_bullet
+  - card.card_return_bullet.text
+  - card.card_reverse_wall_shot
+  - card.card_reverse_wall_shot.text
+  - hint.wall_piercing_shot
   _texts:
   - "O\u02BBzbekcha"
   - Kunlik topshiriqlar
@@ -1157,6 +1221,24 @@ MonoBehaviour:
     radiusda beradi.'
   - Jahannam
   - "Evolyutsiya: yonayotgan maxluq o\u2018lsa, 1,5 m radiusda 60 zarar bilan portlaydi."
+  - Yondirish
+  - "O\u02BBq tirik qolgan maxluqni {0}% ehtimol bilan 3 soniyaga yondiradi."
+  - "Sovuq po\u02BBlat"
+  - "Kritik o\u02BBq zarbasi tirik qolgan nishonni {0} soniyaga sekinlashtiradi."
+  - Qasos
+  - "HP 30% dan pastda har beshinchi o\u02BBldirish 35 HP tiklaydi. 30% da hisob
+    tiklanadi."
+  - Doira mudofaasi
+  - "Yaqin jangdagi o\u02BBldirish nishondan 2 m dagi dushmanlarni itaradi. Oraliq
+    5 soniya."
+  - Himoya impulsi
+  - Jarohatdan omon qolsang, 2,5 m ichidagi dushmanlarni itarasan. Oraliq 12 soniya.
+  - Zaxira dori qutisi
+  - "HP to\u02BBliq bo\u02BBlsa bir dori qutisini saqla. Zarba omon qolganda kamida
+    60 HP yetishmasa, ishlatiladi."
+  - Dala jarrohi
+  - "Evolyutsiya. O\u02BBldirishdan ortiqcha davolanish eng yuqori HP ning 10% igacha
+    qalqon beradi."
   - "\u25C6"
   - "Kartalar qo\u02BBllanmasi"
   - Barcha kartalar
@@ -1214,4 +1296,74 @@ MonoBehaviour:
   - Mini-turel
   - "Yaqindagi oddiy maxluqlarni chalg\u2018itish uchun chalg\u2018itgichni uloqtir."
   - "Mini-turelni uloqtir. U ko\u2018rinib turgan eng yaqin maxluqqa o\u2018q uzadi."
+  - "Sapchiydigan o\u02BBqlar"
+  - "Markaziy o\u02BBq {0}% ehtimol bilan ko\u02BBrinadigan maxluqlarga sapchiydi.
+    Har daraja bir sakrash qo\u02BBshadi."
+  - Elektr zanjiri
+  - "O\u02BBq tekkanda 6% ehtimol bilan zaryad yana 7 tagacha maxluqqa sakraydi.
+    Sakrash 7 m, zarar kamayadi. Tanaffus 3 s."
+  - "Teshib o\u02BBtuvchi o\u02BBq"
+  - "Har {0} ta o\u02BBqdan biri yana bir dushmanni teshib o\u02BBtadi."
+  - Mergan hisobi
+  - "O\u02BBq 8 m uchgach {0}% ko\u02BBproq zarar yetkazadi."
+  - Olovli sapchish
+  - Evolyutsiya. Sapchishdan omon qolgan maxluqlar 3 s yonadi.
+  - Momaqaldiroq
+  - Evolyutsiya. Elektr zanjiri yana 10 tagacha maxluqqa yetadi va omon qolganlarini
+    3 s elektrlaydi.
+  - Zirh teshuvchi chiziq
+  - "Evolyutsiya. O\u02BBq birinchi zarbadan oldin 8 m uchsa, yana ikki dushmanni
+    teshib o\u02BBtadi."
+  - "Chalg\u02BBituvchi granata"
+  - Oddiy granata 3 m ichidagi omon qolgan maxluqlarni portlash markaziga tortadi.
+  - Parcha kamari
+  - "Oddiy granata kamida 4 xil maxluqqa tegsa qaytariladi. Har to\u02BBlqinda bir
+    marta."
+  - "Olovdagi o\u02BBq-dori"
+  - "Oddiy granata hech bir qurolga mos kelmaydigan bitta o\u02BBq-dori qutisini
+    portlatadi. Boshqa qutilar portlamaydi."
+  - Tortma tuzoq
+  - "Yo\u02BBl ochiq bo\u02BBlsa, {0} m ichidagi ketma-ket ikki oddiy portlash tuzoq
+    tortadi. Birinchi kesib o\u02BBtgan maxluq 40 zarar olib, uni uzadi."
+  - "Ta\u02BCminot yo\u02BBli"
+  - "Zaxirani sarflamasdan qayta o\u02BBqlash uchun 10 s ichida 3 joydan o\u02BBq-dori
+    yig\u02BB. Bitta zaryad saqlanadi."
+  - "Yorib o\u02BBtish"
+  - "Evolyutsiya. Parcha kamari granatani qaytarsa, 8 s ichidagi keyingi yaqin hujum
+    75% ko\u02BBproq zarar yetkazib, dushmanni itaradi."
+  - "Maxluqni tuzoqdan o\u02BBtkaz. To\u02BBlqin tugasa yoki yangisi o\u02BBrnatilsa,
+    u yo\u02BBqoladi."
+  - "Bepul qayta o\u02BBqlash tayyor. Zaxira bo\u02BBsh bo\u02BBlsa ham ishlaydi."
+  - Soxta nishon
+  - "Bo\u2018sh magazinni to\u2018ldirsang, chalg\u2018itgich yaqin oddiy maxluqlarni
+    {0} s chalg\u2018itadi. Tanaffus 15 s."
+  - Qotgan kadr
+  - "Ofitser otishga tayyorlanayotganda unga tegsa, o\u2018q uzish 0,8 s kechikadi.
+    Har hujumda bir marta."
+  - "Ko\u2018r nuqta"
+  - "Dushman yaqin zarbani boshlagan yo\u2018nalishda tugatadi. Zarba tegmasa, tiklanish
+    1 s uzoqroq davom etadi."
+  - Buzilgan buyruq
+  - "Ofitser o\u2018qdan o\u2018lsa, 3 tagacha eng yaqin oddiy maxluq nishonini yo\u2018qotib,
+    2 s tarqaladi."
+  - Epidemiya
+  - "Zaharlangan maxluq o\u2018lsa, zahar 2 m ichidagi {0} tagacha maxluqqa o\u2018tadi.
+    Zahar bir marta tarqaladi."
+  - Nishonni almashtirish
+  - "Qotgan kadr o\u2018q uzishni kechiktirganda ofitser Soxta nishonni ko\u2018rsa,
+    unga o\u2018q uzadi."
+  - "Chalg\u2018itgich yaqin maxluqlarni ovora qilayotganda undan uzoqlash."
+  - Tutib qolish
+  - "O\u2018q maxluq snaryadini yo\u2018q qiladi va sarflanadi. Tanaffus 6 / 4 /
+    2 s."
+  - "Devor teshuvchi o\u2018q"
+  - "Har 8- / 6- / 4-otish bitta yupqa devordan o\u2018tib, zararning 50% ini saqlaydi."
+  - "Qaytuvchi o\u2018q"
+  - "Hech narsaga tegmay maksimal masofaga uchgan o\u2018q ortga qaytadi va birinchi
+    tegishda 50% zarar yetkazadi. Devor uni to\u2018xtatadi."
+  - "Qaytma devor teshuvchi o\u2018q"
+  - "Devorni teshib o\u2018tgan o\u2018q tekkandan keyin ham qaytadi. U o\u2018sha
+    devordan takror o\u2018tib, bir nishonga ikki marta tegishi mumkin."
+  - "Devor teshuvchi o\u2018q otish chizig\u2018ida bir katak qalinlikdagi devordan
+    o\u2018tadi. Yopiq eshik va qalinroq devor o\u2018qni to\u2018xtatadi."
   _missing: []

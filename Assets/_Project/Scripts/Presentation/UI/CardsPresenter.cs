@@ -29,6 +29,7 @@ namespace Purge.Presentation.UI
         private readonly GameFlow _flow;
         private readonly LocalizationService _texts;
         private readonly AdsService _ads;
+        private readonly AnalyticsService _analytics;
         private readonly Gameplay.Level.LevelClock _clock;
         private readonly CancellationTokenSource _lifetime = new CancellationTokenSource();
         private bool _bound;
@@ -36,7 +37,7 @@ namespace Purge.Presentation.UI
         private bool _adShowing;
 
         public CardsPresenter(UIRoot ui, CardSystem cards, RunExperience experience, GameFlow flow, LocalizationService texts,
-            AdsService ads = null, Gameplay.Level.LevelClock clock = null)
+            AdsService ads = null, Gameplay.Level.LevelClock clock = null, AnalyticsService analytics = null)
         {
             _clock = clock;
             _ui = ui;
@@ -45,6 +46,7 @@ namespace Purge.Presentation.UI
             _flow = flow;
             _texts = texts;
             _ads = ads;
+            _analytics = analytics;
         }
 
         public LevelLoadStage Stage => LevelLoadStage.InitializeUI;
@@ -125,7 +127,15 @@ namespace Purge.Presentation.UI
                 Screen.Refresh();
                 return;
             }
+            var chosen = (uint)index < (uint)_cards.Offer.Count ? _cards.Offer[index] : null;
             _cards.Choose(index);
+            if (chosen != null && _analytics != null && !_flow.IsTestRun)
+            {
+                var fields = _analytics.Begin();
+                fields["card"] = chosen.Id;
+                fields["level"] = _cards.LevelOf(chosen);
+                _analytics.Send("card_chosen");
+            }
             _ui.RequestSound(UiSoundKind.CardChosen);
             if (_cards.OpenNext())
             {
@@ -203,11 +213,11 @@ namespace Purge.Presentation.UI
                 var card = offer[i];
                 var level = _cards.LevelOf(card);
                 var name = NameOf(card);
-                var evolution = _cards.EvolutionNumber(card);
-                if (evolution > 0) name = $"{_texts.Get(TextKeys.CardsEvolutionMark)}{evolution} {name}";
+                var evolutions = string.Join("/", _cards.EvolutionNumbers(card));
+                if (evolutions.Length > 0) name = $"{_texts.Get(TextKeys.CardsEvolutionMark)}{evolutions} {name}";
                 screen.SetCard(i, true, card.Rarity,
                     _texts.Get(TextKeys.CardRarityPrefix + card.Rarity.ToString().ToLowerInvariant()), card.Icon,
-                    name, TextOf(card),
+                    name, TextOf(_texts, card, perkLevel: level + 1),
                     level <= 0 ? _texts.Get(TextKeys.CardsNew) : _texts.Format(TextKeys.CardsLevel, level + 1, card.MaxLevel));
             }
 
@@ -224,17 +234,20 @@ namespace Purge.Presentation.UI
             return texts.Has(key) ? texts.Get(key) : card.Id;
         }
 
-        private string TextOf(CardDefinition card) => TextOf(_texts, card);
-
-        internal static string TextOf(LocalizationService texts, CardDefinition card, int level = 1)
+        internal static string TextOf(LocalizationService texts, CardDefinition card, int level = 1, int? perkLevel = null)
         {
             var key = TextKeys.CardPrefix + card.Id + TextKeys.CardTextSuffix;
             if (!texts.Has(key)) return string.Empty;
             var modules = card.Modules;
             var values = new object[modules.Count];
             for (var i = 0; i < values.Length; i++)
-                values[i] = modules[i] == null ? 0f :
-                    (float)Math.Round(modules[i].ShownValue * (modules[i] is ThrowablesCard ? 1 : level), 1);
+                values[i] = modules[i] switch
+                {
+                    null => 0f,
+                    CardPerk perk => perk.ValueAtLevel(perkLevel ?? level),
+                    ThrowablesCard throws => throws.ShownValue,
+                    _ => (float)Math.Round(modules[i].ShownValue * level, 1),
+                };
             return texts.Format(key, values);
         }
 

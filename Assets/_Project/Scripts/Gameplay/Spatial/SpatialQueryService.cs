@@ -114,7 +114,8 @@ namespace Purge.Gameplay.Spatial
         /// First bullet blocker (cell flag <see cref="CellFlags.BlocksBullets"/>, closed door) or object of the floor the
         /// segment hits (bullets: previous → current position).
         /// </summary>
-        SegmentHit QuerySegment(Vector2 from, Vector2 to, int floor = 0);
+        SegmentHit QuerySegment(Vector2 from, Vector2 to, int floor = 0, GridPosition? ignoredWall = null);
+        bool TryGetThinWallDepth(GridPosition cell, Vector2 entry, Vector2 direction, out float depth);
         SegmentHit QueryBlocker(Vector2 from, Vector2 to, int floor = 0);
 
         SegmentHit QueryDirection(Vector2 origin, Vector2 direction, float distance, int floor = 0);
@@ -195,9 +196,9 @@ namespace Purge.Gameplay.Spatial
             }
         }
 
-        public SegmentHit QuerySegment(Vector2 from, Vector2 to, int floor = 0)
+        public SegmentHit QuerySegment(Vector2 from, Vector2 to, int floor = 0, GridPosition? ignoredWall = null)
         {
-            var blocker = QueryBlocker(from, to, floor);
+            var blocker = QueryBlocker(from, to, floor, ignoredWall);
             var delta = to - from;
             ISpatialObject nearest = null;
             var nearestT = blocker.Kind == SegmentHitKind.Blocker ? blocker.T : float.PositiveInfinity;
@@ -216,9 +217,12 @@ namespace Purge.Gameplay.Spatial
                 PlayerMovement.CellOf(nearest.Position, floor), nearest);
         }
 
-        public SegmentHit QueryBlocker(Vector2 from, Vector2 to, int floor = 0)
+        public SegmentHit QueryBlocker(Vector2 from, Vector2 to, int floor = 0) =>
+            QueryBlocker(from, to, floor, null);
+
+        private SegmentHit QueryBlocker(Vector2 from, Vector2 to, int floor, GridPosition? ignoredWall)
         {
-            var opacity = LevelOpacity.ForBullets(_grid, _doors);
+            var opacity = new LevelOpacity(_grid, _doors, CellFlags.BlocksBullets, ignoredWall);
             var blocked = GridRaycast.Cast(from, to, opacity, out var wallT, out var wallCell, floor);
             var delta = to - from;
 
@@ -242,6 +246,25 @@ namespace Purge.Gameplay.Spatial
             if (blocked)
                 return new SegmentHit(SegmentHitKind.Blocker, wallT, from + delta * wallT, wallCell, null);
             return new SegmentHit(SegmentHitKind.None, 1f, to, PlayerMovement.CellOf(to, floor), null);
+        }
+
+        public bool TryGetThinWallDepth(GridPosition cell, Vector2 entry, Vector2 direction, out float depth)
+        {
+            depth = 0f;
+            const float edgeProbe = 0.001f;
+            if (!_grid.IsInside(cell) || _grid.GetCell(cell) != CellType.Wall ||
+                PlayerMovement.CellOf(entry + direction * edgeProbe, cell.Floor) != cell ||
+                PlayerMovement.CellOf(entry - direction * edgeProbe, cell.Floor) == cell)
+                return false;
+
+            var x = direction.x == 0f ? float.PositiveInfinity :
+                (cell.X + Mathf.Sign(direction.x) * 0.5f - entry.x) / direction.x;
+            var y = direction.y == 0f ? float.PositiveInfinity :
+                (cell.Y + Mathf.Sign(direction.y) * 0.5f - entry.y) / direction.y;
+            depth = Mathf.Min(x, y) + edgeProbe;
+            var exit = entry + direction * depth;
+            var blocker = QueryBlocker(entry - direction * edgeProbe, exit, cell.Floor, cell);
+            return blocker.Kind != SegmentHitKind.Blocker;
         }
 
         public SegmentHit QueryDirection(Vector2 origin, Vector2 direction, float distance, int floor = 0) =>

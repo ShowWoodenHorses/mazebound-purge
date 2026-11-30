@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Purge.Core.Cards;
 using Purge.Core.Definitions;
 using Purge.Core.Effects;
+using Purge.Core.Grid;
 using UnityEngine;
 
 namespace Purge.Gameplay.Run
@@ -20,6 +21,35 @@ namespace Purge.Gameplay.Run
         public Vector2 PendingVolleyPosition;
         public int PendingVolleyFloor;
         public float PendingVolleyTime;
+        public int PaybackKills;
+        public float CircularDefenseCooldown, DefensivePulseCooldown;
+        public int ReservedMedkit;
+        public int FieldSurgeonBarrier;
+        public int ThroughShotCount;
+        public float ElectricChainCooldown;
+        public SupplyRouteState SupplyRoute;
+        public int ShrapnelBeltRefundedWave;
+        public float BreakthroughTime;
+        public TripwireState Tripwire;
+        public float FalseTargetCooldown;
+        public float InterceptCooldown;
+        public int WallPiercingShotCount;
+    }
+
+    [Serializable]
+    public struct SupplyRouteState
+    {
+        public GridPosition FirstCell, SecondCell;
+        public float FirstTime, SecondTime;
+        public bool Charged;
+    }
+
+    [Serializable]
+    public struct TripwireState
+    {
+        public bool HasPreviousBlast, Armed;
+        public Vector2 PreviousBlast, Start, End;
+        public int PreviousFloor, Floor;
     }
 
     /// <summary>
@@ -45,9 +75,84 @@ namespace Purge.Gameplay.Run
         private static readonly int StatCount = Enum.GetValues(typeof(RunStat)).Length;
 
         private readonly float[] _values = new float[StatCount];
-        private readonly HashSet<RunPerk> _perks = new HashSet<RunPerk>();
-        public bool Has(RunPerk perk) => _perks.Contains(perk);
-        internal void Unlock(RunPerk perk) => _perks.Add(perk);
+        private readonly Dictionary<RunPerk, float> _perks = new Dictionary<RunPerk, float>();
+        public bool Has(RunPerk perk) => _perks.ContainsKey(perk);
+        internal float PerkValue(RunPerk perk) => _perks.TryGetValue(perk, out var value) ? value : 0f;
+        internal void Unlock(RunPerk perk, float value) => _perks[perk] = value;
+        internal int PaybackKills { get; set; }
+        internal float CircularDefenseCooldown { get; set; }
+        internal float DefensivePulseCooldown { get; set; }
+        internal float ElectricChainCooldown { get; set; }
+        internal int ShrapnelBeltRefundedWave { get; set; }
+        internal float BreakthroughTime { get; set; }
+        internal TripwireState Tripwire { get; set; }
+        internal float FalseTargetCooldown { get; set; }
+        internal float InterceptCooldown { get; set; }
+        private SupplyRouteState _supplyRoute;
+        public bool HasSupplyReload => _supplyRoute.Charged;
+
+        internal void RecordAmmoPickup(GridPosition cell)
+        {
+            if (!Has(RunPerk.SupplyRoute) || _supplyRoute.Charged) return;
+            const float window = 10f;
+            if (_supplyRoute.FirstTime > 0f && _supplyRoute.FirstCell.Equals(cell))
+                _supplyRoute.FirstTime = window;
+            else if (_supplyRoute.SecondTime > 0f && _supplyRoute.SecondCell.Equals(cell))
+                _supplyRoute.SecondTime = window;
+            else if (_supplyRoute.FirstTime <= 0f)
+            {
+                _supplyRoute.FirstCell = cell;
+                _supplyRoute.FirstTime = window;
+            }
+            else if (_supplyRoute.SecondTime <= 0f)
+            {
+                _supplyRoute.SecondCell = cell;
+                _supplyRoute.SecondTime = window;
+            }
+            else
+                _supplyRoute = new SupplyRouteState { Charged = true };
+        }
+
+        internal bool ConsumeSupplyReload()
+        {
+            if (!_supplyRoute.Charged) return false;
+            _supplyRoute = default;
+            return true;
+        }
+
+        internal void TickSupplyRoute(float deltaTime)
+        {
+            _supplyRoute.FirstTime = Mathf.Max(0f, _supplyRoute.FirstTime - deltaTime);
+            _supplyRoute.SecondTime = Mathf.Max(0f, _supplyRoute.SecondTime - deltaTime);
+        }
+        private int _throughShotCount;
+
+        private int _wallPiercingShotCount;
+
+        public bool AdvanceThroughShot() => AdvanceShotCounter(RunPerk.ThroughShot, ref _throughShotCount);
+
+        internal bool AdvanceWallPiercingShot() =>
+            AdvanceShotCounter(RunPerk.WallPiercingShot, ref _wallPiercingShotCount);
+
+        private bool AdvanceShotCounter(RunPerk perk, ref int count)
+        {
+            var interval = Mathf.RoundToInt(PerkValue(perk));
+            if (interval <= 0 || ++count < interval) return false;
+            count = 0;
+            return true;
+        }
+
+        private int _reservedMedkit;
+        public int ReservedMedkit => _reservedMedkit;
+        public event Action<int> ReservedMedkitChanged;
+        internal bool CanReserveMedkit => _reservedMedkit == 0 && Has(RunPerk.ReserveMedkit);
+
+        internal void SetReservedMedkit(int value)
+        {
+            if (_reservedMedkit == value) return;
+            _reservedMedkit = value;
+            ReservedMedkitChanged?.Invoke(value);
+        }
         internal float CalmTime { get; set; }
         internal float EscapeTime { get; set; }
         internal float EscapeCooldown { get; set; }
@@ -90,7 +195,13 @@ namespace Purge.Gameplay.Run
             PiercingWeaponFirst = PiercingWeaponFirst, PiercingWeaponSecond = PiercingWeaponSecond,
             PiercingRoundsFirst = PiercingRoundsFirst, PiercingRoundsSecond = PiercingRoundsSecond,
             PendingVolleyItem = PendingVolleyItem, PendingVolleyPosition = PendingVolleyPosition,
-            PendingVolleyFloor = PendingVolleyFloor, PendingVolleyTime = PendingVolleyTime
+            PendingVolleyFloor = PendingVolleyFloor, PendingVolleyTime = PendingVolleyTime,
+            PaybackKills = PaybackKills, CircularDefenseCooldown = CircularDefenseCooldown,
+            DefensivePulseCooldown = DefensivePulseCooldown, ReservedMedkit = ReservedMedkit,
+            ThroughShotCount = _throughShotCount, ElectricChainCooldown = ElectricChainCooldown,
+            SupplyRoute = _supplyRoute, ShrapnelBeltRefundedWave = ShrapnelBeltRefundedWave,
+            BreakthroughTime = BreakthroughTime, Tripwire = Tripwire, FalseTargetCooldown = FalseTargetCooldown,
+            InterceptCooldown = InterceptCooldown, WallPiercingShotCount = _wallPiercingShotCount
         };
 
         internal void RestorePerks(RunPerkState state)
@@ -112,6 +223,19 @@ namespace Purge.Gameplay.Run
             PendingVolleyPosition = state.PendingVolleyPosition;
             PendingVolleyFloor = state.PendingVolleyFloor;
             PendingVolleyTime = state.PendingVolleyTime;
+            PaybackKills = state.PaybackKills;
+            CircularDefenseCooldown = state.CircularDefenseCooldown;
+            DefensivePulseCooldown = state.DefensivePulseCooldown;
+            _throughShotCount = state.ThroughShotCount;
+            ElectricChainCooldown = state.ElectricChainCooldown;
+            _supplyRoute = state.SupplyRoute;
+            ShrapnelBeltRefundedWave = state.ShrapnelBeltRefundedWave;
+            BreakthroughTime = state.BreakthroughTime;
+            Tripwire = state.Tripwire;
+            FalseTargetCooldown = Mathf.Max(0f, state.FalseTargetCooldown);
+            InterceptCooldown = Mathf.Max(0f, state.InterceptCooldown);
+            _wallPiercingShotCount = Mathf.Max(0, state.WallPiercingShotCount);
+            SetReservedMedkit(state.ReservedMedkit);
         }
         private readonly List<(StatusDefinition Status, float Bonus)> _statusDamage = new List<(StatusDefinition, float)>();
 

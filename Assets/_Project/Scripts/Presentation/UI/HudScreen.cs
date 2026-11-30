@@ -40,6 +40,7 @@ namespace Purge.Presentation.UI
 
         [Header("Health")]
         [SerializeField] private TMP_Text _healthText;
+        [SerializeField] private Image _reservedMedkit;
         [SerializeField] private UiShape _healthFrame;
         [SerializeField] private UiShape _heartRing;
 
@@ -277,6 +278,11 @@ namespace Purge.Presentation.UI
         {
             _barrier = amount;
             RefreshHealthText();
+        }
+
+        public void SetReservedMedkit(int value)
+        {
+            if (_reservedMedkit != null) _reservedMedkit.enabled = value != 0;
         }
 
         private void RefreshHealthText()

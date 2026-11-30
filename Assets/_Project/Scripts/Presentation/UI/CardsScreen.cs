@@ -22,6 +22,7 @@ namespace Purge.Presentation.UI
         [SerializeField] private UiStyle _style;
         [SerializeField] private TMP_Text _subtitle;
         [SerializeField] private CardSlot[] _cards = Array.Empty<CardSlot>();
+        [SerializeField] private UiButton _cardGuideButton;
         [SerializeField] private UiButton _rerollButton;
 
         [SerializeField] private UiButton _banishButton;
@@ -33,6 +34,7 @@ namespace Purge.Presentation.UI
 
         public event Action RerollClicked;
         public event Action BanishClicked;
+        public event Action CardGuideClicked;
 
         public int SlotCount => _cards.Length;
 
@@ -50,6 +52,7 @@ namespace Purge.Presentation.UI
             }
 
             Bind(_banishButton, () => { if (CanClick) BanishClicked?.Invoke(); });
+            Bind(_cardGuideButton, () => { if (CanClick) CardGuideClicked?.Invoke(); });
             Bind(_rerollButton, () =>
             {
                 if (CanClick) RerollClicked?.Invoke();

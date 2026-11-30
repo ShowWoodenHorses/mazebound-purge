@@ -536,6 +536,20 @@ MonoBehaviour:
   - card.card_cluster.text
   - card.card_inferno
   - card.card_inferno.text
+  - card.card_ignite
+  - card.card_ignite.text
+  - card.card_cold_steel
+  - card.card_cold_steel.text
+  - card.card_payback
+  - card.card_payback.text
+  - card.card_circular_defense
+  - card.card_circular_defense.text
+  - card.card_defensive_pulse
+  - card.card_defensive_pulse.text
+  - card.card_reserve_medkit
+  - card.card_reserve_medkit.text
+  - card.card_field_surgeon
+  - card.card_field_surgeon.text
   - cards.evolution_mark
   - cards.guide
   - cards.guide.all
@@ -586,6 +600,56 @@ MonoBehaviour:
   - throwable.mini_turret
   - hint.decoy
   - hint.mini_turret
+  - card.card_ricochet_rounds
+  - card.card_ricochet_rounds.text
+  - card.card_electric_chain
+  - card.card_electric_chain.text
+  - card.card_through_shot
+  - card.card_through_shot.text
+  - card.card_sniper_calculation
+  - card.card_sniper_calculation.text
+  - card.card_fire_ricochet
+  - card.card_fire_ricochet.text
+  - card.card_thunder_roll
+  - card.card_thunder_roll.text
+  - card.card_armor_piercing_line
+  - card.card_armor_piercing_line.text
+  - card.card_decoy_grenade
+  - card.card_decoy_grenade.text
+  - card.card_shrapnel_belt
+  - card.card_shrapnel_belt.text
+  - card.card_ammo_in_the_fire
+  - card.card_ammo_in_the_fire.text
+  - card.card_tripwire
+  - card.card_tripwire.text
+  - card.card_supply_route
+  - card.card_supply_route.text
+  - card.card_breakthrough
+  - card.card_breakthrough.text
+  - hint.armed_tripwire
+  - hint.supply_reload
+  - card.card_false_target
+  - card.card_false_target.text
+  - card.card_freeze_frame
+  - card.card_freeze_frame.text
+  - card.card_blind_spot
+  - card.card_blind_spot.text
+  - card.card_broken_order
+  - card.card_broken_order.text
+  - card.card_epidemic
+  - card.card_epidemic.text
+  - card.card_target_swap
+  - card.card_target_swap.text
+  - hint.reload_decoy
+  - card.card_intercept
+  - card.card_intercept.text
+  - card.card_wall_piercing_shot
+  - card.card_wall_piercing_shot.text
+  - card.card_return_bullet
+  - card.card_return_bullet.text
+  - card.card_reverse_wall_shot
+  - card.card_reverse_wall_shot.text
+  - hint.wall_piercing_shot
   _texts:
   - "Espa\xF1ol"
   - Tareas diarias
@@ -1158,6 +1222,25 @@ MonoBehaviour:
   - Infierno
   - "Evoluci\xF3n: los monstruos ardiendo explotan al morir e infligen 60 de da\xF1o
     en 1,5 m."
+  - Incendiar
+  - Un impacto de bala tiene un {0}% de probabilidad de quemar al monstruo superviviente
+    durante 3 s.
+  - "Acero fr\xEDo"
+  - "Los impactos cr\xEDticos de bala ralentizan al superviviente durante {0} s."
+  - Ajuste de cuentas
+  - Por debajo del 30% de salud, cada quinta baja cura 35 PS. El contador se reinicia
+    al llegar al 30%.
+  - Defensa circular
+  - Las bajas cuerpo a cuerpo empujan a los enemigos a 2 m del objetivo. Recarga
+    de 5 s.
+  - Pulso defensivo
+  - Tras sobrevivir a una herida, empuja enemigos a 2,5 m. Recarga de 12 s.
+  - "Botiqu\xEDn de reserva"
+  - "Con la salud al m\xE1ximo, guarda un botiqu\xEDn. Se usa tras sobrevivir a un
+    golpe si faltan al menos 60 PS."
+  - Cirujano de campo
+  - "Evoluci\xF3n. La curaci\xF3n sobrante por bajas crea un escudo de hasta el 10%
+    de la salud m\xE1xima."
   - "\u25C6"
   - "Gu\xEDa de cartas"
   - Todas las cartas
@@ -1214,4 +1297,75 @@ MonoBehaviour:
   - Minitorreta
   - "Lanza un se\xF1uelo para distraer a los monstruos comunes cercanos."
   - "Lanza una minitorreta. Dispara al monstruo visible m\xE1s cercano."
+  - Balas de rebote
+  - "La bala central tiene un {0}% de probabilidad de rebotar entre monstruos visibles.
+    Cada nivel a\xF1ade un rebote posible."
+  - "Cadena el\xE9ctrica"
+  - "Un impacto tiene un 6% de probabilidad de saltar a 7 monstruos m\xE1s, hasta
+    7 m por salto. El da\xF1o disminuye. Recarga de 3 s."
+  - Disparo perforante
+  - "Uno de cada {0} disparos atraviesa a un enemigo m\xE1s."
+  - "C\xE1lculo de francotirador"
+  - "Las balas infligen un {0}% m\xE1s de da\xF1o tras recorrer al menos 8 m."
+  - "Rebote \xEDgneo"
+  - "Evoluci\xF3n. Los monstruos que sobreviven al rebote arden durante 3 s."
+  - Estruendo del trueno
+  - "Evoluci\xF3n. La Cadena el\xE9ctrica alcanza hasta 10 monstruos m\xE1s y electriza
+    a los supervivientes 3 s."
+  - "L\xEDnea perforante"
+  - "Evoluci\xF3n. Un Disparo perforante atraviesa a dos enemigos m\xE1s si viaja
+    al menos 8 m antes del primer impacto."
+  - "Granada se\xF1uelo"
+  - Una granada normal atrae a los monstruos supervivientes en un radio de 3 m hacia
+    el centro.
+  - "Cintur\xF3n de metralla"
+  - Recuperas una granada normal si alcanza a 4 monstruos distintos. Una vez por
+    oleada.
+  - "Munici\xF3n al fuego"
+  - "Una granada normal detona un paquete que no sirve para ninguna de tus armas.
+    La explosi\xF3n no detona otros paquetes."
+  - Cable trampa
+  - "Dos granadas normales seguidas a menos de {0} m crean un cable si no hay obst\xE1culos.
+    El primer monstruo que cruza recibe 40 de da\xF1o y lo rompe."
+  - Ruta de suministro
+  - "Recoge munici\xF3n en 3 puntos distintos en 10 s para recargar sin gastar reservas.
+    Guarda una carga."
+  - Ruptura
+  - "Evoluci\xF3n. Cuando el Cintur\xF3n de metralla devuelve una granada, el siguiente
+    ataque cuerpo a cuerpo en 8 s inflige un 75% m\xE1s de da\xF1o y repele."
+  - "Gu\xEDa a un monstruo sobre el cable. Desaparece al acabar la oleada o al colocar
+    otro."
+  - "La recarga gratis est\xE1 lista. Funciona incluso sin reservas."
+  - Objetivo falso
+  - "Recargar un cargador vac\xEDo coloca un se\xF1uelo que distrae a monstruos rasos
+    cercanos durante {0} s. Enfriamiento: 15 s."
+  - Fotograma congelado
+  - "Un impacto durante la preparaci\xF3n del disparo de un oficial lo retrasa 0,8
+    s, una vez por ataque."
+  - Punto ciego
+  - "Los enemigos completan el golpe cuerpo a cuerpo en la direcci\xF3n inicial.
+    Si fallan, tardan 1 s m\xE1s en recuperarse."
+  - Orden frustrada
+  - Si una bala mata a un oficial, hasta 3 monstruos rasos cercanos pierden su objetivo
+    y se dispersan durante 2 s.
+  - Epidemia
+  - "Al morir un monstruo envenenado, transmite el veneno a un m\xE1ximo de {0} monstruos
+    a 2 m. Solo se propaga una vez."
+  - Cambio de objetivo
+  - "Si un oficial ve el se\xF1uelo de Objetivo falso cuando Fotograma congelado
+    retrasa su disparo, dispara al se\xF1uelo."
+  - "Al\xE9jate del se\xF1uelo mientras distrae a los monstruos cercanos."
+  - "Intercepci\xF3n"
+  - La bala destruye un proyectil de monstruo y se consume. Recarga 6 / 4 / 2 s.
+  - Disparo perforante
+  - "Cada 8.\xBA / 6.\xBA / 4.\xBA disparo atraviesa una pared fina y conserva el
+    50% del da\xF1o."
+  - Bala de retorno
+  - "Si llega al alcance m\xE1ximo sin impactar, la bala regresa y causa el 50% de
+    da\xF1o al primer impacto. Las paredes la detienen."
+  - Disparo perforante de retorno
+  - "La bala que atraves\xF3 una pared regresa incluso tras impactar. Puede cruzar
+    la misma pared y golpear dos veces al mismo objetivo."
+  - "El Disparo perforante atraviesa una pared de una casilla de grosor en la l\xEDnea
+    de tiro. Las puertas cerradas y las paredes m\xE1s gruesas frenan la bala."
   _missing: []

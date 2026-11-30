@@ -170,6 +170,70 @@ namespace Purge.Editor.Dev
                 // Crosshairs with a star point.
                 ["card_crit"] = new Icon().Circle(12, 12, 7.5f).Segment(12, 2, 12, 6.5f).Segment(12, 17.5f, 12, 22)
                     .Segment(2, 12, 6.5f, 12).Segment(17.5f, 12, 22, 12).Dot(12, 12, 2f),
+                ["card_ignite"] = new Icon().Polyline(true, 5, 10, 14, 10, 20, 14, 14, 18, 5, 18)
+                    .Polyline(false, 8, 8, 5, 4, 3, 8).Polyline(false, 13, 7, 11, 3, 9, 7),
+                ["card_cold_steel"] = new Icon().Segment(12, 3, 12, 21).Segment(4, 7.5f, 20, 16.5f)
+                    .Segment(4, 16.5f, 20, 7.5f).Polyline(false, 8, 4.5f, 12, 8, 16, 4.5f)
+                    .Polyline(false, 8, 19.5f, 12, 16, 16, 19.5f),
+                ["card_payback"] = new Icon().Polyline(true, heart)
+                    .Polyline(false, 5, 12, 9, 12, 11, 8, 13, 16, 15, 12, 19, 12),
+                ["card_circular_defense"] = new Icon().Circle(12, 12, 9)
+                    .Polyline(false, 6, 13, 12, 7, 18, 13).Polyline(false, 8, 17, 12, 13, 16, 17),
+                ["card_defensive_pulse"] = new Icon().Polyline(true, 12, 3, 19, 6, 18, 15, 12, 21, 6, 15, 5, 6)
+                    .Polyline(false, 7, 12, 10, 12, 12, 8, 14, 16, 17, 12),
+                ["card_reserve_medkit"] = new Icon().Polyline(true, 4, 8, 20, 8, 20, 20, 4, 20)
+                    .Polyline(false, 8, 8, 8, 4, 16, 4, 16, 8).Segment(9, 14, 15, 14).Segment(12, 11, 12, 17),
+                ["card_field_surgeon"] = new Icon().Polyline(true, 12, 3, 19, 6, 18, 15, 12, 21, 6, 15, 5, 6)
+                    .Segment(8, 11, 16, 11).Segment(12, 7, 12, 15),
+                ["card_ricochet_rounds"] = new Icon().Polyline(false, 3, 19, 10, 6, 21, 15)
+                    .Polyline(false, 16, 15, 21, 15, 20, 10).Segment(6, 4, 14, 4),
+                ["card_electric_chain"] = new Icon().Polyline(false, 3, 16, 9, 7, 11, 14, 17, 5, 21, 10)
+                    .Dot(3, 16, 2).Dot(21, 10, 2),
+                ["card_through_shot"] = new Icon().Segment(2, 12, 22, 12).Polyline(false, 18, 8, 22, 12, 18, 16)
+                    .Segment(8, 5, 8, 19).Segment(14, 5, 14, 19),
+                ["card_sniper_calculation"] = new Icon().Circle(12, 12, 7).Segment(2, 12, 7, 12)
+                    .Segment(17, 12, 22, 12).Segment(12, 2, 12, 7).Segment(12, 17, 12, 22).Dot(12, 12, 1.5f),
+                ["card_fire_ricochet"] = new Icon().Polyline(false, 2, 20, 8, 12, 16, 19, 22, 12)
+                    .Polyline(true, 8, 10, 8, 7, 11, 4, 11, 7, 14, 3, 16, 8, 14, 11),
+                ["card_thunder_roll"] = new Icon().Polyline(true, 13, 2, 5, 13, 11, 13, 10, 22, 19, 10, 13, 10)
+                    .Segment(3, 6, 6, 3).Segment(18, 20, 21, 17),
+                ["card_armor_piercing_line"] = new Icon().Polyline(true, 12, 3, 19, 6, 18, 15, 12, 21, 6, 15, 5, 6)
+                    .Segment(2, 12, 22, 12).Polyline(false, 18, 8, 22, 12, 18, 16),
+                ["card_decoy_grenade"] = new Icon().Circle(12, 13, 4).Segment(12, 9, 12, 5)
+                    .Polyline(false, 3, 9, 6, 13, 3, 17).Polyline(false, 21, 9, 18, 13, 21, 17),
+                ["card_shrapnel_belt"] = new Icon().Polyline(true, 3, 8, 21, 8, 21, 16, 3, 16)
+                    .Dot(7, 12, 2).Dot(12, 12, 2).Dot(17, 12, 2),
+                ["card_ammo_in_the_fire"] = new Icon().Polyline(true, 4, 13, 20, 13, 20, 21, 4, 21)
+                    .Polyline(false, 7, 11, 6, 7, 10, 9, 12, 3, 15, 9, 18, 6, 17, 11).Segment(8, 17, 16, 17),
+                ["card_tripwire"] = new Icon().Segment(4, 7, 4, 20).Segment(20, 7, 20, 20)
+                    .Polyline(false, 4, 11, 9, 11, 12, 14, 15, 11, 20, 11),
+                ["card_supply_route"] = new Icon().Polyline(false, 4, 17, 12, 6, 20, 17)
+                    .Circle(4, 17, 2).Circle(12, 6, 2).Circle(20, 17, 2),
+                ["card_breakthrough"] = new Icon().Polyline(false, 3, 19, 10, 12, 3, 5)
+                    .Polyline(false, 13, 19, 21, 12, 13, 5).Segment(7, 12, 17, 12),
+                ["card_false_target"] = new Icon().Circle(12, 12, 6).Dot(12, 12, 2)
+                    .Segment(12, 2, 12, 5).Segment(12, 19, 12, 22).Segment(2, 12, 5, 12).Segment(19, 12, 22, 12),
+                ["card_freeze_frame"] = new Icon().Polyline(true, 4, 5, 20, 5, 20, 19, 4, 19)
+                    .Segment(10, 9, 10, 15).Segment(14, 9, 14, 15),
+                ["card_blind_spot"] = new Icon().Polyline(true, 3, 12, 8, 7, 16, 7, 21, 12, 16, 17, 8, 17)
+                    .Segment(5, 20, 19, 4),
+                ["card_broken_order"] = new Icon().Dot(12, 5, 2).Segment(12, 7, 12, 10)
+                    .Polyline(false, 8, 11, 11, 14, 9, 16).Segment(8, 17, 4, 21).Segment(16, 12, 21, 17),
+                ["card_epidemic"] = new Icon().Dot(12, 11, 2).Circle(5, 5, 2).Circle(19, 5, 2).Circle(12, 20, 2)
+                    .Segment(8, 8, 10, 9).Segment(14, 9, 16, 8).Segment(12, 14, 12, 17),
+                ["card_target_swap"] = new Icon().Circle(5, 17, 3).Circle(19, 7, 3)
+                    .Polyline(false, 5, 12, 5, 7, 13, 7).Polyline(false, 10, 4, 13, 7, 10, 10)
+                    .Polyline(false, 19, 12, 19, 17, 11, 17).Polyline(false, 14, 14, 11, 17, 14, 20),
+                ["card_intercept"] = new Icon().Segment(3, 20, 9, 14).Segment(21, 4, 15, 10)
+                    .Segment(9, 9, 15, 15).Segment(9, 15, 15, 9).Dot(12, 12, 1.5f),
+                ["card_wall_piercing_shot"] = new Icon().Segment(10, 3, 10, 8).Segment(10, 16, 10, 21)
+                    .Segment(14, 3, 14, 8).Segment(14, 16, 14, 21).Segment(3, 12, 21, 12)
+                    .Polyline(false, 17, 8, 21, 12, 17, 16),
+                ["card_return_bullet"] = new Icon().Polyline(false, 4, 7, 17, 7, 21, 11, 21, 15, 17, 19, 4, 19)
+                    .Polyline(false, 8, 15, 4, 19, 8, 23),
+                ["card_reverse_wall_shot"] = new Icon().Segment(11, 2, 11, 5).Segment(11, 10, 11, 14)
+                    .Segment(11, 19, 11, 22).Segment(3, 7, 21, 7).Segment(21, 17, 3, 17)
+                    .Polyline(false, 18, 4, 21, 7, 18, 10).Polyline(false, 6, 14, 3, 17, 6, 20),
             };
 
             var sprites = new Dictionary<string, Sprite>();

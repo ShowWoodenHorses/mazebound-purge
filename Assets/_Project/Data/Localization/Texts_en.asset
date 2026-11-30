@@ -536,6 +536,20 @@ MonoBehaviour:
   - card.card_cluster.text
   - card.card_inferno
   - card.card_inferno.text
+  - card.card_ignite
+  - card.card_ignite.text
+  - card.card_cold_steel
+  - card.card_cold_steel.text
+  - card.card_payback
+  - card.card_payback.text
+  - card.card_circular_defense
+  - card.card_circular_defense.text
+  - card.card_defensive_pulse
+  - card.card_defensive_pulse.text
+  - card.card_reserve_medkit
+  - card.card_reserve_medkit.text
+  - card.card_field_surgeon
+  - card.card_field_surgeon.text
   - cards.evolution_mark
   - cards.guide
   - cards.guide.all
@@ -586,6 +600,56 @@ MonoBehaviour:
   - throwable.mini_turret
   - hint.decoy
   - hint.mini_turret
+  - card.card_ricochet_rounds
+  - card.card_ricochet_rounds.text
+  - card.card_electric_chain
+  - card.card_electric_chain.text
+  - card.card_through_shot
+  - card.card_through_shot.text
+  - card.card_sniper_calculation
+  - card.card_sniper_calculation.text
+  - card.card_fire_ricochet
+  - card.card_fire_ricochet.text
+  - card.card_thunder_roll
+  - card.card_thunder_roll.text
+  - card.card_armor_piercing_line
+  - card.card_armor_piercing_line.text
+  - card.card_decoy_grenade
+  - card.card_decoy_grenade.text
+  - card.card_shrapnel_belt
+  - card.card_shrapnel_belt.text
+  - card.card_ammo_in_the_fire
+  - card.card_ammo_in_the_fire.text
+  - card.card_tripwire
+  - card.card_tripwire.text
+  - card.card_supply_route
+  - card.card_supply_route.text
+  - card.card_breakthrough
+  - card.card_breakthrough.text
+  - hint.armed_tripwire
+  - hint.supply_reload
+  - card.card_false_target
+  - card.card_false_target.text
+  - card.card_freeze_frame
+  - card.card_freeze_frame.text
+  - card.card_blind_spot
+  - card.card_blind_spot.text
+  - card.card_broken_order
+  - card.card_broken_order.text
+  - card.card_epidemic
+  - card.card_epidemic.text
+  - card.card_target_swap
+  - card.card_target_swap.text
+  - hint.reload_decoy
+  - card.card_intercept
+  - card.card_intercept.text
+  - card.card_wall_piercing_shot
+  - card.card_wall_piercing_shot.text
+  - card.card_return_bullet
+  - card.card_return_bullet.text
+  - card.card_reverse_wall_shot
+  - card.card_reverse_wall_shot.text
+  - hint.wall_piercing_shot
   _texts:
   - English
   - Daily tasks
@@ -1171,6 +1235,22 @@ MonoBehaviour:
     m radius each.'
   - Inferno
   - 'Evolution: burning monsters explode on death for 60 damage in a 1.5 m radius.'
+  - Ignite
+  - Bullet hits have a {0}% chance to ignite surviving monsters for 3 s.
+  - Cold Steel
+  - Critical bullet hits slow surviving targets for {0} s.
+  - Payback
+  - Below 30% HP, every fifth kill restores 35 HP. The count resets at 30% HP or
+    above.
+  - Circular Defense
+  - Melee kills push enemies within 2 m of the target. Cooldown 5 s.
+  - Defensive Pulse
+  - After surviving HP damage, push enemies within 2.5 m. Cooldown 12 s.
+  - Spare Medkit
+  - At full HP, store one medkit. It triggers after a survived hit when at least
+    60 HP are missing.
+  - Field Surgeon
+  - Evolution. Excess healing from kills builds a shield up to 10% of maximum HP.
   - "\u25C6"
   - Card Guide
   - All Cards
@@ -1226,4 +1306,73 @@ MonoBehaviour:
   - Mini-turret
   - Throw a decoy to distract nearby ordinary monsters.
   - Throw a mini-turret. It fires at the nearest monster in sight.
+  - Ricochet Rounds
+  - The center bullet has a {0}% chance to ricochet to visible monsters. Each rank
+    adds one possible bounce.
+  - Electric Chain
+  - Bullet hits have a 6% chance to arc to up to 7 more monsters within 7 m per jump.
+    Damage falls with each jump. Cooldown 3 s.
+  - Through Shot
+  - One in every {0} bullet attacks pierces one more enemy.
+  - Sniper Calculation
+  - Bullets deal +{0}% damage after traveling at least 8 m.
+  - Fire Ricochet
+  - Evolution. When a bullet ricochets, every surviving monster in its path burns
+    for 3 s.
+  - Thunder Roll
+  - Evolution. Electric Chain can reach 10 additional monsters and electrifies survivors
+    for 3 s.
+  - Armor-Piercing Line
+  - Evolution. A Through Shot bullet pierces two more enemies if it travels at least
+    8 m before its first hit.
+  - Decoy Grenade
+  - A standard grenade pulls surviving monsters within 3 m toward the center of the
+    blast.
+  - Shrapnel Belt
+  - Get a standard grenade back when it hits at least 4 different monsters. Once
+    per wave.
+  - Ammo in the Fire
+  - A standard grenade detonates one ammo pack that fits neither weapon. The small
+    blast cannot detonate other packs.
+  - Tripwire
+  - Two consecutive standard grenade blasts within {0} m make a tripwire when the
+    path is clear. The first monster across takes 40 damage and breaks it.
+  - Supply Route
+  - Pick up ammo packs from 3 different spots within 10 s to earn one reload without
+    spending reserve ammo. Stores one charge.
+  - Breakthrough
+  - Evolution. When Shrapnel Belt returns a grenade, your next melee attack within
+    8 s deals +75% damage and knocks enemies back.
+  - Lead a monster across the wire. It disappears at the end of the wave or when
+    you set another one.
+  - Your free reload is ready. It works even with an empty reserve.
+  - False Target
+  - 'Reloading an empty magazine places a decoy that distracts nearby rank-and-file
+    monsters for {0} s. Cooldown: 15 s.'
+  - Freeze Frame
+  - A hit during an officer's ranged windup delays the shot by 0.8 s, once per attack.
+  - Blind Spot
+  - Enemies commit to their melee swing direction. A miss adds 1 s to their recovery.
+  - Broken Order
+  - When a bullet kills an officer, up to 3 of the nearest rank-and-file monsters
+    lose their target and scatter for 2 s.
+  - Epidemic
+  - A poisoned monster that dies spreads poison to up to {0} monsters within 2 m.
+    Poison spreads only once.
+  - Target Swap
+  - If an officer sees the False Target decoy when Freeze Frame delays the shot,
+    the officer fires at the decoy.
+  - Move away from the decoy while it distracts nearby monsters.
+  - Intercept
+  - A bullet destroys a monster projectile and is spent. Cooldown 6 / 4 / 2 s.
+  - Wall-Piercing Shot
+  - Every 8th / 6th / 4th bullet attack can cross one thin wall and retain 50% damage.
+  - Returning Bullet
+  - A bullet that reaches full range without a hit retraces its path and deals 50%
+    damage on its first hit. Walls stop it.
+  - Reverse Wall Shot
+  - A bullet that crossed a wall returns even after a hit. It can cross the same
+    wall again and hit the same target twice.
+  - Wall-Piercing Shot crosses walls one cell thick along its path. Closed doors
+    and thicker walls stop the bullet.
   _missing: []

@@ -51,13 +51,16 @@ namespace Purge.Presentation.UI
         private Pickup _usePickup;
         private int _useLanguage;
         private string _pickupPrompt;
+        private readonly Purge.Gameplay.Run.RunStats _runStats;
 
         public HudPresenter(UIRoot ui, LevelData level, PlayerHealth health, PlayerInventory inventory,
             WeaponSystem weapons, PlayerInteraction interaction, PlayerSystem player,
             WeaponVisualCatalog visuals, LocalizationService texts,
             LevelProgress progress, PlatformService platform = null, PlayerThrowing throwing = null, ItemVisualCatalog items = null,
-            AmmoStock ammo = null, PlayerCombat combat = null, Purge.Gameplay.Run.CharacterRunEffects character = null)
+            AmmoStock ammo = null, PlayerCombat combat = null, Purge.Gameplay.Run.CharacterRunEffects character = null,
+            Purge.Gameplay.Run.RunStats runStats = null)
         {
+            _runStats = runStats;
             _ammo = ammo;
             _character = character;
             _combat = combat;
@@ -85,6 +88,7 @@ namespace Purge.Presentation.UI
                 _health.Changed += OnHealthChanged;
                 _health.Hurt += OnHurt;
                 _health.BarrierChanged += OnBarrierChanged;
+                if (_runStats != null) _runStats.ReservedMedkitChanged += _ui.Hud.SetReservedMedkit;
                 if (_character != null) _character.ThreatDetected += OnThreat;
                 _inventory.KeysChanged += RefreshKeys;
                 _interaction.Interacted += OnInteracted;
@@ -95,7 +99,8 @@ namespace Purge.Presentation.UI
             _ui.Hud.ShiftTopRightButtons(_platform?.Traits.TopRightButtonsShift ?? 0f);
             _lastHealth = _health.Current;
             _ui.Hud.SetHealth(_health.Current, _health.Max);
-            _ui.Hud.SetBarrier(_health.Barrier);
+            _ui.Hud.SetBarrier(_health.TotalBarrier);
+            _ui.Hud.SetReservedMedkit(_runStats?.ReservedMedkit ?? 0);
             RefreshCounters();
             RefreshKeys();
             LateTick(0f); // No leftovers of the previous level on the slots.
@@ -108,6 +113,8 @@ namespace Purge.Presentation.UI
             _health.Changed -= OnHealthChanged;
             _health.Hurt -= OnHurt;
             _health.BarrierChanged -= OnBarrierChanged;
+            if (_runStats != null) _runStats.ReservedMedkitChanged -= _ui.Hud.SetReservedMedkit;
+            _ui.Hud.SetReservedMedkit(0);
             if (_character != null) _character.ThreatDetected -= OnThreat;
             _inventory.KeysChanged -= RefreshKeys;
             _interaction.Interacted -= OnInteracted;

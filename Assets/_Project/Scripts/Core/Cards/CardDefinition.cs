@@ -63,7 +63,12 @@ namespace Purge.Core.Cards
     public enum RunPerk
     {
         QuietHunt, LastRound, ChainReaction, Cursed, CoolHead, Fugitive, Rage, Converter, Grinder, Vampire,
-        Executioner, Barrage, Cluster, Inferno
+        Executioner, Barrage, Cluster, Inferno,
+        Ignite, ColdSteel, Payback, CircularDefense, DefensivePulse, ReserveMedkit, FieldSurgeon,
+        RicochetRounds, ElectricChain, ThroughShot, SniperCalculation, FireRicochet, ThunderRoll, ArmorPiercingLine,
+        DecoyGrenade, ShrapnelBelt, AmmoInTheFire, Tripwire, SupplyRoute, Breakthrough,
+        FalseTarget, FreezeFrame, BlindSpot, BrokenOrder, Epidemic, TargetSwap,
+        Intercept, WallPiercingShot, ReturnBullet, ReverseWallShot
     }
 
     [Serializable, ModuleInfo("Run perk", Category = "Card")]
@@ -72,11 +77,16 @@ namespace Purge.Core.Cards
         [SerializeField] private RunPerk _perk;
         [SerializeField] private CardDefinition _first;
         [SerializeField] private CardDefinition _second;
+        [SerializeField] private float _firstLevelValue;
+        [SerializeField] private float _valuePerUpgrade;
 
         public RunPerk Perk { get => _perk; internal set => _perk = value; }
         public CardDefinition First { get => _first; internal set => _first = value; }
         public CardDefinition Second { get => _second; internal set => _second = value; }
-        public override float ShownValue => 0f;
+        public float FirstLevelValue { get => _firstLevelValue; internal set => _firstLevelValue = value; }
+        public float ValuePerUpgrade { get => _valuePerUpgrade; internal set => _valuePerUpgrade = value; }
+        public float ValueAtLevel(int level) => _firstLevelValue + (level - 1) * _valuePerUpgrade;
+        public override float ShownValue => _firstLevelValue;
 
         public override void Validate(List<string> problems)
         {

@@ -414,7 +414,7 @@ namespace Purge.Tests.PlayMode
         });
 
         [UnityTest]
-        public IEnumerator CardGuide_ShowsRecipesAndRunProgress_AndReturnsToPause() => Async(async () =>
+        public IEnumerator CardGuide_ShowsRunProgress_AndReturnsToCenteredCardOffer() => Async(async () =>
         {
             Button ButtonNamed(UIScreen screen, string name) =>
                 screen.GetComponentsInChildren<Button>(true).Single(button => button.name == name);
@@ -443,17 +443,45 @@ namespace Purge.Tests.PlayMode
             Assert.AreEqual(GameFlowState.Playing, _flow.State, _flow.ErrorMessage);
             var level = FindRoot<LevelLifetimeScope>(SceneManager.GetSceneByName(GameScene)).Container;
             var card = deck.Cards.Single(item => item.Id == "card_damage");
-            level.Resolve<Purge.Gameplay.Run.CardSystem>().Apply(card);
+            var cards = level.Resolve<Purge.Gameplay.Run.CardSystem>();
+            cards.Apply(card);
 
             _flow.PauseGameplay();
-            ButtonNamed(ui.Pause, "CardGuideButton").onClick.Invoke();
-            Assert.IsTrue(guide.IsVisible);
-            Assert.IsFalse(ui.Pause.IsVisible);
-            Assert.That(guide.GetComponentsInChildren<TMPro.TMP_Text>().Any(label => label.text.EndsWith("1/5")));
+            Assert.IsFalse(ui.Pause.GetComponentsInChildren<Button>(true).Any(button => button.name == "CardGuideButton"));
+            _flow.ResumeGameplay();
+            level.Resolve<Purge.Gameplay.Run.RunExperience>().AddPending(1);
+            await WaitFor(() => _flow.State == GameFlowState.Cards);
+            var originalOffer = cards.Offer.ToArray();
+            var guideButton = ButtonNamed(ui.Cards, "CardGuideButton");
+            await UniTask.Delay(TimeSpan.FromSeconds(0.5), ignoreTimeScale: true);
+            guideButton.onClick.Invoke();
+            Assert.IsTrue(guide.IsVisible, "The guide button should open the guide.");
+            Assert.IsFalse(ui.Cards.IsVisible);
+            ButtonNamed(guide, "AllCards").onClick.Invoke();
+            var damageTile = guide.GetComponentsInChildren<CardGuideTile>().Single(tile =>
+                tile.GetComponentsInChildren<TMPro.TMP_Text>().Any(label =>
+                    label.name == "Name" && label.text == texts.Get(TextKeys.CardPrefix + card.Id)));
+            Assert.That(damageTile.GetComponentsInChildren<TMPro.TMP_Text>().Single(label => label.name == "Progress").text,
+                Does.EndWith($"1/{card.MaxLevel}"));
             ButtonNamed(guide, "Back").onClick.Invoke();
             Assert.IsFalse(guide.IsVisible);
-            Assert.IsTrue(ui.Pause.IsVisible);
-            Assert.AreEqual(GameFlowState.Paused, _flow.State);
+            Assert.IsTrue(ui.Cards.IsVisible);
+            Assert.AreEqual(GameFlowState.Cards, _flow.State);
+            CollectionAssert.AreEqual(originalOffer, cards.Offer);
+
+            var row = (RectTransform)guideButton.transform.parent;
+            var reroll = ButtonNamed(ui.Cards, "RerollButton").gameObject;
+            var banish = ButtonNamed(ui.Cards, "BanishButton").gameObject;
+            foreach (var (showReroll, showBanish) in new[] { (false, false), (true, false), (false, true), (true, true) })
+            {
+                reroll.SetActive(showReroll);
+                banish.SetActive(showBanish);
+                LayoutRebuilder.ForceRebuildLayoutImmediate(row);
+                var visible = row.Cast<RectTransform>().Where(rect => rect.gameObject.activeSelf).ToArray();
+                var left = visible.Min(rect => rect.localPosition.x + rect.rect.xMin);
+                var right = visible.Max(rect => rect.localPosition.x + rect.rect.xMax);
+                Assert.That((left + right) * 0.5f, Is.EqualTo(row.rect.center.x).Within(0.01f));
+            }
         });
 
         [UnityTest]

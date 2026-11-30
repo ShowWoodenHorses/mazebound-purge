@@ -35,6 +35,7 @@ namespace Purge.Gameplay.Effects
         private readonly List<CombatTarget> _pulseTargets = new List<CombatTarget>();
         private float[] _pulseTime;
         private float[] _strength;
+        private bool[] _transferred;
         private float[] _left; // kind · capacity + agent
         private float[] _delay;
         private float[] _delayedDuration;
@@ -67,6 +68,7 @@ namespace Purge.Gameplay.Effects
             _delay = new float[_left.Length];
             _delayedDuration = new float[_left.Length];
             _strength = new float[_capacity * MaxKinds];
+            _transferred = new bool[_strength.Length];
             _pulseTime = new float[_left.Length];
             _pulseTargets.Capacity = _capacity;
             _generation = new int[_capacity];
@@ -102,19 +104,41 @@ namespace Purge.Gameplay.Effects
         /// </summary>
         public void Apply(in CombatTarget target, StatusDefinition status, float duration, float strength = 1f)
         {
-            if (!IsActive || status == null || duration <= 0f || target.Agent < 0 || !_targets.IsAlive(target)) return;
+            Apply(target, status, duration, strength, false);
+        }
+
+        internal bool TryGetTransfer(int agent, StatusDefinition status, out float duration, out float strength)
+        {
+            var kind = IndexOf(status);
+            duration = Left(agent, kind);
+            strength = 0f;
+            if (duration <= 0f) return false;
+            var index = kind * _capacity + agent;
+            if (_transferred[index]) return false;
+            strength = _strength[index];
+            return true;
+        }
+
+        internal bool Transfer(in CombatTarget target, StatusDefinition status, float duration, float strength) =>
+            Apply(target, status, duration, strength, true);
+
+        private bool Apply(in CombatTarget target, StatusDefinition status, float duration, float strength, bool transferred)
+        {
+            if (!IsActive || status == null || duration <= 0f || target.Agent < 0 || !_targets.IsAlive(target)) return false;
             // The monster's resistance (0 = immune).
             var definition = _horde.DefinitionOf(target.Agent);
             if (definition != null) duration *= definition.DurationFactor(status);
             // A champion's affix (the fiery does not burn).
             var affix = _horde.AffixOf(target.Agent);
             if (affix != null) duration *= affix.DurationFactor(status);
-            if (duration <= 0f) return;
+            if (duration <= 0f) return false;
             var kind = Register(status);
-            if (kind < 0) return;
+            if (kind < 0) return false;
             var agent = target.Agent;
             Own(agent);
             int index = kind * _capacity + agent;
+            if (transferred && _left[index] > 0f) return false;
+            _transferred[index] = transferred;
             if (_left[index] <= 0f)
             {
                 _strength[index] = strength;
@@ -125,6 +149,7 @@ namespace Purge.Gameplay.Effects
             ref var left = ref _left[index];
             if (left < duration) left = duration;
             Refresh(agent);
+            return true;
         }
 
         /// <summary>The state on every monster in the radius not behind something that stops bullets.</summary>

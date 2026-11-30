@@ -21,6 +21,10 @@ namespace Purge.Core.Level
         EvolutionIngredient = 13,
         Survival = 14,
         Ice = 15,
+        ArmedTripwire = 16,
+        SupplyReload = 17,
+        ReloadDecoy = 18,
+        WallPiercingShot = 19,
     }
 
     /// <summary>One optional hint, with a stable save ID, a localized message and a reusable condition.</summary>

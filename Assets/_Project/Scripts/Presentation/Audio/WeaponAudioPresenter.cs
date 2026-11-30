@@ -92,6 +92,7 @@ namespace Purge.Presentation.Audio
                 _bullets.Spawned += OnBulletSpawned;
                 _bullets.Ended += OnBulletEnded;
                 _bullets.Exploded += OnExploded;
+                _bullets.CardJumped += OnCardJumped;
                 _targets.WeaponDamaged += OnWeaponDamaged;
                 if (_horde != null) _horde.Killed += OnKilled;
             }
@@ -112,6 +113,7 @@ namespace Purge.Presentation.Audio
                 _bullets.Spawned -= OnBulletSpawned;
                 _bullets.Ended -= OnBulletEnded;
                 _bullets.Exploded -= OnExploded;
+                _bullets.CardJumped -= OnCardJumped;
                 _targets.WeaponDamaged -= OnWeaponDamaged;
                 if (_horde != null) _horde.Killed -= OnKilled;
             }
@@ -290,6 +292,9 @@ namespace Purge.Presentation.Audio
         }
 
         private void OnExploded(Vector2 at, int floor, float radius, IExplosionLook source) => PlayAt(Catalog.ExplosionOf(radius), at, 1f);
+
+        private void OnCardJumped(ReadOnlySpan<Vector2> points, int floor, bool electric) =>
+            PlayAt(electric ? Catalog.Part("hit_energy") : Catalog.ArmorHit, points[0], 1f);
 
         // ------------------------------------------------------------------ Projectile flight
 

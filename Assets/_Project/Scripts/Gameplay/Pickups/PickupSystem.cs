@@ -8,6 +8,7 @@ using Purge.Core.Content;
 using Purge.Core.Definitions;
 using Purge.Core.Grid;
 using Purge.Core.Level;
+using Purge.Gameplay.Combat;
 using Purge.Gameplay.Level;
 using Purge.Gameplay.Player;
 using Purge.Gameplay.Sound;
@@ -330,13 +331,14 @@ namespace Purge.Gameplay.Pickups
         {
             PickupKind.Ammo => true,
             PickupKind.Throwable => _throwables.Room(pickup.Throwable) > 0,
-            PickupKind.Medkit => !_health.IsFull,
+            PickupKind.Medkit => CanTakeMedkit,
             _ => false,
         };
 
         /// <summary>Picked up as in its cell; what cannot be taken now goes back where it lay.</summary>
         private void AddAmmo(Pickup pickup, bool byMagnet)
         {
+            _stats?.RecordAmmoPickup(pickup.Cell);
             var active = _weapons.Active?.Definition;
             if (_stats?.Has(RunPerk.Converter) == true && (!byMagnet || _stats.ConverterPrimed) &&
                 active != null && active.UsesAmmo && !active.Ammo.InfiniteReserve &&
@@ -353,6 +355,37 @@ namespace Purge.Gameplay.Pickups
 
         private static bool Fits(AmmoDefinition ammo, WeaponDefinition weapon) =>
             weapon != null && weapon.UsesAmmo && weapon.Ammo.Ammo != null && weapon.Ammo.Ammo.Id == ammo?.Id;
+
+        internal bool TryDetonateForeignAmmo(Vector2 origin, int floor, float radius, CombatTargets targets,
+            out Vector2 position)
+        {
+            Pickup closest = null;
+            var bestDistance = radius * radius;
+            var first = _weapons.Get(WeaponSlot.First)?.Definition;
+            var second = _weapons.Get(WeaponSlot.Second)?.Definition;
+            var extent = Mathf.CeilToInt(radius);
+            var cell = CellOf(origin, floor);
+            for (var y = cell.Y - extent; y <= cell.Y + extent; y++)
+            for (var x = cell.X - extent; x <= cell.X + extent; x++)
+            {
+                if (!_byCell.TryGetValue(new GridPosition(x, y, floor), out var pile)) continue;
+                foreach (var pickup in pile)
+                {
+                    if (pickup.Kind != PickupKind.Ammo || pickup.Attracted ||
+                        Fits(pickup.Ammo, first) || Fits(pickup.Ammo, second)) continue;
+                    var distance = (pickup.Position - origin).sqrMagnitude;
+                    if (distance > bestDistance || (closest != null && distance == bestDistance) ||
+                        !targets.IsClear(origin, pickup.Position, floor)) continue;
+                    closest = pickup;
+                    bestDistance = distance;
+                }
+            }
+
+            position = closest?.Position ?? default;
+            if (closest == null) return false;
+            Take(closest, taken: false);
+            return true;
+        }
 
         private void Arrive(Pickup pickup)
         {
@@ -372,7 +405,7 @@ namespace Purge.Gameplay.Pickups
                     }
 
                     break;
-                case PickupKind.Medkit when !_health.IsFull:
+                case PickupKind.Medkit when CanTakeMedkit:
                     Take(pickup, taken: true);
                     UseMedkit(pickup);
                     return;
@@ -657,7 +690,7 @@ namespace Purge.Gameplay.Pickups
                 }
             }
 
-            if (_health.IsFull || !_byCell.TryGetValue(cell, out list))
+            if (!CanTakeMedkit || !_byCell.TryGetValue(cell, out list))
                 return;
 
             foreach (var pickup in list)
@@ -669,8 +702,16 @@ namespace Purge.Gameplay.Pickups
                 }
         }
 
+        private bool CanTakeMedkit => !_health.IsDead && (!_health.IsFull || _stats?.CanReserveMedkit == true);
+
         private void UseMedkit(Pickup pickup)
         {
+            if (_health.IsFull)
+            {
+                var heal = pickup.MedkitItem?.Heal ?? 0;
+                _stats.SetReservedMedkit(heal > 0 ? heal : -1);
+                return;
+            }
             if (pickup.MedkitItem != null) _health.Heal(pickup.MedkitItem.Heal);
             else _health.HealToFull();
             GameLog.Info(LogChannel.Gameplay, $"Used medkit '{pickup.Id}'.");

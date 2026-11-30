@@ -136,6 +136,26 @@
       "id": "ice",
       "textKey": "hint.ice",
       "condition": 15
+    },
+    {
+      "id": "armed_tripwire",
+      "textKey": "hint.armed_tripwire",
+      "condition": 16
+    },
+    {
+      "id": "supply_reload",
+      "textKey": "hint.supply_reload",
+      "condition": 17
+    },
+    {
+      "id": "reload_decoy",
+      "textKey": "hint.reload_decoy",
+      "condition": 18
+    },
+    {
+      "id": "wall_piercing_shot",
+      "textKey": "hint.wall_piercing_shot",
+      "condition": 19
     }
   ]
 }

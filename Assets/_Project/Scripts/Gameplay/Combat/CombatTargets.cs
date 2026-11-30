@@ -82,6 +82,9 @@ namespace Purge.Gameplay.Combat
 
         /// <summary>An explosion caused by a weapon, such as a launcher or an explosive bullet.</summary>
         WeaponExplosion = 4,
+
+        /// <summary>A ballistic projectile, eligible for critical hits and bullet cards.</summary>
+        Bullet = 5,
     }
 
     /// <summary>Changes the player's damage before it is dealt (the run's cards, stage 6c).</summary>
@@ -136,6 +139,7 @@ namespace Purge.Gameplay.Combat
         /// <summary>(target, where, direction, weapon, killed) after every damage of a weapon's attack (sounds, feel).</summary>
         public event Action<CombatTarget, Vector2, Vector2, WeaponDefinition, bool> WeaponDamaged;
         public event Action<CombatTarget, WeaponDefinition, float, bool> WeaponDamageResolved;
+        public event Action<CombatTarget, bool> BulletHitSurvivor;
         public event Action<Vector2, int> BlastKilledMonster;
 
         private bool HordeActive => _horde != null && _horde.IsActive;
@@ -153,13 +157,19 @@ namespace Purge.Gameplay.Combat
         public float RadiusOf(in CombatTarget target) =>
             target.Agent >= 0 ? _horde.RadiusOf(target.Agent) : target.Object?.Radius ?? 0f;
 
+        internal void PushMonster(in CombatTarget target, Vector2 velocity)
+        {
+            if (target.Agent >= 0) _horde.Push(target.Agent, velocity);
+        }
+
         /// <summary>
         /// The first target or blocker on the segment (a bullet's flight this tick); <paramref name="ignore"/> is passed
         /// through (a piercing bullet inside the monster it has just hit).
         /// </summary>
-        public CombatHit Segment(Vector2 from, Vector2 to, int floor, in CombatTarget ignore = default)
+        public CombatHit Segment(Vector2 from, Vector2 to, int floor, in CombatTarget ignore = default,
+            GridPosition? ignoredWall = null)
         {
-            var spatial = _spatial.QuerySegment(from, to, floor);
+            var spatial = _spatial.QuerySegment(from, to, floor, ignoredWall);
             var bestT = 1f;
             var best = new CombatHit(CombatHitKind.None, 1f, to, CombatTarget.None);
             if (spatial.Kind == SegmentHitKind.Blocker)
@@ -281,6 +291,7 @@ namespace Purge.Gameplay.Combat
             if (!killed && weapon != null) WeaponHit?.Invoke(target, weapon);
             if (weapon != null) WeaponDamaged?.Invoke(target, at, direction, weapon, killed);
             if (weapon != null) WeaponDamageResolved?.Invoke(target, weapon, dealt, killed);
+            if (kind == PlayerDamage.Bullet && dealt > 0f && !killed) BulletHitSurvivor?.Invoke(target, critical);
             return killed;
         }
 

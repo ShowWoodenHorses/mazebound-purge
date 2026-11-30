@@ -343,7 +343,7 @@ namespace Purge.Editor.Dev
                 else if (screen is PauseScreen && name == "ResumeButton") kind = UiSoundKind.None;
                 else if (screen is MapScreen && name == "CloseButton") kind = UiSoundKind.None;
                 else if (screen is TutorialScreen && name == "ContinueButton") kind = UiSoundKind.None; // resume sound
-                else if (screen is CardsScreen && name != "RerollButton") kind = UiSoundKind.None; // a card: its choice sound
+                else if (screen is CardsScreen && name != "RerollButton" && name != "CardGuideButton") kind = UiSoundKind.None;
                 else if (name == "BackButton" || name == "NoButton") kind = UiSoundKind.Back;
 
                 var sound = selectable.gameObject.AddComponent<UiSound>();
@@ -830,6 +830,9 @@ namespace Purge.Editor.Dev
             var heartFill = Icon(heartRing.transform, "HeartFill", icons.HeartFill, Center, Vector2.zero, 42f);
             heartFill.color = _style.Health;
             Icon(heartRing.transform, "Heart", icons.Heart, Center, Vector2.zero, 42f);
+            var reservedMedkit = Icon(heartRing.transform, "ReservedMedkit", icons.Medkit, Center, new Vector2(0, -65), 34f);
+            reservedMedkit.color = _style.Accent;
+            reservedMedkit.enabled = false;
 
             var levelName = Text(root, "LevelName", "LEVEL", 30f, true, TopLeft, TopLeft, new Vector2(146f, -36f),
                 new Vector2(330f, 38f), TextAlignmentOptions.BottomLeft, spacing: 10f);
@@ -993,6 +996,7 @@ namespace Purge.Editor.Dev
             coinTemplate.gameObject.SetActive(false);
             SetReference(screen, "_timer", timer);
             SetReference(screen, "_healthText", health);
+            SetReference(screen, "_reservedMedkit", reservedMedkit);
             SetReference(screen, "_healthFrame", frame);
             SetReference(screen, "_heartRing", heartRing);
             SetReference(screen, "_healthFill", fill);
@@ -1818,7 +1822,6 @@ namespace Purge.Editor.Dev
             var resume = TextButton(panel, "ResumeButton", Loc(TextKeys.PauseResume), true, icons.Resume, 86f);
             var retry = TextButton(panel, "RetryButton", Loc(TextKeys.PauseRestart), false, icons.Retry, 86f);
             var settings = TextButton(panel, "SettingsButton", Loc(TextKeys.Settings), false, icons.Settings, 86f);
-            var cardGuide = TextButton(panel, "CardGuideButton", Loc(TextKeys.CardGuide), false, null, 86f, 29f);
             var exit = TextButton(panel, "ExitButton", Loc(TextKeys.PauseExit), false, icons.Exit, 86f);
 
             var debugGroup = ButtonRow(panel, "DebugGroup", 14f, 56f);
@@ -1828,7 +1831,6 @@ namespace Purge.Editor.Dev
             SetReference(screen, "_resumeButton", resume);
             SetReference(screen, "_retryButton", retry);
             SetReference(screen, "_settingsButton", settings);
-            SetReference(screen, "_cardGuide", cardGuide);
             SetReference(screen, "_exitButton", exit);
             SetReference(screen, "_debugGroup", debugGroup.gameObject);
             SetReference(screen, "_debugCompleteButton", complete);
@@ -2124,17 +2126,27 @@ namespace Purge.Editor.Dev
                 slots.Add((button, frame, rarity, icon, name, text, level));
             }
 
-            var reroll = TextButton(root, "RerollButton", Loc(TextKeys.CardsReroll), false, icons.Ad, 76f, 26f);
-            var rerollRect = (RectTransform)reroll.transform;
-            rerollRect.anchorMin = rerollRect.anchorMax = rerollRect.pivot = new Vector2(0.5f, 0.5f);
-            rerollRect.anchoredPosition = new Vector2(0f, -400f);
-            rerollRect.sizeDelta = new Vector2(460f, 76f);
+            const float actionWidth = 460f;
+            const float actionHeight = 76f;
+            const float actionSpacing = 40f;
+            var actions = Rect(root, "Actions", Center, new Vector2(0f, -400f),
+                new Vector2(3 * actionWidth + 2 * actionSpacing, actionHeight));
+            var actionsLayout = actions.gameObject.AddComponent<HorizontalLayoutGroup>();
+            actionsLayout.childAlignment = TextAnchor.MiddleCenter;
+            actionsLayout.spacing = actionSpacing;
+            actionsLayout.childControlWidth = actionsLayout.childControlHeight = true;
+            actionsLayout.childForceExpandWidth = actionsLayout.childForceExpandHeight = false;
+            var cardGuide = TextButton(actions, "CardGuideButton", Loc(TextKeys.CardGuide), false, null, actionHeight, 26f);
+            var reroll = TextButton(actions, "RerollButton", Loc(TextKeys.CardsReroll), false, icons.Ad, actionHeight, 26f);
+            var banish = TextButton(actions, "BanishButton", Loc(TextKeys.CharacterBanish), false, null, actionHeight, 26f);
+            cardGuide.GetComponent<LayoutElement>().preferredWidth = actionWidth;
+            reroll.GetComponent<LayoutElement>().preferredWidth = actionWidth;
+            banish.GetComponent<LayoutElement>().preferredWidth = actionWidth;
 
             SetReference(screen, "_style", _style);
             SetReference(screen, "_subtitle", subtitle);
+            SetReference(screen, "_cardGuideButton", cardGuide);
             SetReference(screen, "_rerollButton", reroll);
-            var banish = TextButton(root, "BanishButton", Loc(TextKeys.CharacterBanish), false, null, 76f, 26f);
-            Place(banish, Center, new Vector2(500, -400), new Vector2(460, 76));
             SetReference(screen, "_banishButton", banish);
             SetReference(screen, "_banishLabel", banish.GetComponentInChildren<TMP_Text>(true));
             var serialized = new SerializedObject(screen);

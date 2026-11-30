@@ -536,6 +536,20 @@ MonoBehaviour:
   - card.card_cluster.text
   - card.card_inferno
   - card.card_inferno.text
+  - card.card_ignite
+  - card.card_ignite.text
+  - card.card_cold_steel
+  - card.card_cold_steel.text
+  - card.card_payback
+  - card.card_payback.text
+  - card.card_circular_defense
+  - card.card_circular_defense.text
+  - card.card_defensive_pulse
+  - card.card_defensive_pulse.text
+  - card.card_reserve_medkit
+  - card.card_reserve_medkit.text
+  - card.card_field_surgeon
+  - card.card_field_surgeon.text
   - cards.evolution_mark
   - cards.guide
   - cards.guide.all
@@ -586,6 +600,56 @@ MonoBehaviour:
   - throwable.mini_turret
   - hint.decoy
   - hint.mini_turret
+  - card.card_ricochet_rounds
+  - card.card_ricochet_rounds.text
+  - card.card_electric_chain
+  - card.card_electric_chain.text
+  - card.card_through_shot
+  - card.card_through_shot.text
+  - card.card_sniper_calculation
+  - card.card_sniper_calculation.text
+  - card.card_fire_ricochet
+  - card.card_fire_ricochet.text
+  - card.card_thunder_roll
+  - card.card_thunder_roll.text
+  - card.card_armor_piercing_line
+  - card.card_armor_piercing_line.text
+  - card.card_decoy_grenade
+  - card.card_decoy_grenade.text
+  - card.card_shrapnel_belt
+  - card.card_shrapnel_belt.text
+  - card.card_ammo_in_the_fire
+  - card.card_ammo_in_the_fire.text
+  - card.card_tripwire
+  - card.card_tripwire.text
+  - card.card_supply_route
+  - card.card_supply_route.text
+  - card.card_breakthrough
+  - card.card_breakthrough.text
+  - hint.armed_tripwire
+  - hint.supply_reload
+  - card.card_false_target
+  - card.card_false_target.text
+  - card.card_freeze_frame
+  - card.card_freeze_frame.text
+  - card.card_blind_spot
+  - card.card_blind_spot.text
+  - card.card_broken_order
+  - card.card_broken_order.text
+  - card.card_epidemic
+  - card.card_epidemic.text
+  - card.card_target_swap
+  - card.card_target_swap.text
+  - hint.reload_decoy
+  - card.card_intercept
+  - card.card_intercept.text
+  - card.card_wall_piercing_shot
+  - card.card_wall_piercing_shot.text
+  - card.card_return_bullet
+  - card.card_return_bullet.text
+  - card.card_reverse_wall_shot
+  - card.card_reverse_wall_shot.text
+  - hint.wall_piercing_shot
   _texts:
   - "T\xFCrk\xE7e"
   - "G\xFCnl\xFCk g\xF6revler"
@@ -1175,6 +1239,25 @@ MonoBehaviour:
     m yar\u0131\xE7ap."
   - Cehennem
   - "Evrim: yanan canavar \xF6l\xFCnce patlar. 1,5 m i\xE7inde 60 hasar."
+  - "Tutu\u015Fturma"
+  - "Mermi isabeti, hayatta kalan canavar\u0131 %{0} ihtimalle 3 sn yakar."
+  - "So\u011Fuk \xC7elik"
+  - "Kritik mermi isabeti, hayatta kalan\u0131 {0} sn yava\u015Flat\u0131r."
+  - Bedel
+  - "Can %30\u2019un alt\u0131ndayken her 5 \xF6ld\xFCrme 35 can yeniler. %30 ve
+    \xFCzerinde saya\xE7 s\u0131f\u0131rlan\u0131r."
+  - "\xC7evre Savunmas\u0131"
+  - "Yak\u0131n d\xF6v\xFC\u015Fte \xF6ld\xFCrme, hedefin 2 m \xE7evresindeki d\xFC\u015Fmanlar\u0131
+    iter. Bekleme 5 sn."
+  - "Savunma Dalgas\u0131"
+  - "Yaralan\u0131p hayatta kal\u0131nca 2,5 m i\xE7indeki d\xFC\u015Fmanlar\u0131
+    iter. Bekleme 12 sn."
+  - "Yedek \u0130lk Yard\u0131m"
+  - "Can doluyken bir ilk yard\u0131m kiti sakla. Hayatta kald\u0131\u011F\u0131n
+    bir darbe sonras\u0131 en az 60 can eksikse kullan\u0131l\u0131r."
+  - "Saha Cerrah\u0131"
+  - "Evrim. \xD6ld\xFCrmelerden gelen fazla iyile\u015Fme azami can\u0131n %10\u2019una
+    kadar kalkan olu\u015Fturur."
   - "\u25C6"
   - Kart Rehberi
   - "T\xFCm Kartlar"
@@ -1234,4 +1317,78 @@ MonoBehaviour:
   - "Yak\u0131ndaki s\u0131radan canavarlar\u0131 oyalamak i\xE7in yem at."
   - "Mini taret at. G\xF6r\xFC\u015F alan\u0131ndaki en yak\u0131n canavara ate\u015F
     eder."
+  - Sekmeli Mermiler
+  - "Merkez mermi %{0} ihtimalle g\xF6r\xFCn\xFCr canavarlara seker. Her seviye bir
+    sekme ekler."
+  - Elektrik Zinciri
+  - "Mermi isabeti %6 ihtimalle en fazla 7 canavara daha s\u0131\xE7rar. S\u0131\xE7rama
+    7 m, hasar azal\u0131r. Bekleme 3 sn."
+  - "Delici At\u0131\u015F"
+  - "Her {0} mermi sald\u0131r\u0131s\u0131ndan biri bir d\xFC\u015Fman\u0131 daha
+    deler."
+  - "Keskin Ni\u015Fanc\u0131 Hesab\u0131"
+  - "Mermiler en az 8 m u\xE7unca %{0} fazla hasar verir."
+  - "Ate\u015Fli Sekme"
+  - Evrim. Sekme yolundaki hayatta kalan canavarlar 3 sn yanar.
+  - "G\xF6k G\xFCr\xFClt\xFCs\xFC"
+  - "Evrim. Elektrik Zinciri en fazla 10 ek canavara ula\u015F\u0131r ve hayatta
+    kalanlar\u0131 3 sn elektrikler."
+  - "Z\u0131rh Delici Hat"
+  - "Evrim. Delici At\u0131\u015F mermisi ilk isabetten \xF6nce 8 m u\xE7arsa iki
+    d\xFC\u015Fman daha deler."
+  - "Yem Bombas\u0131"
+  - "Normal el bombas\u0131 3 m i\xE7indeki sa\u011F kalan canavarlar\u0131 patlama
+    merkezine \xE7eker."
+  - "\u015Earapnel Kemeri"
+  - "Normal el bombas\u0131 en az 4 farkl\u0131 canavara isabet ederse geri gelir.
+    Dalga ba\u015F\u0131na bir kez."
+  - "Ate\u015Fe Cephane"
+  - "Normal el bombas\u0131 iki silaha da uymayan bir cephane paketini patlat\u0131r.
+    K\xFC\xE7\xFCk patlama di\u011Fer paketleri tetiklemez."
+  - Tuzak Teli
+  - "Arada engel yoksa {0} m i\xE7indeki iki ard\u0131\u015F\u0131k normal el bombas\u0131
+    bir tel kurar. \u0130lk ge\xE7en canavar 40 hasar al\u0131r ve teli kopar\u0131r."
+  - "\u0130kmal Rotas\u0131"
+  - "10 sn i\xE7inde 3 farkl\u0131 noktadan cephane topla ve yedek harcamadan bir
+    kez doldur. Bir hak biriktirilir."
+  - Yarma
+  - "Evrim. \u015Earapnel Kemeri bomba iade edince 8 sn i\xE7indeki ilk yak\u0131n
+    sald\u0131r\u0131 %75 fazla hasar verir ve d\xFC\u015Fmanlar\u0131 iter."
+  - "Canavar\u0131 telin \xFCzerinden ge\xE7ir. Dalga bitince veya yeni tel kurunca
+    kaybolur."
+  - "\xDCcretsiz doldurma haz\u0131r. Yedek cephane bo\u015Fken de \xE7al\u0131\u015F\u0131r."
+  - Sahte Hedef
+  - "Bo\u015F \u015Farj\xF6r\xFC doldurunca bir yem yak\u0131ndaki s\u0131radan canavarlar\u0131
+    {0} sn oyalar. Bekleme: 15 sn."
+  - "Donmu\u015F Kare"
+  - "Subay at\u0131\u015Fa haz\u0131rlan\u0131rken isabet at\u0131\u015F\u0131 0,8
+    sn geciktirir. Sald\u0131r\u0131 ba\u015F\u0131na bir kez."
+  - "K\xF6r Nokta"
+  - "D\xFC\u015Fman yak\u0131n sald\u0131r\u0131y\u0131 ilk y\xF6nde tamamlar. Iskalarsa
+    toparlanmas\u0131 1 sn uzar."
+  - Bozulan Emir
+  - "Bir mermi bir subay\u0131 \xF6ld\xFCr\xFCrse en yak\u0131n 3 s\u0131radan canavar
+    hedefini kaybedip 2 sn da\u011F\u0131l\u0131r."
+  - "Salg\u0131n"
+  - "Zehirli canavar \xF6l\xFCnce zehir 2 m i\xE7indeki en fazla {0} canavara ge\xE7er.
+    Zehir bir kez yay\u0131l\u0131r."
+  - "Hedef De\u011Fi\u015Fimi"
+  - "Donmu\u015F Kare at\u0131\u015F\u0131 geciktirdi\u011Finde subay Sahte Hedef
+    yemini g\xF6r\xFCyorsa yeme ate\u015F eder."
+  - "Yem yak\u0131ndaki canavarlar\u0131 oyalarken uzakla\u015F."
+  - "\xD6nleme"
+  - "Mermi canavar\u0131n mermisini yok eder ve harcan\u0131r. Bekleme 6 / 4 / 2
+    sn."
+  - "Duvar Delen At\u0131\u015F"
+  - "Her 8. / 6. / 4. at\u0131\u015F bir ince duvar\u0131 delip hasar\u0131n %50\u2019sini
+    koruyabilir."
+  - "D\xF6nen Mermi"
+  - "Mermi menzil sonuna isabet etmeden ula\u015F\u0131rsa geri d\xF6ner ve ilk isabette
+    %50 hasar verir. Duvarlar onu durdurur."
+  - "Ters Duvar At\u0131\u015F\u0131"
+  - "Duvar\u0131 delen mermi isabetten sonra da d\xF6ner. Ayn\u0131 duvardan tekrar
+    ge\xE7ip ayn\u0131 hedefi iki kez vurabilir."
+  - "Duvar Delen At\u0131\u015F, at\u0131\u015F y\xF6n\xFCnde bir h\xFCcre kal\u0131nl\u0131\u011F\u0131ndaki
+    duvarlardan ge\xE7er. Kapal\u0131 kap\u0131lar ve kal\u0131n duvarlar mermiyi
+    durdurur."
   _missing: []

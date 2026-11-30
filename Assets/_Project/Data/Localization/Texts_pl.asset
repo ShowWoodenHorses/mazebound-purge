@@ -536,6 +536,20 @@ MonoBehaviour:
   - card.card_cluster.text
   - card.card_inferno
   - card.card_inferno.text
+  - card.card_ignite
+  - card.card_ignite.text
+  - card.card_cold_steel
+  - card.card_cold_steel.text
+  - card.card_payback
+  - card.card_payback.text
+  - card.card_circular_defense
+  - card.card_circular_defense.text
+  - card.card_defensive_pulse
+  - card.card_defensive_pulse.text
+  - card.card_reserve_medkit
+  - card.card_reserve_medkit.text
+  - card.card_field_surgeon
+  - card.card_field_surgeon.text
   - cards.evolution_mark
   - cards.guide
   - cards.guide.all
@@ -586,6 +600,56 @@ MonoBehaviour:
   - throwable.mini_turret
   - hint.decoy
   - hint.mini_turret
+  - card.card_ricochet_rounds
+  - card.card_ricochet_rounds.text
+  - card.card_electric_chain
+  - card.card_electric_chain.text
+  - card.card_through_shot
+  - card.card_through_shot.text
+  - card.card_sniper_calculation
+  - card.card_sniper_calculation.text
+  - card.card_fire_ricochet
+  - card.card_fire_ricochet.text
+  - card.card_thunder_roll
+  - card.card_thunder_roll.text
+  - card.card_armor_piercing_line
+  - card.card_armor_piercing_line.text
+  - card.card_decoy_grenade
+  - card.card_decoy_grenade.text
+  - card.card_shrapnel_belt
+  - card.card_shrapnel_belt.text
+  - card.card_ammo_in_the_fire
+  - card.card_ammo_in_the_fire.text
+  - card.card_tripwire
+  - card.card_tripwire.text
+  - card.card_supply_route
+  - card.card_supply_route.text
+  - card.card_breakthrough
+  - card.card_breakthrough.text
+  - hint.armed_tripwire
+  - hint.supply_reload
+  - card.card_false_target
+  - card.card_false_target.text
+  - card.card_freeze_frame
+  - card.card_freeze_frame.text
+  - card.card_blind_spot
+  - card.card_blind_spot.text
+  - card.card_broken_order
+  - card.card_broken_order.text
+  - card.card_epidemic
+  - card.card_epidemic.text
+  - card.card_target_swap
+  - card.card_target_swap.text
+  - hint.reload_decoy
+  - card.card_intercept
+  - card.card_intercept.text
+  - card.card_wall_piercing_shot
+  - card.card_wall_piercing_shot.text
+  - card.card_return_bullet
+  - card.card_return_bullet.text
+  - card.card_reverse_wall_shot
+  - card.card_reverse_wall_shot.text
+  - hint.wall_piercing_shot
   _texts:
   - Polski
   - Zadania dzienne
@@ -1170,6 +1234,25 @@ MonoBehaviour:
   - Inferno
   - "Ewolucja: p\u0142on\u0105ce potwory wybuchaj\u0105 po \u015Bmierci, zadaj\u0105c
     60 obra\u017Ce\u0144 w promieniu 1,5 m."
+  - Podpalenie
+  - "Trafienie pociskiem ma {0}% szans na podpalenie ocala\u0142ego potwora na 3
+    s."
+  - Zimna stal
+  - "Krytyczne trafienie pociskiem spowalnia ocala\u0142y cel na {0} s."
+  - "Odp\u0142ata"
+  - "Poni\u017Cej 30% zdrowia co pi\u0105te zabicie leczy 35 HP. Licznik zeruje si\u0119
+    od 30%."
+  - "Obrona okr\u0119\u017Cna"
+  - "Zabicie w zwarciu odpycha wrog\xF3w do 2 m od celu. Odnowienie 5 s."
+  - Impuls obronny
+  - "Po prze\u017Cyciu obra\u017Ce\u0144 odpychasz wrog\xF3w do 2,5 m. Odnowienie
+    12 s."
+  - Zapasowa apteczka
+  - "Przy pe\u0142nym zdrowiu zachowaj apteczk\u0119. Zu\u017Cyje si\u0119 po prze\u017Cytym
+    ciosie, gdy brakuje co najmniej 60 HP."
+  - Chirurg polowy
+  - "Ewolucja. Nadmiar leczenia za zabicia tworzy tarcz\u0119 do 10% maksymalnego
+    zdrowia."
   - "\u25C6"
   - Przewodnik po kartach
   - Wszystkie karty
@@ -1227,4 +1310,76 @@ MonoBehaviour:
   - "Miniwie\u017Cyczka"
   - "Rzu\u0107 wabik, aby odci\u0105gn\u0105\u0107 pobliskie zwyk\u0142e potwory."
   - "Rzu\u0107 miniwie\u017Cyczk\u0119. Strzela do najbli\u017Cszego widocznego potwora."
+  - "Rykoszetuj\u0105ce pociski"
+  - "\u015Arodkowy pocisk ma {0}% szans na rykoszet do widocznych potwor\xF3w. Ka\u017Cdy
+    poziom dodaje mo\u017Cliwy skok."
+  - "\u0141a\u0144cuch elektryczny"
+  - "Trafienie ma 6% szans na skok do 7 kolejnych potwor\xF3w, po 7 m na skok. Obra\u017Cenia
+    malej\u0105. Odnowienie 3 s."
+  - "Przestrza\u0142"
+  - "Jeden na {0} strza\u0142\xF3w przebija jednego wroga wi\u0119cej."
+  - Kalkulacja snajpera
+  - "Pociski zadaj\u0105 o {0}% wi\u0119cej obra\u017Ce\u0144 po przebyciu 8 m."
+  - Ognisty rykoszet
+  - "Ewolucja. Potwory, kt\xF3re prze\u017Cy\u0142y rykoszet, p\u0142on\u0105 przez
+    3 s."
+  - Grzmot
+  - "Ewolucja. \u0141a\u0144cuch trafia do 10 dodatkowych potwor\xF3w i elektryzuje
+    ocala\u0142e przez 3 s."
+  - Linia przeciwpancerna
+  - "Ewolucja. Przestrza\u0142 przebija dw\xF3ch dodatkowych wrog\xF3w, je\u015Bli
+    przed pierwszym trafieniem pokona 8 m."
+  - Granat wabik
+  - "Zwyk\u0142y granat przyci\u0105ga ocala\u0142e potwory z odleg\u0142o\u015Bci
+    do 3 m do \u015Brodka wybuchu."
+  - "Pas od\u0142amkowy"
+  - "Odzyskujesz zwyk\u0142y granat, gdy trafi 4 r\xF3\u017Cne potwory. Raz na fal\u0119."
+  - Amunicja w ogniu
+  - "Zwyk\u0142y granat detonuje paczk\u0119 niepasuj\u0105c\u0105 do \u017Cadnej
+    broni. Wybuch nie detonuje innych paczek."
+  - "Drut pu\u0142apka"
+  - "Dwa kolejne wybuchy zwyk\u0142ych granat\xF3w w zasi\u0119gu {0} m rozci\u0105gaj\u0105
+    drut, gdy droga jest wolna. Pierwszy potw\xF3r doznaje 40 obra\u017Ce\u0144 i
+    zrywa drut."
+  - Szlak zaopatrzenia
+  - "Zbierz amunicj\u0119 w 3 r\xF3\u017Cnych miejscach w 10 s, by prze\u0142adowa\u0107
+    bez zu\u017Cywania zapasu. Jeden \u0142adunek."
+  - "Prze\u0142amanie"
+  - "Ewolucja. Gdy Pas od\u0142amkowy zwraca granat, kolejny atak wr\u0119cz w 8
+    s zadaje o 75% wi\u0119cej obra\u017Ce\u0144 i odpycha wrog\xF3w."
+  - "Zwab potwora na drut. Znika po fali lub po rozci\u0105gni\u0119ciu kolejnego."
+  - "Darmowe prze\u0142adowanie gotowe. Dzia\u0142a nawet bez amunicji w zapasie."
+  - "Fa\u0142szywy cel"
+  - "Prze\u0142adowanie pustego magazynka stawia wabik, kt\xF3ry odci\u0105ga pobliskie
+    szeregowe potwory na {0} s. Odnowienie: 15 s."
+  - Stopklatka
+  - "Trafienie oficera podczas przygotowania strza\u0142u op\xF3\u017Ania go o 0,8
+    s, raz na atak."
+  - Martwe pole
+  - "Wrogowie ko\u0144cz\u0105 cios wr\u0119cz w pierwotnym kierunku. Pud\u0142o
+    wyd\u0142u\u017Ca odpoczynek o 1 s."
+  - Przerwany rozkaz
+  - "Gdy pocisk zabije oficera, do 3 najbli\u017Cszych szeregowych potwor\xF3w traci
+    cel i rozbiega si\u0119 na 2 s."
+  - Epidemia
+  - "\u015Amier\u0107 zatrutego potwora przenosi trucizn\u0119 na maks. {0} potwor\xF3w
+    w zasi\u0119gu 2 m. Trucizna rozchodzi si\u0119 tylko raz."
+  - Zmiana celu
+  - "Je\u015Bli oficer widzi wabik Fa\u0142szywego celu, gdy Stopklatka op\xF3\u017Ania
+    strza\u0142, strzela w wabik."
+  - "Oddal si\u0119 od wabika, gdy odci\u0105ga pobliskie potwory."
+  - Przechwycenie
+  - Pocisk zbija pocisk potwora i znika. Odnowienie 6 / 4 / 2 s.
+  - "Przestrza\u0142"
+  - "Co 8. / 6. / 4. strza\u0142 mo\u017Ce przebi\u0107 cienk\u0105 \u015Bcian\u0119
+    i zachowa\u0107 50% obra\u017Ce\u0144."
+  - "Powracaj\u0105cy pocisk"
+  - "Pocisk, kt\xF3ry osi\u0105gnie maksymalny zasi\u0119g bez trafienia, wraca i
+    zadaje 50% obra\u017Ce\u0144 przy pierwszym trafieniu. \u015Aciany go zatrzymuj\u0105."
+  - "Przestrza\u0142 powrotny"
+  - "Pocisk, kt\xF3ry przebi\u0142 \u015Bcian\u0119, wraca tak\u017Ce po trafieniu.
+    Mo\u017Ce ponownie przebi\u0107 t\u0119 \u015Bcian\u0119 i dwukrotnie trafi\u0107
+    ten sam cel."
+  - "Przestrza\u0142 przebija \u015Bcian\u0119 o grubo\u015Bci jednego pola na linii
+    strza\u0142u. Zamkni\u0119te drzwi i grubsze \u015Bciany zatrzymuj\u0105 pocisk."
   _missing: []

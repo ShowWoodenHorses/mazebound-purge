@@ -21,12 +21,15 @@ namespace Purge.Gameplay.Visibility
         private readonly LevelGrid _grid;
         private readonly DoorSystem _doors;
         private readonly CellFlags _blockers;
+        private readonly GridPosition? _ignoredWall;
 
-        public LevelOpacity(LevelGrid grid, DoorSystem doors, CellFlags blockers = CellFlags.BlocksSight)
+        public LevelOpacity(LevelGrid grid, DoorSystem doors, CellFlags blockers = CellFlags.BlocksSight,
+            GridPosition? ignoredWall = null)
         {
             _grid = grid;
             _doors = doors;
             _blockers = blockers;
+            _ignoredWall = ignoredWall;
         }
 
         /// <summary>What stops bullets, grenades and melee reach.</summary>
@@ -34,6 +37,7 @@ namespace Purge.Gameplay.Visibility
 
         public bool IsOpaque(GridPosition position)
         {
+            if (position == _ignoredWall) return false;
             if (!_grid.IsInside(position)) return true;
             if (_grid.Has(position, _blockers)) return true;
             return _grid.GetCell(position) == CellType.Door && !_doors.IsOpenAt(position);

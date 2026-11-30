@@ -536,6 +536,20 @@ MonoBehaviour:
   - card.card_cluster.text
   - card.card_inferno
   - card.card_inferno.text
+  - card.card_ignite
+  - card.card_ignite.text
+  - card.card_cold_steel
+  - card.card_cold_steel.text
+  - card.card_payback
+  - card.card_payback.text
+  - card.card_circular_defense
+  - card.card_circular_defense.text
+  - card.card_defensive_pulse
+  - card.card_defensive_pulse.text
+  - card.card_reserve_medkit
+  - card.card_reserve_medkit.text
+  - card.card_field_surgeon
+  - card.card_field_surgeon.text
   - cards.evolution_mark
   - cards.guide
   - cards.guide.all
@@ -586,6 +600,56 @@ MonoBehaviour:
   - throwable.mini_turret
   - hint.decoy
   - hint.mini_turret
+  - card.card_ricochet_rounds
+  - card.card_ricochet_rounds.text
+  - card.card_electric_chain
+  - card.card_electric_chain.text
+  - card.card_through_shot
+  - card.card_through_shot.text
+  - card.card_sniper_calculation
+  - card.card_sniper_calculation.text
+  - card.card_fire_ricochet
+  - card.card_fire_ricochet.text
+  - card.card_thunder_roll
+  - card.card_thunder_roll.text
+  - card.card_armor_piercing_line
+  - card.card_armor_piercing_line.text
+  - card.card_decoy_grenade
+  - card.card_decoy_grenade.text
+  - card.card_shrapnel_belt
+  - card.card_shrapnel_belt.text
+  - card.card_ammo_in_the_fire
+  - card.card_ammo_in_the_fire.text
+  - card.card_tripwire
+  - card.card_tripwire.text
+  - card.card_supply_route
+  - card.card_supply_route.text
+  - card.card_breakthrough
+  - card.card_breakthrough.text
+  - hint.armed_tripwire
+  - hint.supply_reload
+  - card.card_false_target
+  - card.card_false_target.text
+  - card.card_freeze_frame
+  - card.card_freeze_frame.text
+  - card.card_blind_spot
+  - card.card_blind_spot.text
+  - card.card_broken_order
+  - card.card_broken_order.text
+  - card.card_epidemic
+  - card.card_epidemic.text
+  - card.card_target_swap
+  - card.card_target_swap.text
+  - hint.reload_decoy
+  - card.card_intercept
+  - card.card_intercept.text
+  - card.card_wall_piercing_shot
+  - card.card_wall_piercing_shot.text
+  - card.card_return_bullet
+  - card.card_return_bullet.text
+  - card.card_reverse_wall_shot
+  - card.card_reverse_wall_shot.text
+  - hint.wall_piercing_shot
   _texts:
   - Italiano
   - Missioni giornaliere
@@ -1158,6 +1222,25 @@ MonoBehaviour:
   - Inferno
   - 'Evoluzione: i mostri in fiamme esplodono alla morte infliggendo 60 danni entro
     1,5 m.'
+  - Incendio
+  - "I proiettili hanno il {0}% di probabilit\xE0 di incendiare i mostri sopravvissuti
+    per 3 s."
+  - Acciaio freddo
+  - I colpi critici rallentano i bersagli sopravvissuti per {0} s.
+  - Rivalsa
+  - Sotto il 30% di salute, ogni quinta uccisione cura 35 PS. Il conteggio si azzera
+    al 30%.
+  - Difesa circolare
+  - "Un\u2019uccisione in mischia respinge i nemici entro 2 m dal bersaglio. Ricarica
+    di 5 s."
+  - Impulso difensivo
+  - Se sopravvivi a un danno, respingi i nemici entro 2,5 m. Ricarica di 12 s.
+  - Kit medico di scorta
+  - A salute piena conservi un kit. Si usa dopo un colpo non letale se mancano almeno
+    60 PS.
+  - Chirurgo da campo
+  - Evoluzione. Le cure in eccesso dalle uccisioni creano uno scudo fino al 10% dei
+    PS massimi.
   - "\u25C6"
   - Guida alle carte
   - Tutte le carte
@@ -1213,4 +1296,72 @@ MonoBehaviour:
   - Mini torretta
   - "Lancia un\u2019esca per distrarre i mostri comuni vicini."
   - "Lancia una mini torretta. Spara al mostro visibile pi\xF9 vicino."
+  - Proiettili di rimbalzo
+  - "Il proiettile centrale ha il {0}% di probabilit\xE0 di rimbalzare tra mostri
+    visibili. Ogni livello permette un rimbalzo in pi\xF9."
+  - Catena elettrica
+  - "Un colpo ha il 6% di probabilit\xE0 di raggiungere fino a 7 altri mostri, a
+    7 m per salto. Il danno cala. Ricarica di 3 s."
+  - Colpo passante
+  - "Un colpo ogni {0} trapassa un nemico in pi\xF9."
+  - Calcolo da cecchino
+  - "I proiettili infliggono il {0}% di danni in pi\xF9 dopo 8 m."
+  - Rimbalzo di fuoco
+  - Evoluzione. I mostri che sopravvivono al rimbalzo bruciano per 3 s.
+  - Rombo di tuono
+  - "Evoluzione. La Catena elettrica raggiunge fino a 10 mostri in pi\xF9 ed elettrizza
+    i superstiti per 3 s."
+  - Linea perforante
+  - Evoluzione. Il Colpo passante trapassa altri due nemici se percorre almeno 8
+    m prima del primo impatto.
+  - Granata esca
+  - Una granata standard attira al centro i mostri sopravvissuti entro 3 m.
+  - Cintura di schegge
+  - Recuperi una granata standard se colpisce 4 mostri diversi. Una volta per ondata.
+  - Munizioni nel fuoco
+  - Una granata standard fa esplodere una confezione incompatibile con entrambe le
+    armi. Non ne innesca altre.
+  - Filo trappola
+  - "Due granate standard consecutive entro {0} m tendono un filo se il percorso
+    \xE8 libero. Il primo mostro che lo attraversa subisce 40 danni e lo spezza."
+  - Rotta dei rifornimenti
+  - Raccogli munizioni in 3 punti diversi entro 10 s per ricaricare senza consumare
+    la scorta. Una carica massima.
+  - Sfondamento
+  - "Evoluzione. Quando la Cintura di schegge restituisce una granata, il prossimo
+    attacco in mischia entro 8 s infligge il 75% di danni in pi\xF9 e respinge."
+  - Attira un mostro sul filo. Scompare a fine ondata o quando ne tendi un altro.
+  - "La ricarica gratuita \xE8 pronta. Funziona anche senza scorte."
+  - Falso bersaglio
+  - "Ricaricare un caricatore vuoto piazza un\u2019esca che distrae i mostri comuni
+    vicini per {0} s. Ricarica: 15 s."
+  - Fermo immagine
+  - Colpire un ufficiale mentre prepara un tiro lo ritarda di 0,8 s, una volta per
+    attacco.
+  - Punto cieco
+  - I nemici completano il colpo in mischia nella direzione iniziale. Un colpo mancato
+    aggiunge 1 s di recupero.
+  - Ordine interrotto
+  - Se un proiettile uccide un ufficiale, fino a 3 mostri comuni vicini perdono il
+    bersaglio e si disperdono per 2 s.
+  - Epidemia
+  - Quando muore, un mostro avvelenato trasmette il veleno a un massimo di {0} mostri
+    entro 2 m. Il veleno si diffonde una sola volta.
+  - Cambio di bersaglio
+  - "Se un ufficiale vede l\u2019esca di Falso bersaglio quando Fermo immagine ritarda
+    il tiro, spara all\u2019esca."
+  - "Allontanati dall\u2019esca mentre distrae i mostri vicini."
+  - Intercettazione
+  - Il proiettile abbatte quello del mostro e si consuma. Ricarica di 6 / 4 / 2 s.
+  - Tiro perforamuro
+  - "Ogni 8 / 6 / 4 colpi, il tiro pu\xF2 attraversare un muro sottile e mantenere
+    il 50% dei danni."
+  - Proiettile di ritorno
+  - Un proiettile che raggiunge la gittata senza colpire torna indietro e infligge
+    il 50% dei danni al primo impatto. I muri lo fermano.
+  - Tiro perforamuro di ritorno
+  - "Un proiettile che ha attraversato un muro torna anche dopo un impatto. Pu\xF2
+    riattraversare lo stesso muro e colpire due volte lo stesso bersaglio."
+  - "Il Tiro perforamuro attraversa un muro spesso una casella lungo la traiettoria.
+    Porte chiuse e muri pi\xF9 spessi fermano il proiettile."
   _missing: []

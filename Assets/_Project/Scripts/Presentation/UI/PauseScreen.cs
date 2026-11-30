@@ -10,7 +10,6 @@ namespace Purge.Presentation.UI
         [SerializeField] private Button _retryButton;
         [SerializeField] private Button _settingsButton;
         [SerializeField] private Button _exitButton;
-        [SerializeField] private Button _cardGuide;
 
         [Header("Debug (development builds only)")]
         [SerializeField] private GameObject _debugGroup;
@@ -22,7 +21,6 @@ namespace Purge.Presentation.UI
         public event Action RetryClicked;
         public event Action SettingsClicked;
         public event Action ExitClicked;
-        public event Action CardGuideClicked;
         public event Action DebugCompleteClicked;
         public event Action DebugFailClicked;
 
@@ -39,7 +37,6 @@ namespace Purge.Presentation.UI
             Bind(_retryButton, () => RetryClicked?.Invoke());
             Bind(_settingsButton, () => SettingsClicked?.Invoke());
             Bind(_exitButton, () => ExitClicked?.Invoke());
-            Bind(_cardGuide, () => CardGuideClicked?.Invoke());
             Bind(_debugCompleteButton, () => DebugCompleteClicked?.Invoke());
             Bind(_debugFailButton, () => DebugFailClicked?.Invoke());
             Bind(_cheatsButton, () => CheatsClicked?.Invoke());

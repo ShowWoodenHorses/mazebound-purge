@@ -162,12 +162,12 @@ namespace Purge.Presentation.Stress
             if (_cards?.Deck == null) return string.Empty;
             foreach (var card in _cards.Deck.Cards)
             {
-                if (card == null || _cards.LevelOf(card) > 0) continue;
+                if (card == null || _cards.LevelOf(card) >= card.MaxLevel) continue;
                 foreach (var module in card.Modules)
                 {
                     if (module is not Purge.Core.Cards.CardPerk perk) continue;
                     _cards.Apply(card);
-                    return perk.Perk.ToString();
+                    return card.MaxLevel > 1 ? $"{perk.Perk} {_cards.LevelOf(card)}/{card.MaxLevel}" : perk.Perk.ToString();
                 }
             }
             return "DONE";

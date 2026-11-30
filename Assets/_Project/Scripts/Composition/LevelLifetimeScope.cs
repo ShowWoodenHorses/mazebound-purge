@@ -109,6 +109,7 @@ namespace Purge.Composition
             builder.Register<NavigationSystem>(Lifetime.Singleton);
             // Mass monsters and the stress test weapons (inactive unless the level has StressTest settings).
             builder.Register<HordeSystem>(Lifetime.Singleton).AsSelf().As<ILevelLoadStep, ILevelTickable>();
+            builder.Register<GrenadeTripwire>(Lifetime.Singleton).AsSelf().As<ILevelTickable>();
             // Abilities of its monsters (stage 5c): casts on the fresh positions, monster projectiles.
             builder.Register<MonsterAbilities>(Lifetime.Singleton).AsSelf().As<ILevelLoadStep, ILevelTickable>();
             // After the horde: sized by it, tick on its fresh buckets (states act on the monsters from the next tick).

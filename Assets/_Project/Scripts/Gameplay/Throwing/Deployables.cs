@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Purge.Core.Definitions;
+using Purge.Core.Content;
 using Purge.Core.Effects;
 using Purge.Core.Grid;
 using Purge.Gameplay.Combat;
@@ -20,6 +21,7 @@ namespace Purge.Gameplay.Throwing
         public float Remaining;
         public float ShotDelay;
         public Vector2 Facing;
+        public bool FromReload;
     }
 
     /// <summary>One active item of each kind. A new deployment replaces the previous item of the same kind.</summary>
@@ -32,11 +34,13 @@ namespace Purge.Gameplay.Throwing
         private readonly List<CombatTarget> _targets = new List<CombatTarget>();
         private readonly SmokeScreen _smoke;
         private readonly LevelPassability _passability;
+        private readonly ThrowableDefinition _reloadDecoy;
 
-        public Deployables(SmokeScreen smoke = null, LevelPassability passability = null)
+        public Deployables(SmokeScreen smoke = null, LevelPassability passability = null, ContentCatalog content = null)
         {
             _smoke = smoke;
             _passability = passability;
+            _reloadDecoy = content?.Find<ThrowableDefinition>("decoy");
         }
 
         public DeployedItem Decoy => _decoy;
@@ -55,6 +59,23 @@ namespace Purge.Gameplay.Throwing
                 Remaining = definition.Deployable.Duration, Facing = facing
             });
         }
+
+        internal bool PlaceReloadDecoy(Vector2 position, int floor, Vector2 facing, float duration)
+        {
+            if (_reloadDecoy == null || !CanPlace(position, floor)) return false;
+            var cell = PlayerMovement.CellOf(position, floor);
+            Restore(_reloadDecoy, new DeployedItem
+            {
+                ThrowableId = _reloadDecoy.Id, Position = new Vector2(cell.X, cell.Y), Floor = floor,
+                Remaining = duration, Facing = facing, FromReload = true
+            });
+            return true;
+        }
+
+        internal bool SeesReloadDecoy(Vector2 from, int floor, CombatTargets targets) =>
+            _decoy.FromReload && _decoy.Remaining > 0f && floor == _decoy.Floor &&
+            targets.Spatial.IsClear(from, _decoy.Position, CellFlags.BlocksSight | CellFlags.BlocksBullets, floor) &&
+            _smoke?.Obscures(from, _decoy.Position, floor) != true;
 
         public void Restore(ThrowableDefinition definition, DeployedItem item)
         {

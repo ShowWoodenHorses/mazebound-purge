@@ -205,6 +205,8 @@ namespace Purge.Gameplay.Horde
         }
 
         /// <summary>A hit: the monster knows where the pain came from.</summary>
+        internal void ForgetTarget(int agent) => SetAwareness(agent, HordeAwareness.Wander);
+
         internal void OnHit(int agent, float time) => Notice(agent, time, true);
 
         internal void OnDoorChanged()

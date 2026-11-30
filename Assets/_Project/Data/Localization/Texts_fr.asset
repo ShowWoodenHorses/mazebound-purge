@@ -536,6 +536,20 @@ MonoBehaviour:
   - card.card_cluster.text
   - card.card_inferno
   - card.card_inferno.text
+  - card.card_ignite
+  - card.card_ignite.text
+  - card.card_cold_steel
+  - card.card_cold_steel.text
+  - card.card_payback
+  - card.card_payback.text
+  - card.card_circular_defense
+  - card.card_circular_defense.text
+  - card.card_defensive_pulse
+  - card.card_defensive_pulse.text
+  - card.card_reserve_medkit
+  - card.card_reserve_medkit.text
+  - card.card_field_surgeon
+  - card.card_field_surgeon.text
   - cards.evolution_mark
   - cards.guide
   - cards.guide.all
@@ -586,6 +600,56 @@ MonoBehaviour:
   - throwable.mini_turret
   - hint.decoy
   - hint.mini_turret
+  - card.card_ricochet_rounds
+  - card.card_ricochet_rounds.text
+  - card.card_electric_chain
+  - card.card_electric_chain.text
+  - card.card_through_shot
+  - card.card_through_shot.text
+  - card.card_sniper_calculation
+  - card.card_sniper_calculation.text
+  - card.card_fire_ricochet
+  - card.card_fire_ricochet.text
+  - card.card_thunder_roll
+  - card.card_thunder_roll.text
+  - card.card_armor_piercing_line
+  - card.card_armor_piercing_line.text
+  - card.card_decoy_grenade
+  - card.card_decoy_grenade.text
+  - card.card_shrapnel_belt
+  - card.card_shrapnel_belt.text
+  - card.card_ammo_in_the_fire
+  - card.card_ammo_in_the_fire.text
+  - card.card_tripwire
+  - card.card_tripwire.text
+  - card.card_supply_route
+  - card.card_supply_route.text
+  - card.card_breakthrough
+  - card.card_breakthrough.text
+  - hint.armed_tripwire
+  - hint.supply_reload
+  - card.card_false_target
+  - card.card_false_target.text
+  - card.card_freeze_frame
+  - card.card_freeze_frame.text
+  - card.card_blind_spot
+  - card.card_blind_spot.text
+  - card.card_broken_order
+  - card.card_broken_order.text
+  - card.card_epidemic
+  - card.card_epidemic.text
+  - card.card_target_swap
+  - card.card_target_swap.text
+  - hint.reload_decoy
+  - card.card_intercept
+  - card.card_intercept.text
+  - card.card_wall_piercing_shot
+  - card.card_wall_piercing_shot.text
+  - card.card_return_bullet
+  - card.card_return_bullet.text
+  - card.card_reverse_wall_shot
+  - card.card_reverse_wall_shot.text
+  - hint.wall_piercing_shot
   _texts:
   - "Fran\xE7ais"
   - Missions quotidiennes
@@ -1167,6 +1231,26 @@ MonoBehaviour:
   - Brasier
   - "\xC9volution : les monstres en feu explosent en mourant, infligeant 60 d\xE9g\xE2ts
     \xE0 1,5 m."
+  - Embrasement
+  - "Un impact de balle a {0}% de chances d\u2019enflammer le monstre survivant pendant
+    3 s."
+  - Acier froid
+  - Un tir critique ralentit les cibles survivantes pendant {0} s.
+  - Revanche
+  - "Sous 30% de PV, chaque cinqui\xE8me \xE9limination rend 35 PV. Le compteur revient
+    \xE0 z\xE9ro \xE0 30%."
+  - "D\xE9fense circulaire"
+  - "Une \xE9limination au corps \xE0 corps repousse les ennemis \xE0 2 m de la cible.
+    Recharge de 5 s."
+  - "Onde d\xE9fensive"
+  - "Apr\xE8s une blessure non mortelle, repousse les ennemis \xE0 2,5 m. Recharge
+    de 12 s."
+  - "Trousse de r\xE9serve"
+  - "\xC0 PV pleins, garde une trousse. Elle est utilis\xE9e apr\xE8s un coup non
+    mortel s\u2019il manque au moins 60 PV."
+  - Chirurgien de terrain
+  - "\xC9volution. Les soins exc\xE9dentaires des \xE9liminations forment un bouclier
+    jusqu\u2019\xE0 10% des PV max."
   - "\u25C6"
   - Guide des cartes
   - Toutes les cartes
@@ -1225,4 +1309,76 @@ MonoBehaviour:
   - Mini-tourelle
   - Lance un leurre pour distraire les monstres ordinaires proches.
   - Lance une mini-tourelle. Elle tire sur le monstre visible le plus proche.
+  - Balles ricochets
+  - La balle centrale a {0}% de chances de ricocher sur des monstres visibles. Chaque
+    niveau permet un rebond de plus.
+  - "Cha\xEEne \xE9lectrique"
+  - "Un impact a 6% de chances d\u2019atteindre jusqu\u2019\xE0 7 autres monstres,
+    \xE0 7 m par saut. Les d\xE9g\xE2ts diminuent. Recharge de 3 s."
+  - Tir traversant
+  - Un tir sur {0} traverse un ennemi de plus.
+  - Calcul de tireur
+  - "Les balles infligent {0}% de d\xE9g\xE2ts de plus apr\xE8s 8 m de trajet."
+  - "Ricochet enflamm\xE9"
+  - "\xC9volution. Les monstres qui survivent au ricochet br\xFBlent pendant 3 s."
+  - Roulement du tonnerre
+  - "\xC9volution. La Cha\xEEne \xE9lectrique atteint jusqu\u2019\xE0 10 monstres
+    suppl\xE9mentaires et \xE9lectrise les survivants 3 s."
+  - Ligne perforante
+  - "\xC9volution. Le Tir traversant traverse deux ennemis de plus apr\xE8s au moins
+    8 m avant le premier impact."
+  - Grenade leurre
+  - "Une grenade standard attire vers le centre les monstres survivants \xE0 moins
+    de 3 m."
+  - "Ceinture \xE0 \xE9clats"
+  - "R\xE9cup\xE9rez une grenade standard quand elle touche 4 monstres diff\xE9rents.
+    Une fois par vague."
+  - Munitions au feu
+  - "Une grenade standard fait exploser un paquet incompatible avec les deux armes.
+    Cette explosion ne d\xE9clenche aucun autre paquet."
+  - "Fil-pi\xE8ge"
+  - "Deux explosions de grenades standard \xE0 moins de {0} m posent un fil si la
+    voie est libre. Le premier monstre \xE0 passer subit 40 d\xE9g\xE2ts et rompt
+    le fil."
+  - Route de ravitaillement
+  - "Ramassez des munitions \xE0 3 endroits diff\xE9rents en 10 s pour recharger
+    une fois sans puiser dans la r\xE9serve. Une charge maximum."
+  - "Perc\xE9e"
+  - "\xC9volution. Quand la Ceinture \xE0 \xE9clats rend une grenade, la prochaine
+    attaque de m\xEAl\xE9e sous 8 s inflige 75% de d\xE9g\xE2ts en plus et repousse."
+  - "Attirez un monstre sur le fil. Il dispara\xEEt \xE0 la fin de la vague ou quand
+    vous en posez un autre."
+  - "Le rechargement gratuit est pr\xEAt. Il fonctionne m\xEAme sans r\xE9serve."
+  - Fausse cible
+  - 'Recharger un chargeur vide pose un leurre qui distrait les monstres ordinaires
+    proches pendant {0} s. Recharge : 15 s.'
+  - "Arr\xEAt sur image"
+  - "Toucher un officier qui pr\xE9pare un tir le retarde de 0,8 s, une fois par
+    attaque."
+  - Angle mort
+  - "Les ennemis terminent leur coup de m\xEAl\xE9e dans la direction initiale. Un
+    coup manqu\xE9 ajoute 1 s de r\xE9cup\xE9ration."
+  - Ordre interrompu
+  - "Si une balle tue un officier, jusqu\u2019\xE0 3 monstres ordinaires proches
+    perdent leur cible et se dispersent pendant 2 s."
+  - "\xC9pid\xE9mie"
+  - "\xC0 sa mort, un monstre empoisonn\xE9 transmet le poison \xE0 jusqu\u2019\xE0
+    {0} monstres dans un rayon de 2 m. Une seule propagation."
+  - Changement de cible
+  - "Si l\u2019officier voit le leurre de Fausse cible quand Arr\xEAt sur image retarde
+    son tir, il vise le leurre."
+  - "\xC9loigne-toi du leurre pendant qu\u2019il distrait les monstres proches."
+  - Interception
+  - "Une balle d\xE9truit un projectile de monstre et dispara\xEEt. Recharge de 6
+    / 4 / 2 s."
+  - Tir traversant
+  - "Un tir sur 8 / 6 / 4 peut traverser un mur fin et conserver 50 % des d\xE9g\xE2ts."
+  - Balle de retour
+  - "Une balle qui atteint sa port\xE9e sans toucher revient sur sa trajectoire et
+    inflige 50 % des d\xE9g\xE2ts au premier impact. Les murs l\u2019arr\xEAtent."
+  - Tir traversant de retour
+  - "Une balle qui a travers\xE9 un mur revient m\xEAme apr\xE8s un impact. Elle
+    peut retraverser le m\xEAme mur et toucher deux fois la m\xEAme cible."
+  - "Le Tir traversant franchit un mur \xE9pais d\u2019une case sur la trajectoire.
+    Les portes ferm\xE9es et les murs plus \xE9pais arr\xEAtent la balle."
   _missing: []

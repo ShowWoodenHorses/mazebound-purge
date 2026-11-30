@@ -69,7 +69,7 @@ namespace Purge.Gameplay.Effects
         /// <param name="hostile">The monsters' effect: it reaches the player too (the player's own never do).</param>
         public void Apply(IReadOnlyList<EffectModule> effects, Vector2 at, int floor, bool hostile = false,
             float damageFactor = 1f, float radiusFactor = 1f, bool cluster = false,
-            Action<CombatTarget, bool> blastResolved = null)
+            Action<CombatTarget, bool> blastResolved = null, Action blastStarted = null)
         {
             if (hostile) { damageFactor = 1f; radiusFactor = 1f; }
             if (effects == null) return;
@@ -78,7 +78,7 @@ namespace Purge.Gameplay.Effects
                 switch (effects[i])
                 {
                     case ExplosionEffect explosion:
-                        ApplyExplosion(explosion, at, floor, damageFactor, radiusFactor, hostile, cluster, blastResolved);
+                        ApplyExplosion(explosion, at, floor, damageFactor, radiusFactor, hostile, cluster, blastResolved, blastStarted);
                         break;
                     case PlaceZoneEffect zone when zone.Zone != null:
                         PlaceZone(at, floor, zone.Zone, zone.Radius * radiusFactor, zone.Duration,
@@ -112,18 +112,22 @@ namespace Purge.Gameplay.Effects
         }
 
         internal void ApplyExplosion(ExplosionEffect explosion, Vector2 at, int floor, float damageFactor,
-            float radiusFactor, bool hostile = false, bool cluster = false, Action<CombatTarget, bool> blastResolved = null)
+            float radiusFactor, bool hostile = false, bool cluster = false, Action<CombatTarget, bool> blastResolved = null,
+            Action blastStarted = null)
         {
             if (!hostile && cluster && explosion.AllowsClusterEvolution)
             {
-                ApplyCluster(explosion, at, floor, damageFactor, radiusFactor, blastResolved);
+                ApplyCluster(explosion, at, floor, damageFactor, radiusFactor, blastResolved, blastStarted);
                 return;
             }
 
             var radius = explosion.Radius * radiusFactor;
             if (explosion.Damage > 0f)
+            {
+                blastStarted?.Invoke();
                 radius = _targets.Blast(at, explosion.Damage * damageFactor, radius, explosion.EdgeDamage, floor,
                     kind: hostile ? PlayerDamage.None : PlayerDamage.Explosion, hostile: hostile, resolved: blastResolved);
+            }
             if (hostile)
             {
                 BlastPlayer(at, explosion, floor);
@@ -133,14 +137,22 @@ namespace Purge.Gameplay.Effects
             Exploded?.Invoke(at, floor, radius, explosion);
         }
 
+        internal void ApplySecondaryExplosion(ExplosionEffect source, Vector2 at, int floor, float damage, float radius)
+        {
+            _targets.Blast(at, damage, radius, source.EdgeDamage, floor);
+            _sounds.EmitPlayer(SoundType.Explosion, at, source.SoundRadius, floor);
+            ShowExplosion(at, floor, radius, source);
+        }
+
         private void ApplyCluster(ExplosionEffect explosion, Vector2 at, int floor, float damageFactor, float radiusFactor,
-            Action<CombatTarget, bool> blastResolved)
+            Action<CombatTarget, bool> blastResolved, Action blastStarted)
         {
             for (var i = 0; i < 3; i++)
             {
                 var angle = i * (2f * Mathf.PI / 3f);
                 var point = at + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * 0.8f;
                 if (!_targets.IsClear(at, point, floor)) point = at;
+                blastStarted?.Invoke();
                 var radius = _targets.Blast(point, explosion.Damage * damageFactor * 0.45f, 1.25f * radiusFactor,
                     explosion.EdgeDamage, floor, kind: PlayerDamage.Explosion, resolved: blastResolved);
                 Exploded?.Invoke(point, floor, radius, explosion);
@@ -149,10 +161,13 @@ namespace Purge.Gameplay.Effects
         }
 
         /// <summary>Monsters in the radius not behind a wall are pushed away from the point, harder near it.</summary>
-        private void PushAway(Vector2 at, PushEffect push, int floor)
+        private void PushAway(Vector2 at, PushEffect push, int floor) =>
+            PushAway(at, floor, push.Radius, push.Speed, push.EdgeSpeed);
+
+        internal void PushAway(Vector2 at, int floor, float radius, float speed, float edgeSpeed)
         {
-            if (_horde == null || !_horde.IsActive || push.Speed <= 0f) return;
-            _targets.Collect(at, push.Radius, floor, _found);
+            if (_horde == null || !_horde.IsActive || speed <= 0f) return;
+            _targets.Collect(at, radius, floor, _found);
             foreach (var target in _found)
             {
                 if (target.Agent < 0) continue;
@@ -161,10 +176,25 @@ namespace Purge.Gameplay.Effects
                 var offset = position - at;
                 var distance = offset.magnitude;
                 var direction = distance > 1e-4f ? offset / distance : Vector2.up;
-                var share = Mathf.Lerp(1f, push.EdgeSpeed, Mathf.Clamp01(distance / push.Radius));
-                _horde.Push(target.Agent, direction * (push.Speed * share));
+                var share = Mathf.Lerp(1f, edgeSpeed, Mathf.Clamp01(distance / radius));
+                _horde.Push(target.Agent, direction * (speed * share));
             }
 
+            _found.Clear();
+        }
+
+        internal void PullToward(Vector2 at, int floor, float radius)
+        {
+            if (_horde?.IsActive != true) return;
+            _targets.Collect(at, radius, floor, _found);
+            foreach (var target in _found)
+            {
+                if (target.Agent < 0) continue;
+                var from = _targets.PositionOf(target);
+                var offset = at - from;
+                if (offset.sqrMagnitude > radius * radius || !_targets.IsClear(at, from, floor)) continue;
+                _targets.PushMonster(target, Vector2.ClampMagnitude(offset * HordeSystem.PushDamping, HordeSystem.MaxPush));
+            }
             _found.Clear();
         }
 

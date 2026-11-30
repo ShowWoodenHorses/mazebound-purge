@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f51ffcc36130acd46b755c1c2e487b79, type: 3}
+  m_Name: Card_BrokenOrder
+  m_EditorClassIdentifier: Purge.Core::Purge.Core.Cards.CardDefinition
+  _id: card_broken_order
+  _rarity: 2
+  _maxLevel: 1
+  _icon: {fileID: 21300000, guid: 96f0c8e203976aa49a7940e0aec373b5, type: 3}
+  _modules:
+  - rid: 8342087744373653598
+  references:
+    version: 2
+    RefIds:
+    - rid: 8342087744373653598
+      type: {class: CardPerk, ns: Purge.Core.Cards, asm: Purge.Core}
+      data:
+        _perk: 37
+        _first: {fileID: 0}
+        _second: {fileID: 0}
+        _firstLevelValue: 0
+        _valuePerUpgrade: 0

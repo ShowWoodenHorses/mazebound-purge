@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f51ffcc36130acd46b755c1c2e487b79, type: 3}
+  m_Name: Card_Breakthrough
+  m_EditorClassIdentifier: Purge.Core::Purge.Core.Cards.CardDefinition
+  _id: card_breakthrough
+  _rarity: 4
+  _maxLevel: 1
+  _icon: {fileID: 21300000, guid: 6fa526521226e6349aa85619c80472a3, type: 3}
+  _modules:
+  - rid: 8342087744373653592
+  references:
+    version: 2
+    RefIds:
+    - rid: 8342087744373653592
+      type: {class: CardPerk, ns: Purge.Core.Cards, asm: Purge.Core}
+      data:
+        _perk: 33
+        _first: {fileID: 11400000, guid: 98f105642f0737c44add29f9d175bb87, type: 2}
+        _second: {fileID: 11400000, guid: 2084190bc60b1d24aa145eba5bfd7133, type: 2}
+        _firstLevelValue: 0
+        _valuePerUpgrade: 0

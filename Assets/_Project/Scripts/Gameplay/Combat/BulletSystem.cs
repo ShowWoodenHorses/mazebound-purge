@@ -1,8 +1,16 @@
 using System;
 using System.Collections.Generic;
 using Purge.Core.Definitions;
+using Purge.Core.Cards;
+using Purge.Core.Common;
+using Purge.Core.Content;
 using Purge.Core.Effects;
+using Purge.Core.Grid;
+using Purge.Gameplay.Effects;
 using Purge.Gameplay.Level;
+using Purge.Gameplay.Horde;
+using Purge.Gameplay.Spatial;
+using Purge.Gameplay.Run;
 using UnityEngine;
 
 namespace Purge.Gameplay.Combat
@@ -16,6 +24,7 @@ namespace Purge.Gameplay.Combat
         Expired = 2,
         /// <summary>Level stopped.</summary>
         Cleared = 3,
+        Intercepted = 4,
     }
 
     /// <summary>A flying bullet or projectile (runtime only). Reused from a pool: keep no references after it ended.</summary>
@@ -43,6 +52,12 @@ namespace Purge.Gameplay.Combat
         public int Pierce { get; internal set; }
         public bool ExplosiveRound { get; internal set; }
         internal bool TracksPrecision { get; set; }
+        internal bool ArmorPiercingLine { get; set; }
+        internal bool RollsRicochet { get; set; }
+        internal bool WallPiercingShot { get; set; }
+        internal GridPosition? PiercedWall { get; set; }
+        internal bool HitOutbound { get; set; }
+        internal bool Returning { get; set; }
 
         /// <summary>Explodes where it ends (grenade launcher); null for a plain bullet.</summary>
         public ExplosiveAttack Explosive { get; internal set; }
@@ -82,6 +97,18 @@ namespace Purge.Gameplay.Combat
 
         private readonly CombatTargets _targets;
         private readonly IItemUpgrades _upgrades;
+        private readonly RunStats _stats;
+        private readonly MonsterAbilities _monsterAbilities;
+        private const float SniperDistance = 8f;
+        private const int MaxCardJumpTargets = 11;
+        private readonly StatusSystem _statuses;
+        private readonly StatusDefinition _burning;
+        private readonly StatusDefinition _electrified;
+        private readonly DeterministicRandom _ricochetRandom = new DeterministicRandom(0xc419);
+        private readonly DeterministicRandom _chainRandom = new DeterministicRandom(0xc41a);
+        private readonly List<CombatTarget> _jumpCandidates = new List<CombatTarget>();
+        private readonly CombatTarget[] _jumpTargets = new CombatTarget[MaxCardJumpTargets];
+        private readonly Vector2[] _jumpPoints = new Vector2[MaxCardJumpTargets];
         private readonly List<Bullet> _active = new List<Bullet>();
         private readonly Stack<Bullet> _pool = new Stack<Bullet>();
         private int _nextId;
@@ -89,9 +116,15 @@ namespace Purge.Gameplay.Combat
         private int _precisionGeneration;
         private int _precisionHits;
 
-        public BulletSystem(CombatTargets targets, IItemUpgrades upgrades = null)
+        public BulletSystem(CombatTargets targets, IItemUpgrades upgrades = null, RunStats stats = null,
+            StatusSystem statuses = null, ContentCatalog content = null, MonsterAbilities monsterAbilities = null)
         {
             _targets = targets; _upgrades=upgrades;
+            _stats = stats;
+            _monsterAbilities = monsterAbilities;
+            _statuses = statuses;
+            _burning = content?.Find<StatusDefinition>("status_burning");
+            _electrified = content?.Find<StatusDefinition>("status_electrified");
         }
 
         public IReadOnlyList<Bullet> Active => _active;
@@ -104,13 +137,23 @@ namespace Purge.Gameplay.Combat
         /// <summary>(where, radius, what exploded — its look) of an explosion.</summary>
         public event Action<Vector2, int, float, IExplosionLook> Exploded;
 
+        public delegate void CardJumpHandler(ReadOnlySpan<Vector2> points, int floor, bool electric);
+        public event CardJumpHandler CardJumped;
+
         public Bullet Spawn(Vector2 origin, Vector2 direction, float speed, float damage, int floor = 0, float range = DefaultRange,
             int pierce = 0, ExplosiveAttack explosive = null, WeaponDefinition weapon = null, ThrowableDefinition throwable = null,
-            bool explosiveRound = false, float blastFactor = 1f, bool tracksPrecision = false)
+            bool explosiveRound = false, float blastFactor = 1f, bool tracksPrecision = false,
+            bool rollsRicochet = false, bool armorPiercingLine = false, bool wallPiercingShot = false)
         {
             var bullet = _pool.Count > 0 ? _pool.Pop() : new Bullet();
             bullet.ExplosiveRound = explosiveRound;
             bullet.TracksPrecision = tracksPrecision;
+            bullet.ArmorPiercingLine = armorPiercingLine;
+            bullet.RollsRicochet = rollsRicochet;
+            bullet.WallPiercingShot = wallPiercingShot;
+            bullet.PiercedWall = null;
+            bullet.HitOutbound = false;
+            bullet.Returning = false;
             bullet.Id = ++_nextId;
             bullet.Position = origin;
             bullet.PreviousPosition = origin;
@@ -159,13 +202,44 @@ namespace Purge.Gameplay.Combat
                     continue;
                 }
 
-                var hit = _targets.Segment(bullet.PreviousPosition, next, bullet.Floor, bullet.Ignore);
+                var hit = _targets.Segment(bullet.PreviousPosition, next, bullet.Floor, bullet.Ignore, bullet.PiercedWall);
+                var isBullet = bullet.Weapon?.Attack is BulletAttack;
+                if (isBullet && distance > 0f && _monsterAbilities != null && _stats != null &&
+                    _stats.InterceptCooldown <= 0f)
+                {
+                    var cooldown = _stats.PerkValue(RunPerk.Intercept);
+                    if (cooldown > 0f && _monsterAbilities.TryIntercept(bullet.Position, next, bullet.Floor,
+                            distance / bullet.Speed, hit.T, out var point))
+                    {
+                        _stats.InterceptCooldown = cooldown;
+                        bullet.Position = point;
+                        End(i, BulletEnd.Intercepted);
+                        continue;
+                    }
+                }
+
                 switch (hit.Kind)
                 {
                     case CombatHitKind.Target:
                         bullet.Position = hit.Point;
                         var precisionFactor = ResolvePrecision(bullet, hit.Target);
-                        _targets.Damage(hit.Target, bullet.Damage * precisionFactor, bullet.Direction, bullet.Weapon, PlayerDamage.Precise);
+                        var damageKind = isBullet ? PlayerDamage.Bullet : PlayerDamage.Precise;
+                        var damage = bullet.Damage * precisionFactor;
+                        if (isBullet && !bullet.Returning)
+                        {
+                            var traveled = bullet.Travel - bullet.RangeLeft + distance * hit.T;
+                            if (traveled >= SniperDistance)
+                            {
+                                damage *= 1f + (_stats?.PerkValue(RunPerk.SniperCalculation) ?? 0f) * 0.01f;
+                                if (bullet.ArmorPiercingLine) bullet.Pierce += 2;
+                            }
+                            bullet.ArmorPiercingLine = false;
+                        }
+                        bullet.HitOutbound = true;
+                        var monsterHit = isBullet && hit.Target.Agent >= 0 && _stats != null;
+                        var monsterPosition = monsterHit ? _targets.PositionOf(hit.Target) : default;
+                        _targets.Damage(hit.Target, damage, bullet.Direction, bullet.Weapon, damageKind);
+                        if (monsterHit) ApplyCardJumps(bullet, hit.Target, monsterPosition, damage);
                         if(bullet.ExplosiveRound && bullet.Weapon!=null)
                         {
                             var w=bullet.Weapon;
@@ -186,9 +260,14 @@ namespace Purge.Gameplay.Combat
                             continue;
                         }
 
-                        End(i, BulletEnd.Hit);
+                        bullet.RangeLeft -= distance * hit.T;
+                        if (!TryReturn(bullet, onHit: true)) End(i, BulletEnd.Hit);
                         continue;
                     case CombatHitKind.Blocker:
+                        if (bullet.WallPiercingShot && !bullet.PiercedWall.HasValue && !bullet.Returning &&
+                            TryPierceWall(bullet, next, hit.Point, distance * hit.T))
+                            continue;
+
                         // Just short of the wall: the blast is on this side.
                         bullet.Position = hit.Point - bullet.Direction * 0.05f;
                         if (bullet.Explosive != null) Explode(bullet, bullet.Position);
@@ -202,9 +281,116 @@ namespace Purge.Gameplay.Combat
                 if (bullet.RangeLeft <= 1e-4f)
                 {
                     if (bullet.Explosive != null) Explode(bullet, next);
-                    End(i, BulletEnd.Expired);
+                    if (!TryReturn(bullet, onHit: false)) End(i, BulletEnd.Expired);
                 }
             }
+        }
+
+        private bool TryPierceWall(Bullet bullet, Vector2 next, Vector2 entry, float traveled)
+        {
+            var blocker = _targets.Spatial.QueryBlocker(bullet.Position, next, bullet.Floor);
+            if (blocker.Kind != SegmentHitKind.Blocker ||
+                !_targets.Spatial.TryGetThinWallDepth(blocker.Cell, entry, bullet.Direction, out var depth) ||
+                bullet.RangeLeft - traveled <= depth)
+                return false;
+
+            bullet.PiercedWall = blocker.Cell;
+            bullet.Position = entry;
+            bullet.RangeLeft -= traveled;
+            bullet.Damage *= 0.5f;
+            return true;
+        }
+
+        private bool TryReturn(Bullet bullet, bool onHit)
+        {
+            if (bullet.Returning || bullet.Weapon?.Attack is not BulletAttack ||
+                _stats?.Has(RunPerk.ReturnBullet) != true)
+                return false;
+
+            var reverseWallShot = bullet.PiercedWall.HasValue && _stats.Has(RunPerk.ReverseWallShot);
+            if ((onHit || bullet.HitOutbound) && !reverseWallShot) return false;
+
+            var returnRange = bullet.Travel - bullet.RangeLeft;
+            if (returnRange <= 1e-4f) return false;
+
+            if (bullet.TracksPrecision) _precisionHits = 0;
+            bullet.TracksPrecision = false;
+            bullet.RollsRicochet = false;
+            bullet.Returning = true;
+            bullet.Direction = -bullet.Direction;
+            bullet.RangeLeft = returnRange;
+            bullet.Damage *= 0.5f;
+            bullet.Pierce = 0;
+            bullet.Ignore = CombatTarget.None;
+            if (!reverseWallShot) bullet.PiercedWall = null;
+            return true;
+        }
+
+        private void ApplyCardJumps(Bullet bullet, CombatTarget source, Vector2 origin, float damage)
+        {
+            if (bullet.RollsRicochet)
+            {
+                bullet.RollsRicochet = false;
+                var chance = _stats.PerkValue(RunPerk.RicochetRounds);
+                if (_ricochetRandom.NextDouble() < chance / 100f)
+                {
+                    var jumps = Mathf.Clamp(Mathf.RoundToInt(chance / 10f), 1, 4);
+                    var status = _stats.Has(RunPerk.FireRicochet) ? _burning : null;
+                    Jump(bullet, source, origin, damage, jumps, 4f, 0.5f, status, electric: false);
+                }
+            }
+
+            if (!_stats.Has(RunPerk.ElectricChain) || _stats.ElectricChainCooldown > 0f ||
+                _chainRandom.NextDouble() >= 0.06) return;
+            var thunder = _stats.Has(RunPerk.ThunderRoll);
+            Jump(bullet, source, origin, damage, thunder ? 10 : 7, 7f, 0.75f,
+                thunder ? _electrified : null, electric: true);
+        }
+
+        private void Jump(Bullet bullet, CombatTarget source, Vector2 from, float damage,
+            int jumps, float range, float falloff, StatusDefinition status, bool electric)
+        {
+            _jumpTargets[0] = source;
+            _jumpPoints[0] = from;
+            var count = 1;
+            damage *= _upgrades?.DamageFactor(bullet.Weapon) ?? 1f;
+            while (count <= jumps)
+            {
+                var next = FindJumpTarget(from, bullet.Floor, range, count);
+                if (!next.IsValid) break;
+                var point = _targets.PositionOf(next);
+                _jumpTargets[count] = next;
+                _jumpPoints[count] = point;
+                count++;
+                damage *= falloff;
+                var killed = _targets.Damage(next, damage, (point - from).normalized, null, PlayerDamage.Weapon);
+                if (!killed && status != null) _statuses?.Apply(next, status, 3f);
+                from = point;
+            }
+
+            if (count == 1) return;
+            if (status != null && _targets.IsAlive(source)) _statuses?.Apply(source, status, 3f);
+            if (electric) _stats.ElectricChainCooldown = 3f;
+            CardJumped?.Invoke(new ReadOnlySpan<Vector2>(_jumpPoints, 0, count), bullet.Floor, electric);
+        }
+
+        private CombatTarget FindJumpTarget(Vector2 from, int floor, float range, int visited)
+        {
+            _targets.Collect(from, range, floor, _jumpCandidates);
+            var best = CombatTarget.None;
+            var bestDistance = range * range;
+            foreach (var candidate in _jumpCandidates)
+            {
+                if (candidate.Agent < 0 || !_targets.IsAlive(candidate) ||
+                    Array.IndexOf(_jumpTargets, candidate, 0, visited) >= 0) continue;
+                var point = _targets.PositionOf(candidate);
+                var distance = (point - from).sqrMagnitude;
+                if (distance > bestDistance || (best.IsValid && distance == bestDistance) ||
+                    !_targets.IsClear(from, point, floor)) continue;
+                best = candidate;
+                bestDistance = distance;
+            }
+            return best;
         }
 
         /// <summary>Removes every bullet (level stop).</summary>

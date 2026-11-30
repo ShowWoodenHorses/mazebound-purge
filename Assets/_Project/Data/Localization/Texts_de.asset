@@ -536,6 +536,20 @@ MonoBehaviour:
   - card.card_cluster.text
   - card.card_inferno
   - card.card_inferno.text
+  - card.card_ignite
+  - card.card_ignite.text
+  - card.card_cold_steel
+  - card.card_cold_steel.text
+  - card.card_payback
+  - card.card_payback.text
+  - card.card_circular_defense
+  - card.card_circular_defense.text
+  - card.card_defensive_pulse
+  - card.card_defensive_pulse.text
+  - card.card_reserve_medkit
+  - card.card_reserve_medkit.text
+  - card.card_field_surgeon
+  - card.card_field_surgeon.text
   - cards.evolution_mark
   - cards.guide
   - cards.guide.all
@@ -586,6 +600,56 @@ MonoBehaviour:
   - throwable.mini_turret
   - hint.decoy
   - hint.mini_turret
+  - card.card_ricochet_rounds
+  - card.card_ricochet_rounds.text
+  - card.card_electric_chain
+  - card.card_electric_chain.text
+  - card.card_through_shot
+  - card.card_through_shot.text
+  - card.card_sniper_calculation
+  - card.card_sniper_calculation.text
+  - card.card_fire_ricochet
+  - card.card_fire_ricochet.text
+  - card.card_thunder_roll
+  - card.card_thunder_roll.text
+  - card.card_armor_piercing_line
+  - card.card_armor_piercing_line.text
+  - card.card_decoy_grenade
+  - card.card_decoy_grenade.text
+  - card.card_shrapnel_belt
+  - card.card_shrapnel_belt.text
+  - card.card_ammo_in_the_fire
+  - card.card_ammo_in_the_fire.text
+  - card.card_tripwire
+  - card.card_tripwire.text
+  - card.card_supply_route
+  - card.card_supply_route.text
+  - card.card_breakthrough
+  - card.card_breakthrough.text
+  - hint.armed_tripwire
+  - hint.supply_reload
+  - card.card_false_target
+  - card.card_false_target.text
+  - card.card_freeze_frame
+  - card.card_freeze_frame.text
+  - card.card_blind_spot
+  - card.card_blind_spot.text
+  - card.card_broken_order
+  - card.card_broken_order.text
+  - card.card_epidemic
+  - card.card_epidemic.text
+  - card.card_target_swap
+  - card.card_target_swap.text
+  - hint.reload_decoy
+  - card.card_intercept
+  - card.card_intercept.text
+  - card.card_wall_piercing_shot
+  - card.card_wall_piercing_shot.text
+  - card.card_return_bullet
+  - card.card_return_bullet.text
+  - card.card_reverse_wall_shot
+  - card.card_reverse_wall_shot.text
+  - hint.wall_piercing_shot
   _texts:
   - Deutsch
   - Tagesaufgaben
@@ -1166,6 +1230,25 @@ MonoBehaviour:
   - Inferno
   - 'Evolution: Brennende Monster explodieren beim Tod und verursachen 60 Schaden
     in 1,5 m Radius.'
+  - "Entz\xFCnden"
+  - "Kugeltreffer setzen \xFCberlebende Monster mit {0}% Chance f\xFCr 3 s in Brand."
+  - Kalter Stahl
+  - "Kritische Kugeltreffer verlangsamen \xDCberlebende f\xFCr {0} s."
+  - Vergeltung
+  - "Unter 30% LP heilt jeder f\xFCnfte Abschuss 35 LP. Ab 30% wird der Z\xE4hler
+    zur\xFCckgesetzt."
+  - Rundumabwehr
+  - "Nahkampfabsch\xFCsse sto\xDFen Gegner im Umkreis von 2 m um das Ziel zur\xFCck.
+    5 s Abklingzeit."
+  - Abwehrimpuls
+  - "Nach einem \xFCberlebten Treffer werden Gegner in 2,5 m zur\xFCckgesto\xDFen.
+    12 s Abklingzeit."
+  - Reserve-Medikit
+  - "Bei vollen LP ein Medikit aufheben. Es wird nach einem \xFCberlebten Treffer
+    genutzt, wenn mindestens 60 LP fehlen."
+  - Feldchirurg
+  - "Entwicklung. \xDCbersch\xFCssige Heilung durch Absch\xFCsse baut einen Schild
+    bis zu 10% der maximalen LP auf."
   - "\u25C6"
   - "Karten\xFCbersicht"
   - Alle Karten
@@ -1222,4 +1305,77 @@ MonoBehaviour:
   - "Mini-Gesch\xFCtz"
   - "Wirf einen K\xF6der, um gew\xF6hnliche Monster in der N\xE4he abzulenken."
   - "Wirf ein Mini-Gesch\xFCtz. Es feuert auf das n\xE4chste sichtbare Monster."
+  - "Querschl\xE4ger"
+  - "Die mittlere Kugel springt mit {0}% Chance auf sichtbare Monster \xFCber. Jede
+    Stufe erlaubt einen weiteren Sprung."
+  - Kettenblitz
+  - "Kugeltreffer springen mit 6% Chance auf bis zu 7 weitere Monster \xFCber, je
+    bis zu 7 m. Der Schaden sinkt. Abklingzeit 3 s."
+  - Durchschuss
+  - "Einer von jeweils {0} Sch\xFCssen durchdringt einen weiteren Gegner."
+  - "Scharfsch\xFCtzenkalk\xFCl"
+  - Kugeln verursachen ab 8 m Flugstrecke {0}% mehr Schaden.
+  - "Feuerquerschl\xE4ger"
+  - "Entwicklung. Monster, die einen Querschl\xE4ger \xFCberleben, brennen 3 s lang."
+  - Donnergrollen
+  - "Entwicklung. Der Kettenblitz trifft bis zu 10 weitere Monster und elektrisiert
+    \xDCberlebende 3 s lang."
+  - Panzerbrechende Linie
+  - Entwicklung. Ein Durchschuss durchdringt zwei weitere Gegner, wenn er vor dem
+    ersten Treffer mindestens 8 m fliegt.
+  - "K\xF6dergranate"
+  - "Eine Standardgranate zieht \xFCberlebende Monster im Umkreis von 3 m zur Explosionsmitte."
+  - "Splitterg\xFCrtel"
+  - Eine Standardgranate, die mindestens 4 verschiedene Monster trifft, wird erstattet.
+    Einmal pro Welle.
+  - Munition im Feuer
+  - "Eine Standardgranate sprengt ein Munitionspaket, das zu keiner deiner Waffen
+    passt. Die kleine Explosion l\xF6st keine weiteren aus."
+  - Stolperdraht
+  - "Zwei Standardgranaten in Folge im Abstand von bis zu {0} m spannen einen Draht
+    bei freier Strecke. Das erste Monster, das ihn kreuzt, erleidet 40 Schaden und
+    rei\xDFt ihn."
+  - Nachschubroute
+  - Sammle in 10 s Munition von 3 verschiedenen Punkten, um einmal ohne Reserveverbrauch
+    nachzuladen. Einmal speicherbar.
+  - Durchbruch
+  - "Entwicklung. Wenn der Splitterg\xFCrtel eine Granate erstattet, verursacht der
+    n\xE4chste Nahkampfangriff binnen 8 s 75% mehr Schaden und st\xF6\xDFt Gegner
+    zur\xFCck."
+  - "Locke ein Monster \xFCber den Draht. Er verschwindet am Wellenende oder wenn
+    du einen neuen spannst."
+  - Das kostenlose Nachladen ist bereit. Es funktioniert auch ohne Reservemunition.
+  - Falsches Ziel
+  - "Beim Nachladen eines leeren Magazins lenkt ein K\xF6der nahe gew\xF6hnliche
+    Monster {0} s ab. Abklingzeit: 15 s."
+  - Standbild
+  - "Ein Treffer beim Ausholen eines Offiziers verz\xF6gert den Schuss um 0,8 s,
+    einmal pro Angriff."
+  - Toter Winkel
+  - "Gegner f\xFChren Nahkampfschl\xE4ge in der urspr\xFCnglichen Richtung aus. Ein
+    Fehlschlag verl\xE4ngert die Erholung um 1 s."
+  - Unterbrochener Befehl
+  - "T\xF6tet eine Kugel einen Offizier, verlieren bis zu 3 der n\xE4chsten gew\xF6hnlichen
+    Monster ihr Ziel und verstreuen sich 2 s lang."
+  - Epidemie
+  - "Stirbt ein vergiftetes Monster, \xFCbertr\xE4gt es Gift auf bis zu {0} Monster
+    in 2 m Entfernung. Das Gift breitet sich nur einmal aus."
+  - Zielwechsel
+  - "Sieht ein Offizier den K\xF6der von Falsches Ziel, wenn Standbild seinen Schuss
+    verz\xF6gert, schie\xDFt er auf den K\xF6der."
+  - "Entferne dich vom K\xF6der, solange er nahe Monster ablenkt."
+  - Abfangen
+  - "Eine Kugel zerst\xF6rt ein Monstergeschoss und wird verbraucht. Abklingzeit
+    6 / 4 / 2 s."
+  - Wanddurchschuss
+  - "Jeder 8. / 6. / 4. Schuss kann eine d\xFCnne Wand durchdringen und beh\xE4lt
+    50 % Schaden."
+  - "R\xFCckkehrende Kugel"
+  - "Erreicht eine Kugel ohne Treffer ihre maximale Reichweite, kehrt sie um und
+    verursacht beim ersten Treffer 50 % Schaden. W\xE4nde halten sie auf."
+  - "R\xFCckw\xE4rtsdurchschuss"
+  - Eine Kugel, die eine Wand durchdrungen hat, kehrt auch nach einem Treffer um.
+    Sie kann dieselbe Wand erneut durchqueren und dasselbe Ziel zweimal treffen.
+  - "Der Wanddurchschuss passiert in Schussrichtung eine ein Feld dicke Wand. Geschlossene
+    T\xFCren und dickere W\xE4nde halten die Kugel auf."
   _missing: []

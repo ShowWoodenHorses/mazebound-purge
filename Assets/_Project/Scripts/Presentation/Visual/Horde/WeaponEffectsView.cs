@@ -12,9 +12,11 @@ using Purge.Gameplay.Effects;
 using Purge.Gameplay.Horde;
 using Purge.Gameplay.Level;
 using Purge.Gameplay.Player;
+using Purge.Gameplay.Throwing;
 using Purge.Gameplay.Visibility;
 using Purge.Gameplay.Weapons;
 using UnityEngine;
+using UnityEngine.AddressableAssets;
 using UnityEngine.Rendering;
 
 namespace Purge.Presentation.Visual.Horde
@@ -49,6 +51,7 @@ namespace Purge.Presentation.Visual.Horde
 
         private readonly LevelData _level;
         private readonly PlayerCombat _combat;
+        private readonly GrenadeTripwire _tripwire;
         private readonly UpgradeCombat _upgrades;
         private readonly PlayerSystem _player;
         private readonly BulletSystem _bullets;
@@ -126,7 +129,8 @@ namespace Purge.Presentation.Visual.Horde
             StatusSystem statuses = null, HordeSystem horde = null, CombatVisualDefinition visual = null,
             PackEffectsPlayer packEffects = null, PackEmitters emitters = null, UpgradeCombat upgrades = null,
             PlayerWeaponPresenter weaponView = null, SmokeScreen smoke = null,
-            Purge.Core.Content.ContentCatalog content = null, Purge.Gameplay.Run.RunDamage runDamage = null)
+            Purge.Core.Content.ContentCatalog content = null, Purge.Gameplay.Run.RunDamage runDamage = null,
+            GrenadeTripwire tripwire = null)
         {
             _emitters = emitters; _upgrades=upgrades;
             _visual = visual;
@@ -145,6 +149,7 @@ namespace Purge.Presentation.Visual.Horde
             _smoke = smoke;
             _content = content;
             _runDamage = runDamage;
+            _tripwire = tripwire;
         }
 
         public LevelLoadStage Stage => LevelLoadStage.SpawnZombies;
@@ -238,6 +243,7 @@ namespace Purge.Presentation.Visual.Horde
             _combat.Attacked += OnAttacked;
             _bullets.Exploded += OnExploded;
             _bullets.Ended += OnBulletEnded;
+            _bullets.CardJumped += OnCardJumped;
             if(_upgrades!=null)_upgrades.Ricochet+=OnRicochet;
             if (_effects != null)
             {
@@ -437,6 +443,7 @@ namespace Purge.Presentation.Visual.Horde
         {
             DrawStunStars();
             DrawWeaponMarkers();
+            DrawTripwire();
             if (_boltMesh == null || _boltLeft <= 0f || _boltCount < 2 || _boltFloor != _player.Floor) return;
 
             if (_energyCore != null)
@@ -546,6 +553,17 @@ namespace Purge.Presentation.Visual.Horde
                 _player.Floor * GridPosition.FloorHeight + GunHeight);
         }
 
+        private void DrawTripwire()
+        {
+            if (_groundQuad == null || _tripwire == null) return;
+            var state = _tripwire.State;
+            if (!state.Armed || state.Floor != _player.Floor ||
+                !Visible((state.Start + state.End) * 0.5f, state.Floor)) return;
+            var height = state.Floor * GridPosition.FloorHeight + 0.12f;
+            DrawEnergyLine(AtHeight(state.Start, height), AtHeight(state.End, height), 0.05f,
+                new Color(1f, 0.62f, 0.22f), false);
+        }
+
         private static Vector3 AtHeight(Vector2 point, float height) => new Vector3(point.x, height, point.y);
 
         private void DrawEnergyLine(Vector3 from, Vector3 to, float width, Color color, bool jagged)
@@ -651,6 +669,7 @@ namespace Purge.Presentation.Visual.Horde
                 _combat.Attacked -= OnAttacked;
                 _bullets.Exploded -= OnExploded;
                 _bullets.Ended -= OnBulletEnded;
+                _bullets.CardJumped -= OnCardJumped;
                 if(_upgrades!=null)_upgrades.Ricochet-=OnRicochet;
                 if (_effects != null)
                 {
@@ -731,8 +750,26 @@ namespace Purge.Presentation.Visual.Horde
             PlayChainHits(weapon,new ReadOnlySpan<Vector2>(_bolt,0,2));
         }
 
+        private void OnCardJumped(ReadOnlySpan<Vector2> points, int floor, bool electric)
+        {
+            _chainMuzzlePending = false;
+            _boltFloor = floor;
+            _boltHeight = GunHeight + floor * GridPosition.FloorHeight;
+            _boltCount = points.Length;
+            points.CopyTo(_bolt);
+            _boltLeft = BoltTime;
+            PlayChainHits(electric ? _visual?.ChainHit : _visual?.TargetHit, points);
+        }
+
         private void OnBulletEnded(Bullet bullet, Vector2 point, BulletEnd reason)
         {
+            if (reason == BulletEnd.Intercepted)
+            {
+                _packEffects?.Play(_visual?.TargetHit, AtHeight(point, GunHeight + bullet.Floor * GridPosition.FloorHeight),
+                    Quaternion.identity, floor: bullet.Floor);
+                return;
+            }
+
             if (reason == BulletEnd.Cleared || bullet.Weapon?.Effects?.ElectricProjectile != true) return;
             _plasmaFloor = bullet.Floor;
             _plasmaEnd = AtHeight(point, GunHeight + bullet.Floor * GridPosition.FloorHeight);
@@ -808,9 +845,11 @@ namespace Purge.Presentation.Visual.Horde
             _visual != null && _packEffects != null && _packEffects.IsLoaded(_visual.StreamOf(weapon));
 
         /// <summary>A flash of the pack on every monster the bolt hit (the first point is the gun).</summary>
-        private void PlayChainHits(WeaponDefinition weapon, ReadOnlySpan<Vector2> points)
+        private void PlayChainHits(WeaponDefinition weapon, ReadOnlySpan<Vector2> points) =>
+            PlayChainHits(_visual?.ChainHitOf(weapon), points);
+
+        private void PlayChainHits(AssetReferenceGameObject look, ReadOnlySpan<Vector2> points)
         {
-            var look = _visual?.ChainHitOf(weapon);
             if (look == null || _packEffects == null) return;
             for (var i = 1; i < points.Length; i++)
                 _packEffects.Play(look, AtHeight(points[i], GunHeight + _boltFloor * GridPosition.FloorHeight),

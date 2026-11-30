@@ -135,7 +135,7 @@ namespace Purge.Presentation.UI
             _ui.Pause.DebugFailClicked += _flow.FailLevel;
             _ui.Pause.CheatsClicked += OpenCheats;
             if (_ui.Character != null) _ui.Character.CardGuideClicked += OpenCardGuide;
-            _ui.Pause.CardGuideClicked += OpenCardGuide;
+            if (_ui.Cards != null) _ui.Cards.CardGuideClicked += OpenCardGuide;
             if (_ui.CardGuide != null) _ui.CardGuide.BackClicked += OnCardGuideBack;
             if (_pauseController != null) _pauseController.ClosePauseOverlay = CloseCardGuide;
             if (_ui.Cheats != null)
@@ -211,7 +211,7 @@ namespace Purge.Presentation.UI
             _ui.Pause.DebugFailClicked -= _flow.FailLevel;
             _ui.Pause.CheatsClicked -= OpenCheats;
             if (_ui.Character != null) _ui.Character.CardGuideClicked -= OpenCardGuide;
-            _ui.Pause.CardGuideClicked -= OpenCardGuide;
+            if (_ui.Cards != null) _ui.Cards.CardGuideClicked -= OpenCardGuide;
             if (_ui.CardGuide != null) _ui.CardGuide.BackClicked -= OnCardGuideBack;
             if (_pauseController != null) _pauseController.ClosePauseOverlay = null;
             if (_ui.Cheats != null)
@@ -236,7 +236,8 @@ namespace Purge.Presentation.UI
         {
             var menu = state == GameFlowState.MainMenu;
             var paused = state == GameFlowState.Paused;
-            if (!paused && !menu) _cardGuideOpen = false;
+            var cards = state == GameFlowState.Cards;
+            if (!cards && !menu) _cardGuideOpen = false;
             _ui.CardGuide?.Configure(_shared?.Cards, _texts);
             _ui.CardGuide?.SetVisible(_cardGuideOpen);
             var loading = state == GameFlowState.None || state == GameFlowState.Initializing || state == GameFlowState.Loading;
@@ -284,7 +285,7 @@ namespace Purge.Presentation.UI
             _ui.Result.SetVisible(result);
             _ui.Error.SetVisible(error);
             _ui.Map.SetVisible(state == GameFlowState.Map);
-            if (_ui.Cards != null) _ui.Cards.SetVisible(state == GameFlowState.Cards);
+            if (_ui.Cards != null) _ui.Cards.SetVisible(cards && !_cardGuideOpen);
             if (_ui.Death != null) _ui.Death.SetVisible(state == GameFlowState.Death);
             if (_ui.Confirm != null && (_ui.Confirm.IsOpen || _ui.Confirm.IsVisible)) _ui.Confirm.Close();
             if (_ui.Tutorial != null)
@@ -335,11 +336,11 @@ namespace Purge.Presentation.UI
         private void OpenCardGuide()
         {
             if (_ui.CardGuide == null || _shared?.Cards == null) return;
-            var paused = _flow.State == GameFlowState.Paused;
-            if (!paused && (_flow.State != GameFlowState.MainMenu || !_characterOpen)) return;
+            var cards = _flow.State == GameFlowState.Cards;
+            if (!cards && (_flow.State != GameFlowState.MainMenu || !_characterOpen)) return;
             _cardGuideOpen = true;
             Show(_flow.State);
-            _ui.CardGuide.Open(paused ? (Func<Purge.Core.Cards.CardDefinition, int>)_flow.RunCardLevel : null);
+            _ui.CardGuide.Open(cards ? (Func<Purge.Core.Cards.CardDefinition, int>)_flow.RunCardLevel : null);
         }
 
         private void OnCardGuideBack() => CloseCardGuide();
@@ -349,6 +350,7 @@ namespace Purge.Presentation.UI
             if (!_cardGuideOpen) return false;
             _cardGuideOpen = false;
             Show(_flow.State);
+            if (_flow.State == GameFlowState.Cards) _ui.Cards?.Refresh();
             return true;
         }
 

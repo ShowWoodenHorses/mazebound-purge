@@ -31870,6 +31870,55 @@ MonoBehaviour:
       _offset: {x: 0, y: 0}
       _height: 0
       _yaw: 142
+    - _cell:
+        _x: 8
+        _y: 40
+        _floor: 0
+      _offset: {x: 0.27, y: -0.39}
+      _height: 0
+      _yaw: 48
+    - _cell:
+        _x: 9
+        _y: 40
+        _floor: 0
+      _offset: {x: 0.27, y: -0.42}
+      _height: 0
+      _yaw: 117
+    - _cell:
+        _x: 10
+        _y: 40
+        _floor: 0
+      _offset: {x: 0.22, y: -0.32}
+      _height: 0
+      _yaw: 230
+    - _cell:
+        _x: 11
+        _y: 40
+        _floor: 0
+      _offset: {x: 0.3, y: 0.29}
+      _height: 0
+      _yaw: 27
+    - _cell:
+        _x: 12
+        _y: 40
+        _floor: 0
+      _offset: {x: -0.28, y: 0.42}
+      _height: 0
+      _yaw: 166
+    - _cell:
+        _x: 8
+        _y: 39
+        _floor: 0
+      _offset: {x: 0.38, y: -0.13}
+      _height: 0
+      _yaw: 82
+    - _cell:
+        _x: 11
+        _y: 39
+        _floor: 0
+      _offset: {x: -0.38, y: -0.14}
+      _height: 0
+      _yaw: 311
     _objectPlacements: []
     _objectAssignments: []
     _objectOverrides: []

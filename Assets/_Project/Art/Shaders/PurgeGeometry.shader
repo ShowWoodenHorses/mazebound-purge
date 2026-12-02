@@ -88,10 +88,16 @@ Shader "Purge/Geometry"
             {
                 // The editor-baked mask covers the whole floor in world space.
                 half4 detail = tex2D(_PurgeGroundDetail, (worldPos.xz + 0.5) * _PurgeGroundSize.xy);
-                half meadow = PurgeDriftNoise(worldPos.xz * 0.37 + 23.6);
-                half3 moss = lerp(half3(0.055, 0.091, 0.028), half3(0.19, 0.25, 0.068), meadow);
-                moss *= lerp(0.57, 1.4, groundSample.a);
-                albedo = lerp(albedo, moss, surface * 0.88);
+                half meadow = PurgeDriftNoise(worldPos.xz * 0.47 + 23.6);
+                half mossPatch = smoothstep(0.48, 0.73, meadow + (noise - 0.5) * 0.28);
+                half3 grass = lerp(half3(0.105, 0.132, 0.054), half3(0.041, 0.066, 0.029), mossPatch);
+                grass *= lerp(0.46, 1.51, groundSample.a);
+                // Reuse the canopy coverage for irregular patches of leaves and needles.
+                half litterEdge = (noise - 0.5) * 0.36 + (groundSample.a - 0.55) * 0.22;
+                half litterCover = smoothstep(0.14, 0.49, detail.r + litterEdge);
+                half3 litter = groundSample.rgb * half3(0.68, 0.65, 0.48);
+                litter *= lerp(0.74, 1.28, groundSample.a);
+                albedo = lerp(albedo, lerp(grass, litter, litterCover), surface);
                 ground *= lerp(0.81, 1.12, noise);
                 ground *= 1 - 0.55 * detail.g;
                 ground = lerp(ground, half3(0.105, 0.125, 0.118), detail.b * 0.78);

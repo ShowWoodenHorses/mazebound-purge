@@ -23,7 +23,7 @@ class Mesh:
         for i in range(1, len(points) - 1):
             self.triangles.append(((points[0], points[i], points[i + 1]), (uv[0], uv[i], uv[i + 1])))
 
-    def tube(self, centers, radii, sides, phase=0.0, caps=()):
+    def tube(self, centers, radii, sides, phase=0.0, caps=(), bark_rim=False, moss=False):
         centers = np.array(centers)
         forward = centers[-1] - centers[0]
         forward /= np.linalg.norm(forward)
@@ -37,18 +37,34 @@ class Mesh:
         # Alternate irregularities keep cuts, bark and broken branches visibly faceted.
         ratio = np.array([1.0, 0.88, 1.07, 0.92, 1.03, 0.94][:sides])
         rings = [center + radius * direction * ratio[:, None] for center, radius in zip(centers, radii)]
+        if bark_rim:
+            rings[-1][:, 1] += [0.010, -0.013, 0.004, 0.014, -0.010, 0.006]
         for k, (base, top) in enumerate(zip(rings, rings[1:])):
             for i in range(sides):
                 j = (i + 1) % sides
                 strip = (i * 3) % 8
                 a, b = 0.08 + 0.072 * strip, 0.40 + 0.072 * strip
                 v0, v1 = 0.12 + 0.76 * k / (len(rings) - 1), 0.12 + 0.76 * (k + 1) / (len(rings) - 1)
+                moss_panel = moss and k == 0 and min(direction[i, 1], direction[j, 1]) > 0.35
                 self.face((base[i], base[j], top[j], top[i]),
-                          [atlas(0, u, v) for u, v in ((a, v0), (b, v0), (b, v1), (a, v1))],
+                          [atlas(2 if moss_panel else 0, u, v)
+                           for u, v in ((a, v0), (b, v0), (b, v1), (a, v1))],
                           direction[i] + direction[j])
         for end in caps:
+            cap = rings[end]
+            cap_direction = forward if end == -1 else -forward
+            inset = 0.84 if bark_rim else 1.0
+            inner = cap.mean(axis=0) + inset * (cap - cap.mean(axis=0))
+            if bark_rim:
+                for i in range(sides):
+                    j = (i + 1) % sides
+                    u = 0.12 + i * 0.09
+                    self.face((cap[i], cap[j], inner[j], inner[i]),
+                              [atlas(0, a, b) for a, b in
+                               ((u, 0.49), (u + 0.25, 0.49), (u + 0.25, 0.55), (u, 0.55))],
+                              cap_direction)
             uv = [atlas(1, 0.5 + 0.43 * u, 0.5 + 0.43 * v) for u, v in circle * ratio[:, None]]
-            self.face(rings[end], uv, forward if end == -1 else -forward)
+            self.face(inner, uv, cap_direction)
 
     def shrub_lobe(self, center, size, sides, phase, tint, seed):
         rng = np.random.default_rng(seed)
@@ -91,9 +107,12 @@ def bake_atlas():
     y, x = np.indices((64, 32))
     fine = rng.normal(0, 1.8, x.shape)
     bark = 6 * np.sin(x * 1.22 + 0.6 * np.sin(y * 0.11)) + 4.5 * np.sin(x * 0.57 + y * 0.04)
-    radius = np.hypot((x - 15.5) / 13.8, (y - 31.5) / 29.5)
-    growth = 8 * np.cos(26 * radius + 1.4 * np.sin(x * 0.22)) - 7 * radius
-    growth -= 12 * ((radius > 0.84) & (radius < 0.92))
+    dx, dy = (x - 13.5) / 13.8, (y - 33.5) / 29.5
+    angle = np.arctan2(dy, dx)
+    radius = np.hypot(dx, dy) * (1 + 0.13 * np.sin(3 * angle) + 0.07 * np.cos(5 * angle))
+    growth = -24 * np.maximum(0, np.cos(21 * radius + 0.46 * np.sin(2 * angle))) ** 3 - 10 * radius
+    crack = (dx > 0.18) & (np.abs(dy + 0.23 * dx + 0.05 * np.sin(dx * 9)) < 0.06)
+    growth -= 23 * crack
     leaves = 5 * np.sin(x * 0.37 + y * 0.29) + 3 * np.sin(x * 0.76 - y * 0.45)
     for _ in range(165):
         cx, cy = rng.uniform([0, 0], [32, 64])
@@ -102,7 +121,7 @@ def bake_atlas():
         length = (dx * np.cos(angle) + dy * np.sin(angle)) / rng.uniform(1.0, 2.8)
         width = (dx * np.sin(angle) - dy * np.cos(angle)) / rng.uniform(0.55, 1.15)
         leaves += rng.uniform(-12, 19) * np.clip(1 - length**2 - width**2, 0, 1)
-    colors = [(94, 65, 42), (176, 127, 77), (60, 85, 37), (106, 130, 53)]
+    colors = [(94, 65, 42), (157, 113, 72), (60, 85, 37), (106, 130, 53)]
     tiles = [np.array(color) + (value + fine)[..., None] for color, value in
              zip(colors, (bark, growth, leaves, leaves))]
     gravel = 19 * np.sin(x * 0.24) + 2.4 * fine
@@ -115,7 +134,7 @@ def bake_atlas():
 def main():
     stump = Mesh()
     stump.tube([(0., 0.02, 0.), (0.02, 0.12, -0.02), (0.035, 0.39, -0.01)],
-               [0.29, 0.22, 0.192], 6, phase=0.3, caps=(-1,))
+               [0.29, 0.22, 0.192], 6, phase=0.3, caps=(-1,), bark_rim=True)
     for angle, length in ((0.15, 0.43), (2.33, 0.38), (4.38, 0.41)):
         x, z = np.cos(angle), np.sin(angle)
         stump.face(tuple(np.array(p) for p in ((x * 0.12, 0.19, z * 0.12),
@@ -128,7 +147,7 @@ def main():
 
     log = Mesh()
     log.tube([(-0.75, 0.17, -0.09), (-0.25, 0.15, -0.045), (0.73, 0.12, 0.04)],
-             [0.18, 0.145, 0.081], 6, phase=0.32, caps=(0, -1))
+             [0.18, 0.145, 0.081], 6, phase=0.32, caps=(0, -1), moss=True)
     log.tube([(-0.34, 0.18, 0.015), (-0.15, 0.26, 0.36)],
              [0.068, 0.026], 4, phase=0.5, caps=(-1,))
     log.tube([(0.21, 0.13, -0.035), (0.48, 0.19, -0.31)],
@@ -166,16 +185,24 @@ def main():
     twigs.save("ForestTwigs")
 
     fern = Mesh()
-    for i, length in enumerate((0.31, 0.27, 0.34, 0.23, 0.29, 0.25, 0.32)):
-        angle = i * 2 * np.pi / 7
+    for i, length in enumerate((0.39, 0.31, 0.41, 0.29, 0.37, 0.34)):
+        angle = i * 2 * np.pi / 6 + (0.18 if i % 2 else -0.07)
         axis = np.array([np.cos(angle), 0., np.sin(angle)])
         side = np.array([-axis[2], 0., axis[0]])
-        stem = axis * 0.035 + [0, 0.032, 0]
-        shoulder = axis * (length * 0.50) + [0, 0.16 + 0.018 * (i % 3), 0]
-        tip = axis * length + [0, 0.070, 0]
-        fern.face((stem, shoulder + side * 0.049, tip, shoulder - side * 0.042),
+        arch = 0.15 + 0.025 * (i % 3)
+        def stem(t):
+            return axis * t * length + [0, 0.035 + arch * np.sin(t * np.pi * 0.92), 0]
+        start, middle, tip = (stem(t) for t in (0.08, 0.58, 1))
+        fern.face((start, middle + side * 0.017, tip, middle - side * 0.017),
                   [atlas(2, 0.22, 0.15), atlas(3, 0.17, 0.51),
                    atlas(3, 0.50, 0.84), atlas(3, 0.75, 0.50)], [0, 1, 0])
+        for t, width in ((0.25, 0.077), (0.43, 0.079), (0.61, 0.064), (0.78, 0.042)):
+            for handedness in (-1, 1):
+                base = stem(t)
+                edge = base + side * (width * handedness) + axis * 0.043 + [0, -0.014, 0]
+                fern.face((base, stem(t + 0.14), edge),
+                          [atlas(2, 0.32, 0.44), atlas(3, 0.56, 0.77), atlas(3, 0.77, 0.57)],
+                          [0, 1, 0])
     fern.save("ForestFern")
     bake_atlas()
 

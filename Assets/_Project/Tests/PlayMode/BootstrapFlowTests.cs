@@ -17,10 +17,12 @@ using Purge.Core.Grid;
 using Purge.Core.Level;
 using Purge.Core.Navigation;
 using Purge.Core.Visual;
+using Purge.Gameplay.Combat;
 using Purge.Gameplay.Doors;
 using Purge.Gameplay.Level;
 using Purge.Gameplay.Pickups;
 using Purge.Gameplay.Player;
+using Purge.Gameplay.Run;
 using Purge.Gameplay.Visibility;
 using Purge.Presentation.Localization;
 using Purge.Presentation.Map;
@@ -183,6 +185,50 @@ namespace Purge.Tests.PlayMode
             Assert.That(loginReward.interactable, Is.False);
             ButtonNamed(ui.Tasks, "Back").onClick.Invoke();
             Assert.That(ui.MainMenu.IsVisible, Is.True);
+        });
+
+        [UnityTest]
+        public IEnumerator SecondBarrel_IsBesideWeaponsAndEquipsTheSelectedWeapon() => Async(async () =>
+        {
+            var save = _container.Resolve<SaveService>().Data;
+            save.CharacterNodes.Add("SecondBarrel");
+            save.Money = 10000;
+            save.Run = null;
+            save.Loadout = null;
+            save.Arsenal.Add(new OwnedItem { Id = "desert" });
+
+            var ui = _container.Resolve<UIRoot>();
+            ui.MainMenu.GetComponentsInChildren<Button>(true).Single(button => button.name == "PlayButton").onClick.Invoke();
+            var labels = ui.RunSetup.GetComponentsInChildren<TMPro.TMP_Text>(true);
+            var texts = _container.Resolve<LocalizationService>();
+            var boosterName = texts.Get(TextKeys.BoosterPrefix + "booster_second_barrel");
+            var booster = labels.Single(label => label.name == "Name" && label.text == boosterName)
+                .GetComponentInParent<Button>();
+            var secondName = labels.Single(label => label.name == "SelectedSecondTitle");
+            Assert.That(booster.transform.parent, Is.SameAs(secondName.transform.parent.parent));
+            Assert.That(booster.interactable, Is.True);
+            Assert.That(secondName.gameObject.activeInHierarchy, Is.False);
+            booster.onClick.Invoke();
+            Assert.That(secondName.gameObject.activeInHierarchy, Is.True);
+
+            var preparation = _container.Resolve<RunPreparation>();
+            var weapons = new List<WeaponDefinition>();
+            preparation.GetStartWeapons(weapons);
+            var desert = weapons.FindIndex(weapon => weapon.Id == "desert");
+            Assert.That(desert, Is.GreaterThanOrEqualTo(0));
+            var choices = ui.RunSetup.GetComponentsInChildren<Button>()
+                .Where(button => button.transform.parent.name == "SecondWeapons").ToArray();
+            Assert.That(choices.Single(button => button.name == "Item0").interactable, Is.False);
+            choices.Single(button => button.name == "Item" + (desert + 1)).onClick.Invoke();
+            Assert.That(secondName.text, Is.EqualTo(texts.Get(TextKeys.WeaponPrefix + "desert")));
+
+            ui.RunSetup.GetComponentsInChildren<Button>(true).Single(button => button.name == "FightButton").onClick.Invoke();
+            await WaitFor(() => _flow.State == GameFlowState.Playing || _flow.State == GameFlowState.Error);
+            Assert.That(_flow.State, Is.EqualTo(GameFlowState.Playing), _flow.ErrorMessage);
+            var container = FindRoot<LevelLifetimeScope>(SceneManager.GetSceneByName(GameScene)).Container;
+            var slot = container.Resolve<Purge.Gameplay.Weapons.WeaponSystem>().Get(WeaponSlot.Second);
+            Assert.That(slot.Definition.Id, Is.EqualTo("desert"));
+            Assert.That(slot.Ammo, Is.GreaterThanOrEqualTo(slot.Definition.MagazineSize));
         });
 
         [UnityTest]
@@ -1293,6 +1339,42 @@ namespace Purge.Tests.PlayMode
         });
 
         [UnityTest]
+        public IEnumerator ReturnBullet_TracerTurnsAtRangeAndFollowsTheBulletBack() => Async(async () =>
+        {
+            await _flow.StartLevel("Level_Sandbox", new LevelLaunchOptions(startIndex: 0));
+            Assert.That(_flow.State, Is.EqualTo(GameFlowState.Playing), _flow.ErrorMessage);
+            var container = FindRoot<LevelLifetimeScope>(SceneManager.GetSceneByName(GameScene)).Container;
+            var cards = container.Resolve<CardSystem>();
+            cards.Apply(cards.Deck.Cards.Single(card => card.Id == "card_return_bullet"));
+            var player = container.Resolve<PlayerSystem>();
+            var targets = container.Resolve<CombatTargets>();
+            var bullets = container.Resolve<BulletSystem>();
+            var view = container.Resolve<CombatViewPresenter>();
+            var root = container.Resolve<LevelViewRoot>().transform;
+            var weapon = _container.Resolve<RunPreparation>().BaseWeapon;
+            const float range = 2.5f;
+            var origin = player.Position;
+            var direction = new[] { Vector2.up, Vector2.right, Vector2.down, Vector2.left }
+                .First(dir => targets.Segment(origin, origin + dir * range, player.Floor).Kind == CombatHitKind.None);
+            var bullet = bullets.Spawn(origin, direction, 10f, 1f, floor: player.Floor, range: range, weapon: weapon);
+            bullets.Tick(0.20f);
+            view.LateTick(0f);
+            var tracer = root.Cast<Transform>().Single(child => child.name == "Bullet" && child.gameObject.activeSelf);
+            var outbound = tracer.localPosition;
+
+            bullets.Tick(0.05f);
+            view.LateTick(0f);
+            Assert.That(bullet.Direction, Is.EqualTo(-direction));
+            Assert.That(tracer.gameObject.activeSelf, Is.True);
+            Assert.That(Vector3.Distance(tracer.localPosition,
+                outbound + new Vector3(direction.x, 0f, direction.y) * 0.5f), Is.LessThan(0.01f));
+
+            bullets.Tick(0.05f);
+            view.LateTick(0f);
+            Assert.That(Vector3.Distance(tracer.localPosition, outbound), Is.LessThan(0.01f));
+        });
+
+        [UnityTest]
         public IEnumerator CombatSandbox_ThrowsAndShowsBothTimedDeployables() => Async(async () =>
         {
             await _flow.StartLevel("Level_Sandbox", new LevelLaunchOptions(startIndex: 0));
@@ -1313,6 +1395,7 @@ namespace Purge.Tests.PlayMode
 
             sandbox.NextThrowable();
             Assert.That(throwing.Slot.Definition.Id, Is.EqualTo("mini_turret"));
+            var turretItem = throwing.Slot.Definition;
             await WaitFor(() => throwing.Cooldown <= 0f);
             var destination = throwing.Clamp(player.Position + Vector2.up * 3f);
             Assert.That(Vector2.Distance(destination, player.Position), Is.GreaterThan(1f));
@@ -1373,12 +1456,23 @@ namespace Purge.Tests.PlayMode
             await WaitFor(() => deployables.Turret.Remaining > 0f && turret.gameObject.activeSelf);
             Assert.That(deployables.Turret.Position, Is.EqualTo(destination));
             Assert.That(turret.localScale.x, Is.EqualTo(finalFlightScale).Within(0.01f));
+            var renderers = turret.GetComponentsInChildren<Renderer>();
+            var bounds = renderers[0].bounds;
+            foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
+            Assert.That(Mathf.Max(bounds.size.x, bounds.size.y, bounds.size.z), Is.GreaterThan(1.45f));
             Assert.That(flying.gameObject.activeSelf, Is.False);
             Assert.That(deployables.Decoy.Remaining, Is.GreaterThan(0f));
             await WaitFor(() => shotSeen);
             Assert.That(tracerAtMuzzle, Is.True, "The tracer starts at the muzzle and stays hidden until it has length.");
             Assert.That(tracerAfterMuzzle, Is.True, "The first visible tracer starts at the turret muzzle.");
             Assert.That(flashAtMuzzle, Is.True, "The flash appears at the muzzle immediately.");
+
+            var pickups = container.Resolve<PickupSystem>();
+            pickups.DropThrowable(destination, player.Floor, turretItem, count: 1, lifetime: 10f);
+            var groundTurret = root.Find("Drops").Cast<Transform>()
+                .Single(model => model.name == turretItem.Id && model.gameObject.activeSelf);
+            Assert.That(Vector3.Distance(groundTurret.localScale, Vector3.one * 1.4f), Is.LessThan(0.001f));
+            Assert.That(startScale, Is.EqualTo(1f).Within(0.001f));
             await _flow.ExitToMenu();
         });
 

@@ -72,13 +72,15 @@ namespace Purge.Gameplay.Spatial
 
     public readonly struct SegmentHit
     {
-        public SegmentHit(SegmentHitKind kind, float t, Vector2 point, GridPosition cell, ISpatialObject target)
+        public SegmentHit(SegmentHitKind kind, float t, Vector2 point, GridPosition cell, ISpatialObject target,
+            Vector2 wallNormal = default)
         {
             Kind = kind;
             T = t;
             Point = point;
             Cell = cell;
             Object = target;
+            WallNormal = wallNormal;
         }
 
         public SegmentHitKind Kind { get; }
@@ -92,6 +94,7 @@ namespace Purge.Gameplay.Spatial
         public GridPosition Cell { get; }
 
         public ISpatialObject Object { get; }
+        public Vector2 WallNormal { get; }
     }
 
     /// <summary>
@@ -223,7 +226,7 @@ namespace Purge.Gameplay.Spatial
         private SegmentHit QueryBlocker(Vector2 from, Vector2 to, int floor, GridPosition? ignoredWall)
         {
             var opacity = new LevelOpacity(_grid, _doors, CellFlags.BlocksBullets, ignoredWall);
-            var blocked = GridRaycast.Cast(from, to, opacity, out var wallT, out var wallCell, floor);
+            var blocked = GridRaycast.Cast(from, to, opacity, out var wallT, out var wallCell, out var wallNormal, floor);
             var delta = to - from;
 
             var nearestT = blocked ? wallT : float.PositiveInfinity;
@@ -233,6 +236,7 @@ namespace Purge.Gameplay.Spatial
                 blocked = true;
                 wallT = nearestT = edgeT;
                 wallCell = PlayerMovement.CellOf(from + delta * edgeT, floor);
+                wallNormal = Vector2.zero;
             }
 
             for (var i = 0; i < _shotBlockers.Count; i++)
@@ -241,10 +245,11 @@ namespace Purge.Gameplay.Spatial
                     blocked = true;
                     wallT = nearestT = blockT;
                     wallCell = PlayerMovement.CellOf(from + delta * blockT, floor);
+                    wallNormal = Vector2.zero;
                 }
 
             if (blocked)
-                return new SegmentHit(SegmentHitKind.Blocker, wallT, from + delta * wallT, wallCell, null);
+                return new SegmentHit(SegmentHitKind.Blocker, wallT, from + delta * wallT, wallCell, null, wallNormal);
             return new SegmentHit(SegmentHitKind.None, 1f, to, PlayerMovement.CellOf(to, floor), null);
         }
 

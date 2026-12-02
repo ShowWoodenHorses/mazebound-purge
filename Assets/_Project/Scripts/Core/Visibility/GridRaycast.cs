@@ -18,12 +18,19 @@ namespace Purge.Core.Visibility
         /// enters the blocking cell (0 when it starts inside one); 1 when not blocked.
         /// </summary>
         public static bool Cast<T>(Vector2 from, Vector2 to, in T opacity, out float hitT, out GridPosition hitCell,
+            int floor = 0) where T : IGridOpacity =>
+            Cast(from, to, opacity, out hitT, out hitCell, out _, floor);
+
+        /// <summary>Also reports the outward face normal, or zero when starting in an opaque cell.</summary>
+        public static bool Cast<T>(Vector2 from, Vector2 to, in T opacity, out float hitT, out GridPosition hitCell,
+            out Vector2 hitNormal,
             int floor = 0)
             where T : IGridOpacity
         {
             var cell = GridLineOfSight.CellOf(from.x, from.y, floor);
             hitT = 1f;
             hitCell = cell;
+            hitNormal = Vector2.zero;
             if (opacity.IsOpaque(cell))
             {
                 hitT = 0f;
@@ -44,13 +51,17 @@ namespace Purge.Core.Visibility
             for (var guard = Math.Abs(end.X - x) + Math.Abs(end.Y - y) + 2; guard > 0 && (x != end.X || y != end.Y); guard--)
             {
                 float t;
+                Vector2 normal;
                 if (Math.Abs(tMaxX - tMaxY) < CornerEpsilon)
                 {
                     t = tMaxX;
+                    const float diagonal = 0.70710678f;
+                    normal = new Vector2(-stepX * diagonal, -stepY * diagonal);
                     if (opacity.IsOpaque(new GridPosition(x + stepX, y, floor)) && opacity.IsOpaque(new GridPosition(x, y + stepY, floor)))
                     {
                         hitT = Mathf.Clamp01(t);
                         hitCell = new GridPosition(x + stepX, y + stepY, floor);
+                        hitNormal = normal;
                         return true;
                     }
 
@@ -62,12 +73,14 @@ namespace Purge.Core.Visibility
                 else if (tMaxX < tMaxY)
                 {
                     t = tMaxX;
+                    normal = new Vector2(-stepX, 0f);
                     x += stepX;
                     tMaxX += tDeltaX;
                 }
                 else
                 {
                     t = tMaxY;
+                    normal = new Vector2(0f, -stepY);
                     y += stepY;
                     tMaxY += tDeltaY;
                 }
@@ -78,6 +91,7 @@ namespace Purge.Core.Visibility
                 {
                     hitT = Mathf.Clamp01(t);
                     hitCell = entered;
+                    hitNormal = normal;
                     return true;
                 }
             }

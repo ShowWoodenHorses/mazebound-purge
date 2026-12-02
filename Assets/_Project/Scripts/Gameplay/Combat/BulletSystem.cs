@@ -36,6 +36,7 @@ namespace Purge.Gameplay.Combat
         public Vector2 Position { get; internal set; }
 
         public Vector2 PreviousPosition { get; internal set; }
+        public Vector2? TurnPoint { get; internal set; }
 
         /// <summary>Floor the bullet flies on (it never leaves it).</summary>
         public int Floor { get; internal set; }
@@ -54,6 +55,7 @@ namespace Purge.Gameplay.Combat
         internal bool TracksPrecision { get; set; }
         internal bool ArmorPiercingLine { get; set; }
         internal bool RollsRicochet { get; set; }
+        internal int RicochetsLeft { get; set; }
         internal bool WallPiercingShot { get; set; }
         internal GridPosition? PiercedWall { get; set; }
         internal bool HitOutbound { get; set; }
@@ -139,6 +141,7 @@ namespace Purge.Gameplay.Combat
 
         public delegate void CardJumpHandler(ReadOnlySpan<Vector2> points, int floor, bool electric);
         public event CardJumpHandler CardJumped;
+        public event Action<Bullet, Vector2, Vector2> WallRicocheted;
 
         public Bullet Spawn(Vector2 origin, Vector2 direction, float speed, float damage, int floor = 0, float range = DefaultRange,
             int pierce = 0, ExplosiveAttack explosive = null, WeaponDefinition weapon = null, ThrowableDefinition throwable = null,
@@ -150,6 +153,7 @@ namespace Purge.Gameplay.Combat
             bullet.TracksPrecision = tracksPrecision;
             bullet.ArmorPiercingLine = armorPiercingLine;
             bullet.RollsRicochet = rollsRicochet;
+            bullet.RicochetsLeft = 0;
             bullet.WallPiercingShot = wallPiercingShot;
             bullet.PiercedWall = null;
             bullet.HitOutbound = false;
@@ -157,6 +161,7 @@ namespace Purge.Gameplay.Combat
             bullet.Id = ++_nextId;
             bullet.Position = origin;
             bullet.PreviousPosition = origin;
+            bullet.TurnPoint = null;
             bullet.Floor = floor;
             bullet.Direction = direction.normalized;
             bullet.Speed = speed;
@@ -267,6 +272,8 @@ namespace Purge.Gameplay.Combat
                         if (bullet.WallPiercingShot && !bullet.PiercedWall.HasValue && !bullet.Returning &&
                             TryPierceWall(bullet, next, hit.Point, distance * hit.T))
                             continue;
+                        if (isBullet && TryRicochetWall(bullet, hit, distance * hit.T))
+                            continue;
 
                         // Just short of the wall: the blast is on this side.
                         bullet.Position = hit.Point - bullet.Direction * 0.05f;
@@ -310,13 +317,17 @@ namespace Purge.Gameplay.Combat
             var reverseWallShot = bullet.PiercedWall.HasValue && _stats.Has(RunPerk.ReverseWallShot);
             if ((onHit || bullet.HitOutbound) && !reverseWallShot) return false;
 
-            var returnRange = bullet.Travel - bullet.RangeLeft;
+            var returnRange = bullet.TurnPoint is { } previousTurn
+                ? Vector2.Distance(previousTurn, bullet.Position)
+                : bullet.Travel - bullet.RangeLeft;
             if (returnRange <= 1e-4f) return false;
 
             if (bullet.TracksPrecision) _precisionHits = 0;
             bullet.TracksPrecision = false;
             bullet.RollsRicochet = false;
+            bullet.RicochetsLeft = 0;
             bullet.Returning = true;
+            bullet.TurnPoint = bullet.Position;
             bullet.Direction = -bullet.Direction;
             bullet.RangeLeft = returnRange;
             bullet.Damage *= 0.5f;
@@ -326,18 +337,43 @@ namespace Purge.Gameplay.Combat
             return true;
         }
 
+        private bool TryRicochetWall(Bullet bullet, in CombatHit hit, float traveled)
+        {
+            if (hit.WallNormal == Vector2.zero || bullet.RangeLeft - traveled <= 1e-4f) return false;
+            RollRicochet(bullet);
+            if (bullet.RicochetsLeft <= 0) return false;
+
+            bullet.RicochetsLeft--;
+            bullet.RangeLeft -= traveled;
+            bullet.Damage *= 0.5f;
+            bullet.Position = hit.Point + hit.WallNormal * 1e-4f;
+            bullet.TurnPoint = bullet.Position;
+            bullet.Direction = Vector2.Reflect(bullet.Direction, hit.WallNormal);
+            bullet.Ignore = CombatTarget.None;
+            WallRicocheted?.Invoke(bullet, hit.Point, hit.WallNormal);
+            return true;
+        }
+
+        private void RollRicochet(Bullet bullet)
+        {
+            if (!bullet.RollsRicochet) return;
+            bullet.RollsRicochet = false;
+            var chance = _stats?.PerkValue(RunPerk.RicochetRounds) ?? 0f;
+            if (chance > 0f && _ricochetRandom.NextDouble() < chance / 100f)
+                bullet.RicochetsLeft = Mathf.Clamp(Mathf.RoundToInt(chance / 10f), 1, 4);
+        }
+
         private void ApplyCardJumps(Bullet bullet, CombatTarget source, Vector2 origin, float damage)
         {
-            if (bullet.RollsRicochet)
+            RollRicochet(bullet);
+            var bouncedOffWall = bullet.TurnPoint.HasValue && !bullet.Returning;
+            if (bullet.RicochetsLeft > 0 || bouncedOffWall)
             {
-                bullet.RollsRicochet = false;
-                var chance = _stats.PerkValue(RunPerk.RicochetRounds);
-                if (_ricochetRandom.NextDouble() < chance / 100f)
-                {
-                    var jumps = Mathf.Clamp(Mathf.RoundToInt(chance / 10f), 1, 4);
-                    var status = _stats.Has(RunPerk.FireRicochet) ? _burning : null;
-                    Jump(bullet, source, origin, damage, jumps, 4f, 0.5f, status, electric: false);
-                }
+                var jumps = bullet.RicochetsLeft;
+                bullet.RicochetsLeft = 0;
+                var status = _stats.Has(RunPerk.FireRicochet) ? _burning : null;
+                Jump(bullet, source, origin, damage, jumps, 4f, 0.5f, status, electric: false,
+                    applyStatusOnSource: bouncedOffWall);
             }
 
             if (!_stats.Has(RunPerk.ElectricChain) || _stats.ElectricChainCooldown > 0f ||
@@ -348,7 +384,7 @@ namespace Purge.Gameplay.Combat
         }
 
         private void Jump(Bullet bullet, CombatTarget source, Vector2 from, float damage,
-            int jumps, float range, float falloff, StatusDefinition status, bool electric)
+            int jumps, float range, float falloff, StatusDefinition status, bool electric, bool applyStatusOnSource = false)
         {
             _jumpTargets[0] = source;
             _jumpPoints[0] = from;
@@ -368,8 +404,9 @@ namespace Purge.Gameplay.Combat
                 from = point;
             }
 
+            if (status != null && (count > 1 || applyStatusOnSource) && _targets.IsAlive(source))
+                _statuses?.Apply(source, status, 3f);
             if (count == 1) return;
-            if (status != null && _targets.IsAlive(source)) _statuses?.Apply(source, status, 3f);
             if (electric) _stats.ElectricChainCooldown = 3f;
             CardJumped?.Invoke(new ReadOnlySpan<Vector2>(_jumpPoints, 0, count), bullet.Floor, electric);
         }

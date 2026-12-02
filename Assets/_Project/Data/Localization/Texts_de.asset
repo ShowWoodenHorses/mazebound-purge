@@ -1306,8 +1306,8 @@ MonoBehaviour:
   - "Wirf einen K\xF6der, um gew\xF6hnliche Monster in der N\xE4he abzulenken."
   - "Wirf ein Mini-Gesch\xFCtz. Es feuert auf das n\xE4chste sichtbare Monster."
   - "Querschl\xE4ger"
-  - "Die mittlere Kugel springt mit {0}% Chance auf sichtbare Monster \xFCber. Jede
-    Stufe erlaubt einen weiteren Sprung."
+  - "Das mittlere Projektil prallt mit {0}% Chance von W\xE4nden ab oder springt
+    zwischen sichtbaren Monstern. Jede Stufe erlaubt einen weiteren Abpraller."
   - Kettenblitz
   - "Kugeltreffer springen mit 6% Chance auf bis zu 7 weitere Monster \xFCber, je
     bis zu 7 m. Der Schaden sinkt. Abklingzeit 3 s."

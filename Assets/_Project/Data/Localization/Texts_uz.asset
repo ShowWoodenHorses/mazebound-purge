@@ -1297,8 +1297,8 @@ MonoBehaviour:
   - "Yaqindagi oddiy maxluqlarni chalg\u2018itish uchun chalg\u2018itgichni uloqtir."
   - "Mini-turelni uloqtir. U ko\u2018rinib turgan eng yaqin maxluqqa o\u2018q uzadi."
   - "Sapchiydigan o\u02BBqlar"
-  - "Markaziy o\u02BBq {0}% ehtimol bilan ko\u02BBrinadigan maxluqlarga sapchiydi.
-    Har daraja bir sakrash qo\u02BBshadi."
+  - "Markaziy o\u02BBq {0}% ehtimol bilan devordan yoki ko\u02BBrinadigan maxluqlar
+    orasida sapchiydi. Har daraja bir sakrash qo\u02BBshadi."
   - Elektr zanjiri
   - "O\u02BBq tekkanda 6% ehtimol bilan zaryad yana 7 tagacha maxluqqa sakraydi.
     Sakrash 7 m, zarar kamayadi. Tanaffus 3 s."

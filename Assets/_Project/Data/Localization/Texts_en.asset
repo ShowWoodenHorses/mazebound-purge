@@ -1307,8 +1307,8 @@ MonoBehaviour:
   - Throw a decoy to distract nearby ordinary monsters.
   - Throw a mini-turret. It fires at the nearest monster in sight.
   - Ricochet Rounds
-  - The center bullet has a {0}% chance to ricochet to visible monsters. Each rank
-    adds one possible bounce.
+  - The center bullet has a {0}% chance to bounce off walls or jump between visible
+    monsters. Each rank adds one bounce.
   - Electric Chain
   - Bullet hits have a 6% chance to arc to up to 7 more monsters within 7 m per jump.
     Damage falls with each jump. Cooldown 3 s.

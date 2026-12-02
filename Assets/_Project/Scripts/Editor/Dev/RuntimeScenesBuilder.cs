@@ -585,6 +585,7 @@ namespace Purge.Editor.Dev
             var secondTitle = SectionTitle(content, "SecondTitle", Loc(TextKeys.CharacterNodePrefix + "SecondBarrel"), null);
             var secondList = TileGrid(content, "SecondWeapons");
             SetReference(screen, "_secondTitle", secondTitle.gameObject);
+            SetReference(screen, "_secondWeaponName", AddLoadoutName(secondTitle));
             SetReference(screen, "_secondList", secondList);
             var throwableTitle = SectionTitle(content, "ThrowableTitle", Loc(TextKeys.SetupThrowable), null);
             SetReference(screen, "_throwableName", AddLoadoutName(throwableTitle));

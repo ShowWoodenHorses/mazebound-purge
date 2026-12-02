@@ -171,6 +171,7 @@ namespace Purge.Presentation.Visual
             {
                 _bullets.Spawned += OnBulletSpawned;
                 _bullets.Ended += OnBulletEnded;
+                _bullets.WallRicocheted += OnWallRicocheted;
                 if (_deployables != null) _deployables.TurretFired += OnTurretFired;
                 _combat.Attacked += OnAttacked;
                 _subscribed = true;
@@ -214,6 +215,7 @@ namespace Purge.Presentation.Visual
             {
                 _bullets.Spawned -= OnBulletSpawned;
                 _bullets.Ended -= OnBulletEnded;
+                _bullets.WallRicocheted -= OnWallRicocheted;
                 if (_deployables != null) _deployables.TurretFired -= OnTurretFired;
                 _combat.Attacked -= OnAttacked;
                 _subscribed = false;
@@ -409,6 +411,9 @@ namespace Purge.Presentation.Visual
             if (_visibility.IsVisible(PlayerMovement.CellOf(turret.Position, turret.Floor)))
                 ShowAt(_flashPool, tracer.Origin, Quaternion.LookRotation(root.InverseTransformDirection(muzzle.forward)));
         }
+
+        private void OnWallRicocheted(Bullet bullet, Vector2 point, Vector2 normal) =>
+            Show(_impactPool, point, BulletHeight(bullet), normal, bullet.Floor);
 
         private void OnBulletEnded(Bullet bullet, Vector2 point, BulletEnd reason)
         {
@@ -708,7 +713,14 @@ namespace Purge.Presentation.Visual
             var visibleTravel = travelled;
             Vector3 head;
             Vector3 tail;
-            if (tracer.Model)
+            if (bullet.TurnPoint is { } turnPoint)
+            {
+                travelled = Vector2.Distance(turnPoint, bullet.Position);
+                var tailDistance = Mathf.Min(Mathf.Max(length, 0.01f), travelled);
+                head = new Vector3(bullet.Position.x, BulletHeight(bullet), bullet.Position.y);
+                tail = head - shotDirection * tailDistance;
+            }
+            else if (tracer.Model)
             {
                 var tailDistance = Mathf.Min(Mathf.Max(length, 0.01f), travelled);
                 head = ProjectilePoint(bullet, tracer, bullet.Position, travelled);
@@ -719,8 +731,8 @@ namespace Purge.Presentation.Visual
                 // The simulated bullet starts at the shooter. Wait until it reaches the muzzle along the shot axis.
                 visibleTravel = Mathf.Max(0f, travelled - MuzzleLead(bullet, tracer));
                 var tailDistance = Mathf.Min(Mathf.Max(length, 0.01f), visibleTravel);
-                head = tracer.Origin + shotDirection * visibleTravel;
-                tail = tracer.Origin + shotDirection * (visibleTravel - tailDistance);
+                head = TracerPoint(bullet, tracer, shotDirection, visibleTravel);
+                tail = TracerPoint(bullet, tracer, shotDirection, visibleTravel - tailDistance);
             }
             var toHead = head - tail;
             var distance = toHead.magnitude;
@@ -744,7 +756,7 @@ namespace Purge.Presentation.Visual
                 transform.localScale = new Vector3(diameter / 0.1f, diameter / 0.1f, diameter);
             }
 
-            var visible = (tracer.Model || visibleTravel > 0f) &&
+            var visible = (tracer.Model || bullet.TurnPoint.HasValue || visibleTravel > 0f) &&
                 _visibility.IsVisible(PlayerMovement.CellOf(bullet.Position, bullet.Floor));
             if (tracer.Trail != null)
             {
@@ -800,6 +812,17 @@ namespace Purge.Presentation.Visual
         {
             var muzzle = new Vector2(tracer.Origin.x, tracer.Origin.z);
             return Mathf.Max(0f, Vector2.Dot(muzzle - tracer.Spawn, bullet.Direction));
+        }
+
+        private static Vector3 TracerPoint(Bullet bullet, Tracer tracer, Vector3 direction, float muzzleTravel)
+        {
+            var point = tracer.Origin + direction * muzzleTravel;
+            if (!tracer.FromMuzzle || tracer.KeepMuzzleHeight || bullet.Weapon?.Attack is not BulletAttack)
+                return point;
+
+            var start = tracer.Spawn + bullet.Direction * MuzzleLead(bullet, tracer);
+            var offset = new Vector3(start.x, BulletHeight(bullet), start.y) - tracer.Origin;
+            return point + offset * Mathf.Clamp01(muzzleTravel / ConvergeDistance);
         }
 
         private Effect Show(EffectPool pool, Vector2 position, float height, Vector2 direction, int floor, bool play = true)

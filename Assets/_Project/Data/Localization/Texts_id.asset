@@ -1309,8 +1309,8 @@ MonoBehaviour:
   - Lempar umpan untuk mengalihkan monster biasa di sekitar.
   - Lempar menara mini. Menara menembaki monster terdekat yang terlihat.
   - Peluru Pantul
-  - Peluru tengah berpeluang {0}% memantul ke monster yang terlihat. Tiap tingkat
-    menambah satu pantulan.
+  - Peluru tengah berpeluang {0}% memantul dari dinding atau melompat di antara monster
+    yang terlihat. Tiap tingkat menambah satu pantulan.
   - Rantai Listrik
   - Tembakan berpeluang 6% menyambar hingga 7 monster lain, sejauh 7 m per lompatan.
     Kerusakan menurun. Jeda 3 dtk.

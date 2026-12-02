@@ -1311,8 +1311,8 @@ MonoBehaviour:
   - "Rzu\u0107 wabik, aby odci\u0105gn\u0105\u0107 pobliskie zwyk\u0142e potwory."
   - "Rzu\u0107 miniwie\u017Cyczk\u0119. Strzela do najbli\u017Cszego widocznego potwora."
   - "Rykoszetuj\u0105ce pociski"
-  - "\u015Arodkowy pocisk ma {0}% szans na rykoszet do widocznych potwor\xF3w. Ka\u017Cdy
-    poziom dodaje mo\u017Cliwy skok."
+  - "\u015Arodkowy pocisk ma {0}% szans na odbicie od \u015Bciany lub przeskok mi\u0119dzy
+    widocznymi potworami. Ka\u017Cdy poziom dodaje jedno odbicie."
   - "\u0141a\u0144cuch elektryczny"
   - "Trafienie ma 6% szans na skok do 7 kolejnych potwor\xF3w, po 7 m na skok. Obra\u017Cenia
     malej\u0105. Odnowienie 3 s."

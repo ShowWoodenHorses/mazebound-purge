@@ -278,6 +278,46 @@ namespace Purge.Tests.EditMode.Monsters
             Assert.That(_statuses.Left(next, _burning), Is.EqualTo(3f));
         }
 
+        [TestCase(true)]
+        [TestCase(false)]
+        public void Ricochet_WallFaceReflectsTheEligibleBullet(bool eligible)
+        {
+            _level.Geometry.SetCell(new GridPosition(17, 16), CellType.Wall);
+            Run();
+            _cards.Apply(Card("ricochet", Rarity.Rare, 1,
+                new CardPerk { Perk = RunPerk.RicochetRounds, FirstLevelValue = 100 }));
+            var weapon = Create<WeaponDefinition>();
+            weapon.Configure("bullet_weapon", new BulletAttack());
+            using var bullets = new BulletSystem(_targets, stats: _stats);
+            var direction = new Vector2(1f, 0.4f).normalized;
+            var bullet = bullets.Spawn(_player.Position, direction, 10f, 20f, range: 8f,
+                weapon: weapon, rollsRicochet: eligible);
+            var ricochets = 0;
+            bullets.WallRicocheted += (_, point, normal) =>
+            {
+                ricochets++;
+                Assert.That(point.x, Is.EqualTo(16.5f).Within(0.001f));
+                Assert.That(normal, Is.EqualTo(Vector2.left));
+            };
+            BulletEnd? end = null;
+            bullets.Ended += (_, _, reason) => end = reason;
+
+            bullets.Tick(0.25f);
+            Assert.That(ricochets, Is.EqualTo(eligible ? 1 : 0));
+            if (!eligible)
+            {
+                Assert.That(end, Is.EqualTo(BulletEnd.Blocked));
+                return;
+            }
+
+            Assert.That(Vector2.Distance(bullet.Direction, new Vector2(-direction.x, direction.y)), Is.LessThan(0.001f));
+            Assert.That(bullet.Damage, Is.EqualTo(10f));
+            Assert.That(bullet.RangeLeft, Is.EqualTo(8f - 1.5f / direction.x).Within(0.001f));
+            var turn = bullet.Position;
+            bullets.Tick(0.1f);
+            Assert.That(Vector2.Distance(bullet.Position, turn + bullet.Direction), Is.LessThan(0.001f));
+        }
+
         [Test]
         public void ThunderRoll_VisitsTenExtraMonstersAndRestoresItsCooldown()
         {

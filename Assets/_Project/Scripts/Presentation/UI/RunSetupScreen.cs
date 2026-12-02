@@ -53,6 +53,7 @@ namespace Purge.Presentation.UI
 
         [SerializeField] private RectTransform _secondList;
         [SerializeField] private GameObject _secondTitle;
+        [SerializeField] private TMP_Text _secondWeaponName;
         private readonly List<UiButton> _seconds = new List<UiButton>();
         private readonly List<UiButton> _weapons = new List<UiButton>();
         private readonly List<UiButton> _throwables = new List<UiButton>();
@@ -84,6 +85,7 @@ namespace Purge.Presentation.UI
         /// <summary>One booster row.</summary>
         public struct Booster
         {
+            public bool BesideWeapons;
             public Sprite Icon;
             public string Name;
             public string Text;
@@ -195,12 +197,14 @@ namespace Purge.Presentation.UI
 
         public void SetWeapons(IReadOnlyList<Item> items, int chosen) => Fill(_weapons, _weaponList, items, chosen);
 
-        public void SetSecondWeapons(IReadOnlyList<Item> items, int chosen, bool shown)
+        public void SetSecondWeapons(IReadOnlyList<Item> items, int chosen, bool shown, string weaponName)
         {
             if (_secondList == null) return;
             _secondList.gameObject.SetActive(shown);
             _secondTitle.SetActive(shown);
-            if (shown) Fill(_seconds, _secondList, items, chosen);
+            if (!shown) return;
+            if (_secondWeaponName != null) _secondWeaponName.text = weaponName;
+            Fill(_seconds, _secondList, items, chosen);
         }
 
         public void SetThrowables(IReadOnlyList<Item> items, int chosen) =>
@@ -213,6 +217,13 @@ namespace Purge.Presentation.UI
                 var row = BoosterAt(i);
                 if (row == null) break;
                 var booster = boosters[i];
+                var heading = _secondTitle.transform;
+                var parent = booster.BesideWeapons ? heading.parent : _boosterList;
+                if (row.transform.parent != parent)
+                {
+                    row.transform.SetParent(parent, false);
+                    row.transform.SetSiblingIndex(booster.BesideWeapons ? heading.GetSiblingIndex() : i);
+                }
                 var image = row.transform.Find("Icon")?.GetComponent<Image>();
                 if (image != null) image.sprite = booster.Icon;
                 SetText(row.transform, "Name", booster.Name);

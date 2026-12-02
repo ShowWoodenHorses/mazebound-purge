@@ -211,10 +211,9 @@ namespace Purge.Presentation.UI
 
             screen.SetArena(!_survival && _difficulty >= 1, _arena && _difficulty >= 1);
 
-            var weaponId = (_weapon == 0 ? _preparation.BaseWeapon : _weapons[_weapon - 1])?.Id;
             var throwableId = _throwable == 0 ? null : _throwables[_throwable - 1].Id;
             screen.SetLoadoutNames(
-                weaponId == null ? _texts.Get(TextKeys.No) : TextOr(TextKeys.WeaponPrefix + weaponId, weaponId),
+                WeaponName(_weapon),
                 throwableId == null ? _texts.Get(TextKeys.No) : TextOr(TextKeys.ThrowablePrefix + throwableId, throwableId));
 
             _items.Clear();
@@ -226,7 +225,8 @@ namespace Purge.Presentation.UI
             var first = _items[_weapon];
             first.Disabled = true;
             _items[_weapon] = first;
-            screen.SetSecondWeapons(_items, _secondWeapon, secondBarrel);
+            screen.SetSecondWeapons(_items, _secondWeapon, secondBarrel,
+                secondBarrel ? WeaponName(_secondWeapon) : string.Empty);
 
             _items.Clear();
             _items.Add(new RunSetupScreen.Item { Icon = null, Plain = true });
@@ -238,6 +238,7 @@ namespace Purge.Presentation.UI
             foreach (var booster in _boosters)
             {
                 var price = PriceOf(booster);
+                var offered = IsOffered(booster);
                 _rows.Add(new RunSetupScreen.Booster
                 {
                     Icon = booster.Icon,
@@ -246,7 +247,8 @@ namespace Purge.Presentation.UI
                         ? TextOr(TextKeys.BoosterPrefix + booster.Id + TextKeys.BoosterTextSuffix, string.Empty)
                         : _texts.Get(TextKeys.SetupBoostersLocked),
                     Price = price,
-                    Open = IsOffered(booster),
+                    Open = offered,
+                    BesideWeapons = offered && IsSpecial(booster, SpecialBoosterKind.SecondBarrel),
                     Chosen = _chosenBoosters.Contains(booster),
                 });
             }
@@ -382,7 +384,7 @@ namespace Purge.Presentation.UI
                 startThrowable: throwable, boosters: new List<BoosterDefinition>(_launchBoosters),
                 closeArena: _arena && _difficulty >= 1, skills: _preparation.Skills,
                 secondWeapon: _launchBoosters.Any(booster => IsSpecial(booster, SpecialBoosterKind.SecondBarrel))
-                    ? (_secondWeapon == 0 ? _preparation.BaseWeapon : _weapons[_secondWeapon - 1]) : null,
+                    ? WeaponAt(_secondWeapon) : null,
                 fallbackGrenade: _preparation.FallbackGrenade, survival: _survival);
             FightRequested?.Invoke(level.LevelId, options, cost);
         }
@@ -436,6 +438,14 @@ namespace Purge.Presentation.UI
         }
 
         private string TextOr(string key, string fallback) => _texts.Has(key) ? _texts.Get(key) : fallback;
+
+        private WeaponDefinition WeaponAt(int index) => index == 0 ? _preparation.BaseWeapon : _weapons[index - 1];
+
+        private string WeaponName(int index)
+        {
+            var id = WeaponAt(index)?.Id;
+            return id == null ? _texts.Get(TextKeys.No) : TextOr(TextKeys.WeaponPrefix + id, id);
+        }
 
         private Sprite WeaponIcon(WeaponDefinition weapon) =>
             weapon != null && _shared.WeaponVisuals != null ? _shared.WeaponVisuals.Find(weapon)?.Icon : null;

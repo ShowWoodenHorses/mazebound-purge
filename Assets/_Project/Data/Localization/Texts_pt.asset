@@ -1297,8 +1297,8 @@ MonoBehaviour:
   - "Jogue uma isca para distrair os monstros comuns pr\xF3ximos."
   - "Jogue uma minitorreta. Ela dispara no monstro vis\xEDvel mais pr\xF3ximo."
   - Balas Ricocheteantes
-  - "A bala central tem {0}% de chance de ricochetear entre monstros vis\xEDveis.
-    Cada n\xEDvel permite mais um salto."
+  - "A bala central tem {0}% de chance de ricochetear em paredes ou saltar entre
+    monstros vis\xEDveis. Cada n\xEDvel permite mais um ricochete."
   - "Corrente El\xE9trica"
   - "Tiros t\xEAm 6% de chance de atingir at\xE9 7 outros monstros, a at\xE9 7 m
     por salto. O dano cai a cada salto. Recarga de 3 s."

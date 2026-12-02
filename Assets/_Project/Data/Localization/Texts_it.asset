@@ -1297,8 +1297,8 @@ MonoBehaviour:
   - "Lancia un\u2019esca per distrarre i mostri comuni vicini."
   - "Lancia una mini torretta. Spara al mostro visibile pi\xF9 vicino."
   - Proiettili di rimbalzo
-  - "Il proiettile centrale ha il {0}% di probabilit\xE0 di rimbalzare tra mostri
-    visibili. Ogni livello permette un rimbalzo in pi\xF9."
+  - "Il proiettile centrale ha il {0}% di probabilit\xE0 di rimbalzare sulle pareti
+    o tra mostri visibili. Ogni livello aggiunge un rimbalzo."
   - Catena elettrica
   - "Un colpo ha il 6% di probabilit\xE0 di raggiungere fino a 7 altri mostri, a
     7 m per salto. Il danno cala. Ricarica di 3 s."

@@ -48,12 +48,13 @@ namespace Purge.Gameplay.Combat
 
     public readonly struct CombatHit
     {
-        public CombatHit(CombatHitKind kind, float t, Vector2 point, CombatTarget target)
+        public CombatHit(CombatHitKind kind, float t, Vector2 point, CombatTarget target, Vector2 wallNormal = default)
         {
             Kind = kind;
             T = t;
             Point = point;
             Target = target;
+            WallNormal = wallNormal;
         }
 
         public CombatHitKind Kind { get; }
@@ -63,6 +64,7 @@ namespace Purge.Gameplay.Combat
 
         public Vector2 Point { get; }
         public CombatTarget Target { get; }
+        public Vector2 WallNormal { get; }
     }
 
     /// <summary>What dealt a damage of the player (the run's cards change it, <see cref="IDamageModifier"/>).</summary>
@@ -175,7 +177,7 @@ namespace Purge.Gameplay.Combat
             if (spatial.Kind == SegmentHitKind.Blocker)
             {
                 bestT = spatial.T;
-                best = new CombatHit(CombatHitKind.Blocker, spatial.T, spatial.Point, CombatTarget.None);
+                best = new CombatHit(CombatHitKind.Blocker, spatial.T, spatial.Point, CombatTarget.None, spatial.WallNormal);
             }
             else if (spatial.Kind == SegmentHitKind.Object && spatial.Object is IDamageable damageable && damageable.IsAlive &&
                      !ReferenceEquals(damageable, ignore.Object))

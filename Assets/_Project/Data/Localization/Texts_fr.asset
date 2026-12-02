@@ -1310,8 +1310,8 @@ MonoBehaviour:
   - Lance un leurre pour distraire les monstres ordinaires proches.
   - Lance une mini-tourelle. Elle tire sur le monstre visible le plus proche.
   - Balles ricochets
-  - La balle centrale a {0}% de chances de ricocher sur des monstres visibles. Chaque
-    niveau permet un rebond de plus.
+  - "La balle centrale a {0}% de chances de rebondir sur les murs ou de passer d\u2019un
+    monstre visible \xE0 un autre. Chaque niveau ajoute un rebond."
   - "Cha\xEEne \xE9lectrique"
   - "Un impact a 6% de chances d\u2019atteindre jusqu\u2019\xE0 7 autres monstres,
     \xE0 7 m par saut. Les d\xE9g\xE2ts diminuent. Recharge de 3 s."

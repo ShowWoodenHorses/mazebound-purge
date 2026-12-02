@@ -1318,8 +1318,8 @@ MonoBehaviour:
   - "Mini taret at. G\xF6r\xFC\u015F alan\u0131ndaki en yak\u0131n canavara ate\u015F
     eder."
   - Sekmeli Mermiler
-  - "Merkez mermi %{0} ihtimalle g\xF6r\xFCn\xFCr canavarlara seker. Her seviye bir
-    sekme ekler."
+  - "Merkez mermi %{0} ihtimalle duvarlardan seker veya g\xF6r\xFCn\xFCr canavarlar
+    aras\u0131nda s\u0131\xE7rar. Her seviye bir sekme ekler."
   - Elektrik Zinciri
   - "Mermi isabeti %6 ihtimalle en fazla 7 canavara daha s\u0131\xE7rar. S\u0131\xE7rama
     7 m, hasar azal\u0131r. Bekleme 3 sn."

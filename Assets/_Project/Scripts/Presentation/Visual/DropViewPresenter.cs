@@ -33,6 +33,7 @@ namespace Purge.Presentation.Visual
     {
         private const int PickupPoolSize = 8;
         private const int FlyingPoolSize = 4;
+        private const float TurretPickupScale = 1.4f;
         private const float BlinkTime = 5f;
         private const float HandHeight = 1.1f;
         private const float SpinSpeed = 540f;
@@ -153,9 +154,9 @@ namespace Purge.Presentation.Visual
                 // Weapons: the most monsters can leave of one + the player's two slots dropped.
                 var poolSize = item is WeaponDefinition ? PickupSystem.MaxSameWeaponDropped + 2 : PickupPoolSize;
                 if (_options?.Survival == true && item is AmmoDefinition) poolSize += PickupSystem.SurvivalAmmoPilesPerType;
-                for (var i = 0; i < poolSize; i++) kind.FreePickups.Push(Create(kind.Pickup, item.Id, item as WeaponDefinition));
+                for (var i = 0; i < poolSize; i++) kind.FreePickups.Push(Create(kind.Pickup, item));
                 if (kind.Flying != null)
-                    for (var i = 0; i < FlyingPoolSize; i++) kind.FreeFlying.Push(Create(kind.Flying, item.Id + " (flying)"));
+                    for (var i = 0; i < FlyingPoolSize; i++) kind.FreeFlying.Push(Create(kind.Flying, item, flying: true));
             }
 
             _pickups.Added += OnAdded;
@@ -214,7 +215,7 @@ namespace Purge.Presentation.Visual
                 if (shown.GrowsOnLanding)
                 {
                     transform.localRotation = heading;
-                    transform.localScale = Vector3.one * Mathf.SmoothStep(1f, DeployablesView.DeployedScale, p);
+                    transform.localScale = Vector3.one * Mathf.SmoothStep(1f, DeployablesView.TurretScale, p);
                 }
                 else
                 {
@@ -346,7 +347,7 @@ namespace Purge.Presentation.Visual
             var prefab = flying ? kind.Flying : kind.Pickup;
             if (prefab == null) return false;
             GameLog.Warning(LogChannel.Visual, $"Pool of '{item.Id}' looks ran dry: one more is created during play.");
-            go = Create(prefab, item.Id, flying ? null : item as WeaponDefinition);
+            go = Create(prefab, item, flying);
             return true;
         }
 
@@ -357,11 +358,13 @@ namespace Purge.Presentation.Visual
             (flying ? kind.FreeFlying : kind.FreePickups).Push(shown.Object);
         }
 
-        private GameObject Create(GameObject prefab, string name, WeaponDefinition weapon = null)
+        private GameObject Create(GameObject prefab, ContentDefinition item, bool flying = false)
         {
             var go = UnityEngine.Object.Instantiate(prefab, _parent, false);
-            go.name = name;
-            if (_visual?.LootRing != null && weapon != null && weapon.Rarity > Rarity.Common)
+            go.name = flying ? item.Id + " (flying)" : item.Id;
+            if (!flying && item is ThrowableDefinition { Deployable: { Kind: DeployableKind.Turret } })
+                go.transform.localScale *= TurretPickupScale;
+            if (!flying && _visual?.LootRing != null && item is WeaponDefinition weapon && weapon.Rarity > Rarity.Common)
                 AddLootRing(go.transform, weapon.Rarity);
             go.SetActive(false);
             _all.Add(go);

@@ -17,6 +17,7 @@ namespace Purge.Presentation.Visual
     public sealed class DeployablesView : ILevelLoadStep, ILevelLateTickable, IViewWarmup, IDisposable
     {
         internal const float DeployedScale = 2.3f;
+        internal const float TurretScale = 3.5f;
 
         private readonly Deployables _deployables;
         private readonly ItemVisualCatalog _visuals;
@@ -51,7 +52,8 @@ namespace Purge.Presentation.Visual
                 if (prefab == null) continue;
                 var model = UnityEngine.Object.Instantiate(prefab, _root.transform);
                 model.name = item.name;
-                model.transform.localScale = Vector3.one * DeployedScale;
+                var scale = item.Deployable.Kind == DeployableKind.Turret ? TurretScale : DeployedScale;
+                model.transform.localScale = Vector3.one * scale;
                 model.SetActive(false);
                 _models.Add(item.Id, model);
                 if (item.Deployable.Kind != DeployableKind.Turret) continue;

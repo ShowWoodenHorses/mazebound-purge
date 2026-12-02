@@ -1298,8 +1298,8 @@ MonoBehaviour:
   - "Lanza un se\xF1uelo para distraer a los monstruos comunes cercanos."
   - "Lanza una minitorreta. Dispara al monstruo visible m\xE1s cercano."
   - Balas de rebote
-  - "La bala central tiene un {0}% de probabilidad de rebotar entre monstruos visibles.
-    Cada nivel a\xF1ade un rebote posible."
+  - "La bala central tiene un {0}% de probabilidad de rebotar en paredes o entre
+    monstruos visibles. Cada nivel a\xF1ade un rebote."
   - "Cadena el\xE9ctrica"
   - "Un impacto tiene un 6% de probabilidad de saltar a 7 monstruos m\xE1s, hasta
     7 m por salto. El da\xF1o disminuye. Recarga de 3 s."
